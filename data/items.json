@@ -72,6 +72,24 @@
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSHBWUFpZem5JOTlnVWN2bmVLVWNPczJCM3NJdV9mODJQWlM3a3I2eUJtSVRaZjB3SUtDRE9oVWJyMWVoNUI3bVRsZHA0amptZTZXWS1hLWxTQkHSAWBBVV95cUxQU292YzMwdWdaeG80amprSnFLeXI4QjNWckNVSFlFT1BzMkpMVGRMZURwenpiZ2FZZ0dXdmFfNWk3MVhXa3hMd2x3N0VhN2VrR0EzRzdrN1YzTDR1YkR5UGc?oc=5"
   },
   {
+    "id": "naver_research-04e58366196a",
+    "category": "B",
+    "sector": "전체",
+    "source_type": "naver_research",
+    "source_name": "한화투자증권 (산업리포트)",
+    "date": "2026-12-23",
+    "added_at": "2026-12-25",
+    "title": "물류 및 운송 분야의 자율주행 기술 동향",
+    "summary": "CES 2027을 앞두고 물류 현장과 운송 영역에서 로봇과 자율주행 기술의 융합이 주요 화두로 부각될 전망입니다. 본 메타데이터에서는 구체적인 수치 없이 자율주행 기술 도입이 공급망 효율화에 미칠 영향을 주목합니다.",
+    "tags": [
+      "자율주행",
+      "물류로봇",
+      "공급망혁신"
+    ],
+    "job_impact": "자율주행 기반의 무인 운송 및 센터 내 라스트마일 최적화 프로세스를 검토하고, 향후 배차 효율성 및 작업 안전 관련 KPI 관리 방안을 수립해야 합니다.",
+    "url": "https://m.stock.naver.com/research/industry/47646"
+  },
+  {
     "id": "seed-c-001",
     "category": "C",
     "sector": "택배·3PL",
@@ -163,6 +181,24 @@
     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5peE1mOFk5cHgxYURWa0pvOFdaYk1UckZOSEM3QWRFdFJ0U203TjFzcGFaYkoxdWRKOWFRZ21ZTzc4U1ROaXFxNGNvdFlLQ3NCZGfSAVNBVV95cUxQcWpqbExsUlhmdnEzSkQtVUcyenZHc2JLVEJJWXRYYWNicDhTSXQ0QVZTV20wdGRDVDZ4dlo1S3dLZnV4Ry1FWTZnUFVBcGtEUFhEYw?oc=5"
   },
   {
+    "id": "news-6ed5ad933508",
+    "category": "C",
+    "sector": "택배·3PL",
+    "source_type": "news",
+    "source_name": "뉴스1",
+    "date": "2026-12-22",
+    "added_at": "2026-12-25",
+    "title": "택배업계 주 7일 배송 서비스 도입 경쟁 심화",
+    "summary": "택배업계가 휴일 없이 연중무휴로 운영되는 주 7일 배송 체계를 본격적으로 도입하며 배송 서비스 경쟁이 격화되고 있습니다. 이는 소비자 편의를 높이는 동시에 풀필먼트 센터 및 간선 상하차 운영 프로세스의 전면적인 개편을 요구하고 있습니다.",
+    "tags": [
+      "주7일배송",
+      "택배업계",
+      "배송경쟁"
+    ],
+    "job_impact": "주 7일 배송 확산에 따라 인력 수급, 교대 근무 체계 개편, 차량 배차 효율화 및 센터 가동률 관리 등 운영 관리 전반의 KPI 재설정이 필수적입니다.",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1IbTBNNzFfMlFycXZ4UGRPckxhVHZOb0txYlR1Tm5rRlM4RE5lR0FqMlVhSG01dGNRbm1WWGpWTzJpa2JhcGFnM0VTUmtnS3NJM2Z6VFFWVU1feHpTZHo4Sk5tOFY?oc=5"
+  },
+  {
     "id": "seed-b-001",
     "category": "B",
     "sector": "유통·풀필먼트",
@@ -234,6 +270,60 @@
     ],
     "job_impact": "주 7일 배송에 대응하기 위해 유연 근무 스케줄링, 휴일 가동 센터의 고정비 최적화, 그리고 서비스 수준(SLA) 유지를 위한 실시간 배차 및 재고 관리 프로세스 개편이 필수적입니다.",
     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9XYkJVV3hLRzRiQXFMYldDV1R3TnpDYTJTVGpESXlBMm5YR0J2SjVOTV9McWhDSVJLR0VQeTNNS2pBQUZTUkdwdWt5ektsbnpDYmZramF1UHd2WkxiUE14RHB6aE5QblVxR1dFRHJqVUYzVlVGT3fSAWZBVV95cUxQTlVPMzA0RnNndEdIQVlfQTUwc2JTOC1xTUdhcl9JZldaZ1UyMC1hcnFXME9GcW8wZkFTaXd1OVJsRDNMX2Qta19kcjRObEtudkFzNHFjUnZjaGdvY2RhNDVCNWxtbUE?oc=5"
+  },
+  {
+    "id": "news-b2c98addedf4",
+    "category": "C",
+    "sector": "전체",
+    "source_type": "news",
+    "source_name": "테크데일리",
+    "date": "2026-12-21",
+    "added_at": "2026-12-25",
+    "title": "정부의 AI 기반 물류산업 혁신과 2035년 글로벌 경쟁력 강화 전략",
+    "summary": "정부가 인공지능을 활용한 물류산업 체질 개선에 나서며 2035년까지 세계 물류 10위권 진입을 목표로 제시함. 디지털 전환과 스마트 물류 인프라 확대를 통해 국가 공급망의 효율성을 높이고 미래 경쟁력을 확보하려는 정책적 움직임이 본격화됨.",
+    "tags": [
+      "물류AI",
+      "스마트물류",
+      "공급망전략"
+    ],
+    "job_impact": "정부 주도의 AI 물류 전환 기조에 맞춰 현장 운영 인력은 스마트 물류 시스템 도입 역량과 데이터 기반의 센터 운영 프로세스 이해도를 선제적으로 높여야 함.",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xUXlSNGVkY1lQY2R5em9yRF9pR1hvU0ZpR2VuVnlacHMzWXpJcVcwc2prQ0VRVS14QUJLbDNVRjNrbmxta1pxMUdFZGhPZHpIZXhvYTJ2M3Mxbjk4c2lLekNRbXpGdWlUUnZhdC1R0gFyQVVfeXFMT3gxUzl6NjVzQksydm1UX3RUWUpqcGlfZHdOaXVFTm43STdvTjFCY1ViQ29xUWw2eG04VDgtVHR3dF9LSTk3YW9Kc3FLTFk1YjdjTjJ2dHZsOVZZTmhqdVBGcTZHUmVCMFhvb1RrWFJLb3Rn?oc=5"
+  },
+  {
+    "id": "news-877da497de61",
+    "category": "B",
+    "sector": "택배·3PL",
+    "source_type": "news",
+    "source_name": "한국해운신문",
+    "date": "2026-12-21",
+    "added_at": "2026-12-25",
+    "title": "물류센터 운영 효율화를 위한 시뮬레이터 개발 동향",
+    "summary": "풀필먼트 및 물류센터 운영에서 사전 테스트와 최적화를 위한 시뮬레이터 기술이 개발되고 있습니다. 이는 설비 배치와 작업 동선을 미리 가상 환경에서 검증하여 실제 운영 시 발생할 수 있는 병목 현상을 최소화합니다.",
+    "tags": [
+      "물류센터",
+      "시뮬레이터",
+      "운영최적화"
+    ],
+    "job_impact": "센터 설계 및 프로세스 개선 시뮬레이션을 통해 피킹 동선 단축과 설비 가동률을 극대화하고, 작업 공정별 SLA 및 생산성 지표를 사전에 예측하여 운영 리스크를 저감해야 합니다.",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJQlZtU2xWd2VuZ3BaQWRtQnQ3VWo3OTQ2NDhHTmtlTXVNRWJoWE52eDdELVlFbG5LWWVSN2ZGTGwwV0lGTXctY2p1aS1DamFuTmw1SkR2M2diT1FrWDhYbTVlMEdBTGpIa1pSTUNSMUpIeDA?oc=5"
+  },
+  {
+    "id": "naver_research-4effd41f9046",
+    "category": "C",
+    "sector": "택배·3PL",
+    "source_type": "naver_research",
+    "source_name": "신한투자증권 (산업리포트)",
+    "date": "2026-12-21",
+    "added_at": "2026-12-25",
+    "title": "택배 운임 정상화 동향 및 새벽배송 규제 이슈 점검",
+    "summary": "본 리포트 제목과 메타데이터를 통해 택배 업계의 운임 정상화 흐름과 새벽배송 관련 규제 논의를 확인할 수 있다. 물류 운영 관점에서 가격 정책 변화와 제도적 환경 변수가 수익성과 서비스 모델에 미치는 영향을 다각도로 점검해야 한다.",
+    "tags": [
+      "택배운임",
+      "새벽배송",
+      "규제이슈"
+    ],
+    "job_impact": "택배 운임 변동에 따른 단가 관리 및 정산 프로세스를 정비하고, 새벽배송 관련 규제 리스크에 대비한 대체 배송 경로 설계와 운영 SLA 수립 역량이 요구된다.",
+    "url": "https://m.stock.naver.com/research/industry/47598"
   },
   {
     "id": "seed-d-001",
@@ -455,6 +545,24 @@
     ],
     "job_impact": "센터 내 피킹 및 운반 자동화를 위한 AMR, AGV 등 로봇 도입 시 생산성 지표(UPH) 향상과 투자 비용 회수 기간(ROI) 산정의 기준을 마련하는 데 기여합니다.",
     "url": "https://www.kiet.re.kr/research/tpcView?tpc_no=21"
+  },
+  {
+    "id": "kiet-906871357fbd",
+    "category": "A",
+    "sector": "유통·풀필먼트",
+    "source_type": "kiet",
+    "source_name": "한국산업연구원(서비스산업)",
+    "date": "2026-12-16",
+    "added_at": "2026-12-25",
+    "title": "AI 에이전트 도입에 따른 전자상거래 물류 및 SCM 구조 변화 분석",
+    "summary": "AI 에이전트의 확산이 전자상거래와 결제 산업에 미치는 구조적 변화를 다룬 연구로, 수요 예측과 주문 처리 방식의 자동화가 유통 및 풀필먼트 업태 전반에 미칠 장기적 영향을 검토합니다. 메타데이터 기반으로 향후 공급망 전반의 디지털 전환 방향성을 점검할 수 있습니다.",
+    "tags": [
+      "AI에이전트",
+      "전자상거래",
+      "풀필먼트"
+    ],
+    "job_impact": "AI 기반의 수요 예측 및 주문 연동 체계가 고도화됨에 따라, 센터 내 재고 가시성 확보와 실시간 오더 피킹 프로세스 최적화 등 운영 효율화 역량이 필수적입니다.",
+    "url": "https://www.kiet.re.kr/research/issueView?issue_no=877"
   },
   {
     "id": "seed-a-002",

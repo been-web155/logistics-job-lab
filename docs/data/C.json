@@ -1,9 +1,9 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2026-12-24T21:48:09+09:00",
-  "last_updated_at": "2026-12-24",
-  "count": 16,
+  "last_checked_at": "2026-12-25T07:22:30+09:00",
+  "last_updated_at": "2026-12-25",
+  "count": 19,
   "items": [
     {
       "id": "news-ac8e9d565f9f",
@@ -133,6 +133,24 @@
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1SOTJBT3N3UTg5eDlkYnJSRTVUQkR4dXQzM3JZaC1VUGFnWWpyOWxYbFdlYjNSNElGNVk1ZEl0Z1BacmVKM1FyMUc0ZFo3SC1CZW5tTlpPMkFQYjJEUEpHZFJ3bC1DbE9qMXQ0?oc=5"
     },
     {
+      "id": "news-6ed5ad933508",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "뉴스1",
+      "date": "2026-12-22",
+      "added_at": "2026-12-25",
+      "title": "택배업계 주 7일 배송 서비스 도입 경쟁 심화",
+      "summary": "택배업계가 휴일 없이 연중무휴로 운영되는 주 7일 배송 체계를 본격적으로 도입하며 배송 서비스 경쟁이 격화되고 있습니다. 이는 소비자 편의를 높이는 동시에 풀필먼트 센터 및 간선 상하차 운영 프로세스의 전면적인 개편을 요구하고 있습니다.",
+      "tags": [
+        "주7일배송",
+        "택배업계",
+        "배송경쟁"
+      ],
+      "job_impact": "주 7일 배송 확산에 따라 인력 수급, 교대 근무 체계 개편, 차량 배차 효율화 및 센터 가동률 관리 등 운영 관리 전반의 KPI 재설정이 필수적입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1IbTBNNzFfMlFycXZ4UGRPckxhVHZOb0txYlR1Tm5rRlM4RE5lR0FqMlVhSG01dGNRbm1WWGpWTzJpa2JhcGFnM0VTUmtnS3NJM2Z6VFFWVU1feHpTZHo4Sk5tOFY?oc=5"
+    },
+    {
       "id": "news-dd30a3f57d75",
       "category": "C",
       "sector": "택배·3PL",
@@ -185,6 +203,42 @@
       ],
       "job_impact": "주 7일 배송에 대응하기 위해 유연 근무 스케줄링, 휴일 가동 센터의 고정비 최적화, 그리고 서비스 수준(SLA) 유지를 위한 실시간 배차 및 재고 관리 프로세스 개편이 필수적입니다.",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9XYkJVV3hLRzRiQXFMYldDV1R3TnpDYTJTVGpESXlBMm5YR0J2SjVOTV9McWhDSVJLR0VQeTNNS2pBQUZTUkdwdWt5ektsbnpDYmZramF1UHd2WkxiUE14RHB6aE5QblVxR1dFRHJqVUYzVlVGT3fSAWZBVV95cUxQTlVPMzA0RnNndEdIQVlfQTUwc2JTOC1xTUdhcl9JZldaZ1UyMC1hcnFXME9GcW8wZkFTaXd1OVJsRDNMX2Qta19kcjRObEtudkFzNHFjUnZjaGdvY2RhNDVCNWxtbUE?oc=5"
+    },
+    {
+      "id": "news-b2c98addedf4",
+      "category": "C",
+      "sector": "전체",
+      "source_type": "news",
+      "source_name": "테크데일리",
+      "date": "2026-12-21",
+      "added_at": "2026-12-25",
+      "title": "정부의 AI 기반 물류산업 혁신과 2035년 글로벌 경쟁력 강화 전략",
+      "summary": "정부가 인공지능을 활용한 물류산업 체질 개선에 나서며 2035년까지 세계 물류 10위권 진입을 목표로 제시함. 디지털 전환과 스마트 물류 인프라 확대를 통해 국가 공급망의 효율성을 높이고 미래 경쟁력을 확보하려는 정책적 움직임이 본격화됨.",
+      "tags": [
+        "물류AI",
+        "스마트물류",
+        "공급망전략"
+      ],
+      "job_impact": "정부 주도의 AI 물류 전환 기조에 맞춰 현장 운영 인력은 스마트 물류 시스템 도입 역량과 데이터 기반의 센터 운영 프로세스 이해도를 선제적으로 높여야 함.",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xUXlSNGVkY1lQY2R5em9yRF9pR1hvU0ZpR2VuVnlacHMzWXpJcVcwc2prQ0VRVS14QUJLbDNVRjNrbmxta1pxMUdFZGhPZHpIZXhvYTJ2M3Mxbjk4c2lLekNRbXpGdWlUUnZhdC1R0gFyQVVfeXFMT3gxUzl6NjVzQksydm1UX3RUWUpqcGlfZHdOaXVFTm43STdvTjFCY1ViQ29xUWw2eG04VDgtVHR3dF9LSTk3YW9Kc3FLTFk1YjdjTjJ2dHZsOVZZTmhqdVBGcTZHUmVCMFhvb1RrWFJLb3Rn?oc=5"
+    },
+    {
+      "id": "naver_research-4effd41f9046",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "naver_research",
+      "source_name": "신한투자증권 (산업리포트)",
+      "date": "2026-12-21",
+      "added_at": "2026-12-25",
+      "title": "택배 운임 정상화 동향 및 새벽배송 규제 이슈 점검",
+      "summary": "본 리포트 제목과 메타데이터를 통해 택배 업계의 운임 정상화 흐름과 새벽배송 관련 규제 논의를 확인할 수 있다. 물류 운영 관점에서 가격 정책 변화와 제도적 환경 변수가 수익성과 서비스 모델에 미치는 영향을 다각도로 점검해야 한다.",
+      "tags": [
+        "택배운임",
+        "새벽배송",
+        "규제이슈"
+      ],
+      "job_impact": "택배 운임 변동에 따른 단가 관리 및 정산 프로세스를 정비하고, 새벽배송 관련 규제 리스크에 대비한 대체 배송 경로 설계와 운영 SLA 수립 역량이 요구된다.",
+      "url": "https://m.stock.naver.com/research/industry/47598"
     },
     {
       "id": "news-f0ae9426cb7e",
