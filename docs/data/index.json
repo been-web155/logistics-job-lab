@@ -1,10 +1,10 @@
 {
   "app_name": "물류LAB",
-  "last_checked_at": "2026-12-24T21:00:00+09:00",
-  "last_updated_at": "2026-12-24T21:00:00+09:00",
-  "total_count": 12,
+  "last_checked_at": "2026-12-24T21:15:37+09:00",
+  "last_updated_at": "2026-12-24T21:15:37+09:00",
+  "total_count": 26,
   "source_counts": {
-    "news": 4,
+    "news": 18,
     "kiet": 5,
     "naver_research": 3,
     "thesis": 0
@@ -18,29 +18,41 @@
       "has_new": true,
       "last_updated_at": "2026-12-24",
       "latest_summary": "유통·풀필먼트 업태는 소량 다빈도 주문 비중이 높아 입고·보관·피킹·포장·반품 처리 공정의 인건비와 포장재 변동비 비중이 크며, 물동량 규모에 따른 고정비 레버리지가 수익성을 좌우합니다.",
-      "tags": ["풀필먼트구조", "3온도대", "제조SCM"],
+      "tags": [
+        "풀필먼트구조",
+        "물류원가",
+        "피킹생산성"
+      ],
       "data_file": "data/A.json"
     },
     "B": {
       "code": "B",
       "name": "제품·기술 트렌드",
       "short_desc": "자동화·AI·WMS/TMS·친환경 물류 기술 변화",
-      "count": 3,
+      "count": 7,
       "has_new": true,
       "last_updated_at": "2026-12-24",
-      "latest_summary": "다품종 소량 주문이 집중되는 유통·풀필먼트 센터에서 작업자 이동 동선을 줄이는 GTP(로봇이 선반·토트를 작업자에게 운반) 방식의 설비 투자와 ROI 회수 구조가 주목받고 있습니다.",
-      "tags": ["스마트물류", "AI수요예측", "TMS"],
+      "latest_summary": "정부는 2035년까지 물류 산업 전반의 인공지능(AI) 활용률을 기존 수준에서 대폭 끌어올려 공급망 효율성을 극대화하는 중장기 전략을 추진합니다. 물류 현장의 디지털 전환 가속화와 자동화 시스템 도입이 핵심 과제로 다뤄지고 있습니다.",
+      "tags": [
+        "물류AI",
+        "디지털전환",
+        "스마트물류"
+      ],
       "data_file": "data/B.json"
     },
     "C": {
       "code": "C",
       "name": "최근 이슈",
       "short_desc": "배송 체계·규제·운임·인력 등 현업 핵심 현안",
-      "count": 3,
+      "count": 13,
       "has_new": true,
       "last_updated_at": "2026-12-24",
-      "latest_summary": "택배·3PL 업태 전반에서 휴일 배송 확대가 논의되며 주말 물량 편차에 맞춘 간선 배차, 터미널 가동 스케줄, 배송 기사 휴무 보장 체계가 핵심 현안으로 부상하고 있습니다.",
-      "tags": ["주7일배송", "콜드체인", "운임변동성"],
+      "latest_summary": "전통적인 택배 시장의 선두 주자 위상 변화와 함께 주요 물류 기업들의 시장 점유율 경쟁과 배송 서비스 체계가 급변하고 있습니다. 이에 따라 물류 업계는 전통적인 물동량 처리 방식을 넘어 새로운 운영 전략 마련이 요구됩니다.",
+      "tags": [
+        "택배시장",
+        "점유율경쟁",
+        "물류운영"
+      ],
       "data_file": "data/C.json"
     },
     "D": {
@@ -51,11 +63,69 @@
       "has_new": true,
       "last_updated_at": "2026-12-24",
       "latest_summary": "대형 외곽 물류센터 중심 구조에서 벗어나 수요 밀집 도심 거점에 소형 MFC를 배치해 당일·시간지정 배송 리드타임을 단축하는 하이브리드 운영모델 전략이 확산되고 있습니다.",
-      "tags": ["MFC", "통합3PL", "퀵커머스"],
+      "tags": [
+        "MFC",
+        "당일배송",
+        "거점전략"
+      ],
       "data_file": "data/D.json"
     }
   },
   "items": [
+    {
+      "id": "news-65cc1aefe64f",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "네이버 프리미엄콘텐츠",
+      "date": "2026-12-24",
+      "added_at": "2026-12-24",
+      "title": "택배 산업 내 점유율 및 경쟁 구도 재편",
+      "summary": "전통적인 택배 시장의 선두 주자 위상 변화와 함께 주요 물류 기업들의 시장 점유율 경쟁과 배송 서비스 체계가 급변하고 있습니다. 이에 따라 물류 업계는 전통적인 물동량 처리 방식을 넘어 새로운 운영 전략 마련이 요구됩니다.",
+      "tags": [
+        "택배시장",
+        "점유율경쟁",
+        "물류운영"
+      ],
+      "job_impact": "택배 시장의 경쟁 심화에 대응하여 간선 및 배송 네트워크의 고정비를 절감하고, 라스트마일 서비스 품질 지표(SLA)를 개선하기 위한 효율적인 센터 운영 전략이 필수적입니다.",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5fVnZXU00xbW83enB0X2xnWEhCdnVGX3NkZm50SzNuWm44RExwYWZOaHhWSnFaZU5NWkRDdlEyU1lTUktVVlU4b05YNGF0OVNVQWlNYU40X1Q1UXl2SVlfeEszTGxFdUJyeHR4d1JTM2pGYjJuWjVTdHhqWlkyQQ?oc=5"
+    },
+    {
+      "id": "news-34a8c6288463",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "김천인터넷뉴스",
+      "date": "2026-12-24",
+      "added_at": "2026-12-24",
+      "title": "AI 기반 항만 및 물류 산업 전환과 전문 역량 강화",
+      "summary": "인공지능 기술 도입으로 급변하는 항만 및 물류 산업 환경 속에서 전문성과 실무 역량을 갖춘 인재 확보의 중요성이 강조되고 있습니다. 시스템 고도화에 따른 현장 운영 인력의 전문성 제고가 핵심 과제로 부각되고 있습니다.",
+      "tags": [
+        "AI물류",
+        "물류전문가",
+        "스마트항만"
+      ],
+      "job_impact": "AI 기반 물류 시스템 도입에 발맞추어 현장 운영 관리자는 신기술 적응력과 데이터 분석 역량을 강화하여 센터 운영 효율성 및 SLA를 최적화해야 합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMkJSYmNEd011ajI1SWFRSkNzNU1RUS1qZy1Qa1pMeDRKS3J6cHI4WmZST2tUeVJsV09wMUZXX2ZJM0tnUUc1VUFPdlVWV09vUFJwempNMjFiaEwwdFJzQndGeWRIOWZIOWppV3hDUV9OOG9WSTdEWUdpX3h4Tld2NC13?oc=5"
+    },
+    {
+      "id": "news-1f7d637407cf",
+      "category": "C",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-24",
+      "added_at": "2026-12-24",
+      "title": "지자체 축산기자재 종합물류센터 준공에 따른 SCM 인프라 확충",
+      "summary": "해남군이 축산기자재 종합물류센터를 준공하며 지역 내 농축산물 공급망의 거점 시설을 확보함. 물류 거점 다변화와 효율적인 자재 보관·공급 체계 구축이 가능해짐에 따라 지역 물류 효율성이 향상될 것으로 기대됨.",
+      "tags": [
+        "물류센터",
+        "축산기자재",
+        "공급망인프라"
+      ],
+      "job_impact": "지역 거점 센터 준공에 따른 입출고 프로세스 정립, 재고 가시성 확보 및 보관 효율화 중심의 센터 운영 전략 수립이 요구됨.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSHBWUFpZem5JOTlnVWN2bmVLVWNPczJCM3NJdV9mODJQWlM3a3I2eUJtSVRaZjB3SUtDRE9oVWJyMWVoNUI3bVRsZHA0amptZTZXWS1hLWxTQkHSAWBBVV95cUxQU292YzMwdWdaeG80amprSnFLeXI4QjNWckNVSFlFT1BzMkpMVGRMZURwenpiZ2FZZ0dXdmFfNWk3MVhXa3hMd2x3N0VhN2VrR0EzRzdrN1YzTDR1YkR5UGc?oc=5"
+    },
     {
       "id": "seed-c-001",
       "category": "C",
@@ -66,9 +136,85 @@
       "added_at": "2026-12-24",
       "title": "주7일 배송 체계 확산에 따른 허브 터미널 가동률 및 교대 인력 운영 과제",
       "summary": "택배·3PL 업태 전반에서 휴일 배송 확대가 논의되며 주말 물량 편차에 맞춘 간선 배차, 터미널 가동 스케줄, 배송 기사 휴무 보장 체계가 핵심 현안으로 부상하고 있습니다.",
-      "tags": ["주7일배송", "터미널운영", "배차최적화"],
+      "tags": [
+        "주7일배송",
+        "터미널운영",
+        "배차최적화"
+      ],
       "job_impact": "요일별 물량 변동폭을 예측해 간선 차량 투입량과 상하차 작업자 교대조(예시: 주5일 순환 배치)를 유연하게 설계하고, 건당 원가 상승을 방어하는 SLA 관리 역량이 중요합니다.",
       "url": "https://news.google.com/search?q=%EC%A3%BC7%EC%9D%BC%EB%B0%B0%EC%86%A1+%EB%AC%BC%EB%A5%98&hl=ko&gl=KR&ceid=KR:ko"
+    },
+    {
+      "id": "news-b49501adfd3c",
+      "category": "C",
+      "sector": "편의점·콜드체인",
+      "source_type": "news",
+      "source_name": "물류신문",
+      "date": "2026-12-23",
+      "added_at": "2026-12-24",
+      "title": "의약품 물류센터 화재 예방 및 안전 관리 체계 강화 동향",
+      "summary": "의약품 물류센터를 중심으로 화재 예방 및 시설 안전 관리의 중요성이 대두되고 있으며, 관련 지자체 표창 등 현장 안전 역량 제고 노력이 이어지고 있습니다. 콜드체인 및 특수 물류 인프라의 화재 안전성 확보는 필수적인 운영 과제입니다.",
+      "tags": [
+        "안전관리",
+        "의약품물류",
+        "콜드체인"
+      ],
+      "job_impact": "물류센터 운영 시 화재 및 안전사고 예방 프로세스를 점검하고, 시설물 안전 관리 KPI를 수립하여 안정적인 공급망 연속성을 확보해야 합니다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1oVW9oM0JBNG9ZVVR1WW80WjB2STV1WG1TT2swQjBYMTJ4WTEwd1hxSE91T0tNUWo4VVllOFllM3p3RlhHVm1Fb3FUd3BJa2dZcGUxMHBobzZpVnZxTy1WTnB4RDlyQVRNMTBZ?oc=5"
+    },
+    {
+      "id": "news-65c3b1bfdacf",
+      "category": "B",
+      "sector": "전체",
+      "source_type": "news",
+      "source_name": "Chosunbiz",
+      "date": "2026-12-23",
+      "added_at": "2026-12-24",
+      "title": "정부, 2035년까지 물류산업 AI 활용률 대폭 확대 추진",
+      "summary": "정부는 2035년까지 물류 산업 전반의 인공지능(AI) 활용률을 기존 수준에서 대폭 끌어올려 공급망 효율성을 극대화하는 중장기 전략을 추진합니다. 물류 현장의 디지털 전환 가속화와 자동화 시스템 도입이 핵심 과제로 다뤄지고 있습니다.",
+      "tags": [
+        "물류AI",
+        "디지털전환",
+        "스마트물류"
+      ],
+      "job_impact": "센터 운영 및 배차 관리에서 AI 수요예측 및 최적화 알고리즘 도입이 필수 역량이 되며, 관련 기술 적응을 위한 현장 운영 프로세스 혁신이 요구됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPc3dZYzdSS0FKcEZ3d0tFLTdHa3RoNjFhZ3A2ZzJLbnZVVHBUVWhfQ0YyalhPNVFaV2s4b1hoaFNQdWlEU3llTTdGdjRtMHk2UWEtNmdlUDBaWWwyM1dxc0dlNXFpRThDOHJwa0hEV0FlNEk0aEpLUEszMGJCbllaRkhncVNnZ9IBmgFBVV95cUxQSjhhRG14bDNYMlA1UWZYVDBFWC1uNzFhYkJlQWMtRXRteHVMX3o4RDFKYktPMk9uaXgtOWZzMU5JOUpVYms2Q3FNODBvUkU4a1NQX3ZRaTFhdElVMGxvV3lsMW5tb0lCUnduRHFELWpYOXMxRDBaWGhMTlB2QS1kSTVjWGh6aGlaZDJYd3M2aFhQZjVpREExZ2t3?oc=5"
+    },
+    {
+      "id": "news-2b7c41695d23",
+      "category": "C",
+      "sector": "전체",
+      "source_type": "news",
+      "source_name": "물류신문",
+      "date": "2026-12-23",
+      "added_at": "2026-12-24",
+      "title": "정부, 2035년 물류산업 청사진 확정 및 글로벌 경쟁력 강화 전략",
+      "summary": "정부가 2035년을 목표로 국가 물류산업의 중장기 청사진을 확정하고 물류경쟁력 세계 10위권 진입을 추진한다. 인프라 고도화와 제도 정비를 통해 국내 물류 효율성을 높이고 글로벌 공급망 대응력을 강화하는 것이 핵심이다.",
+      "tags": [
+        "물류정책",
+        "물류경쟁력",
+        "중장기청사진"
+      ],
+      "job_impact": "정부의 중장기 물류 정책 방향에 발맞추어 물류 센터 운영 효율성, 친환경 물류 전환, 그리고 표준화된 KPI 관리 체계의 선제적 도입이 요구되는 시점이다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1SOTJBT3N3UTg5eDlkYnJSRTVUQkR4dXQzM3JZaC1VUGFnWWpyOWxYbFdlYjNSNElGNVk1ZEl0Z1BacmVKM1FyMUc0ZFo3SC1CZW5tTlpPMkFQYjJEUEpHZFJ3bC1DbE9qMXQ0?oc=5"
+    },
+    {
+      "id": "news-0f6804deb464",
+      "category": "B",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "서울경제",
+      "date": "2026-12-23",
+      "added_at": "2026-12-24",
+      "title": "자연어 기반 대화형 인터페이스를 활용한 풀필먼트 데이터 분석 고도화",
+      "summary": "일상 대화를 통해 풀필먼트 센터의 복잡한 물류 데이터를 분석하고 관리하는 기술이 도입되고 있다. 이를 통해 현장 관리자는 전문적인 쿼리 작성 없이도 재고와 출하 현황을 직관적으로 파악할 수 있다.",
+      "tags": [
+        "풀필먼트",
+        "물류데이터",
+        "자연어분석"
+      ],
+      "job_impact": "센터 운영 데이터 접근성이 높아짐에 따라 실시간 재고 파악 및 병목 구간 분석 속도가 향상되며, 현장 지표(KPI) 관리의 효율성이 극대화된다.",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5peE1mOFk5cHgxYURWa0pvOFdaYk1UckZOSEM3QWRFdFJ0U203TjFzcGFaYkoxdWRKOWFRZ21ZTzc4U1ROaXFxNGNvdFlLQ3NCZGfSAVNBVV95cUxQcWpqbExsUlhmdnEzSkQtVUcyenZHc2JLVEJJWXRYYWNicDhTSXQ0QVZTV20wdGRDVDZ4dlo1S3dLZnV4Ry1FWTZnUFVBcGtEUFhEYw?oc=5"
     },
     {
       "id": "seed-b-001",
@@ -80,9 +226,49 @@
       "added_at": "2026-12-24",
       "title": "풀필먼트 센터 AMR·셔틀 기반 GTP(Goods-to-Person) 자동화 도입 체크포인트",
       "summary": "다품종 소량 주문이 집중되는 유통·풀필먼트 센터에서 작업자 이동 동선을 줄이는 GTP(로봇이 선반·토트를 작업자에게 운반) 방식의 설비 투자와 ROI 회수 구조가 주목받고 있습니다.",
-      "tags": ["스마트물류", "GTP자동화", "AMR"],
+      "tags": [
+        "스마트물류",
+        "GTP자동화",
+        "AMR"
+      ],
       "job_impact": "설비 도입 전 SKU 회전율(ABC 등급)을 분석해 고속 회전 품목과 자동화 구역을 분리 배치하고, 시간당 피킹 생산성(UPH) 및 설비 가동률 KPI를 관리하는 실무 관점이 핵심입니다.",
       "url": "https://finance.naver.com/research/industry_list.naver"
+    },
+    {
+      "id": "news-dd30a3f57d75",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "물류신문",
+      "date": "2026-12-22",
+      "added_at": "2026-12-24",
+      "title": "택배사 연계형 C2C 플랫폼 문앞배송 서비스 개편",
+      "summary": "개인 간 거래(C2C) 플랫폼이 물류 인프라를 보유한 공공·전문 택배망과 연계하여 방문 수거 및 문앞 배송 서비스를 개편함으로써 배송 편의성을 높이고 있습니다. 이는 물류 네트워크와의 제휴를 통한 라스트마일 효율화의 일환입니다.",
+      "tags": [
+        "택배서비스",
+        "라스트마일",
+        "C2C물류"
+      ],
+      "job_impact": "택배 네트워크와 연계된 C2C 물류 처리 과정에서 집화 및 배송 리드타임 관리, 라스트마일 물류비 정산 구조 최적화 등 운영 효율성 확보가 핵심 과제로 대두됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1MNS03NjNCbHJMS1ZOd0dQNXpmd2JaWC0ybjBRVm40ZkVPOG01V09idnFWUXJ0NDVHRWNER21vSi16ZC02OGZMQlRfanhhWEV5aVlHWUlHUmVNVWVGR0dOTXlQWjJLdm1tS0dB?oc=5"
+    },
+    {
+      "id": "news-b21257b62f18",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "쉬핑뉴스넷",
+      "date": "2026-12-22",
+      "added_at": "2026-12-24",
+      "title": "운수업조사 결과 발표를 통한 물류산업 구조 파악",
+      "summary": "최신 운수업조사 잠정 결과를 바탕으로 국내 물류 및 운수 산업 전반의 업태별 구조적 변화와 시장 규모를 점검한다. 본문 세부 수치가 부재하므로 공식 통계 지표 발표에 따른 거시적 산업 동향 파악의 기준점으로 활용해야 한다.",
+      "tags": [
+        "물류산업통계",
+        "운수업조사",
+        "시장규모"
+      ],
+      "job_impact": "국가 물류 통계 변화 추이를 파악하여 운송비용 변동 및 3PL 서비스 시장의 거시적 수요 예측과 운영 전략 수립에 반영해야 한다.",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA5bjdRMFRiU3VuTXBicE1reExNWkFtd21XOHhKZGF5ZmRfZWJ5aUo0UkN2dFQ5YUdiQ0JLQms2UW9GXy1wMEpPVVdvZFNkVGh5bzNESjBwd0d2UTBCY2hrSGJnd21SNjRuMzZkS3pfN3UyV2M?oc=5"
     },
     {
       "id": "seed-d-001",
@@ -94,9 +280,67 @@
       "added_at": "2026-12-24",
       "title": "도심형 마이크로 풀필먼트 센터(MFC)와 당일·시간지정 배송 운영모델 전략",
       "summary": "대형 외곽 물류센터 중심 구조에서 벗어나 수요 밀집 도심 거점에 소형 MFC를 배치해 당일·시간지정 배송 리드타임을 단축하는 하이브리드 운영모델 전략이 확산되고 있습니다.",
-      "tags": ["MFC", "당일배송", "거점전략"],
+      "tags": [
+        "MFC",
+        "당일배송",
+        "거점전략"
+      ],
       "job_impact": "도심 거점의 높은 임차료를 상쇄하기 위해 고회전 핵심 SKU만 선별 적재하고, 광역센터에서 MFC로의 보충 발주(Replenishment) 주기를 정교화해 결품과 과잉재고를 동시에 제어해야 합니다.",
       "url": "https://finance.naver.com/research/industry_list.naver"
+    },
+    {
+      "id": "news-f0ae9426cb7e",
+      "category": "C",
+      "sector": "편의점·콜드체인",
+      "source_type": "news",
+      "source_name": "히트뉴스",
+      "date": "2026-12-21",
+      "added_at": "2026-12-24",
+      "title": "물류센터 화재 예방 및 안전관리 체계 강화 동향",
+      "summary": "물류센터 내 대형 화재 사고 예방과 안전관리 체계 구축의 중요성이 강조되고 있다. 철저한 시설 점검과 선제적 예방 활동은 안정적인 공급망 운영을 위한 필수 요소로 자리 잡았다.",
+      "tags": [
+        "물류센터안전",
+        "화재예방",
+        "리스크관리"
+      ],
+      "job_impact": "센터 운영 시 소방 및 안전관리 규정 준수, 비상 대응 매뉴얼 숙지, 시설물 점검 KPI 관리가 물류 시설의 리스크 관리 핵심 역량으로 작용한다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13djBLXzVDUnYzRFlILXVaZ3Y2MDRpakprUzV5Q0VqNkRzNWdHZ1JjMHozRGNjQ2NJenl3NDJCWllScWExWW93TkJSUjRmYjUwODlrUVF4RkVCR3VpYWhxWm5DYWVjVnZLZWFF?oc=5"
+    },
+    {
+      "id": "news-d6503e69c230",
+      "category": "B",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-21",
+      "added_at": "2026-12-24",
+      "title": "제조 및 물류 산업을 위한 로봇 기반 신기술 및 전략 공개",
+      "summary": "글로벌 제조 및 물류 현장에서 자동화와 효율성을 극대화하기 위한 새로운 로봇 기술과 중장기 물류 산업 전략이 공개될 예정입니다. 이는 전통적인 제조SCM과 풀필먼트 센터의 무인화 전환 속도를 가속화하는 핵심 동인으로 작용합니다.",
+      "tags": [
+        "물류로봇",
+        "제조SCM",
+        "스마트팩토리"
+      ],
+      "job_impact": "현장 물류 센터 운영 시 신규 도입되는 물류 로봇의 현장 정합성 검증, 작업 동선 최적화 및 로봇 연계 WMS/WCS 시스템 안정화 역량이 핵심 KPI로 부각될 것입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9xYXozOW1lclBqZVVSU19RYW5lV25lNE9DOVhHQmd0bURRM1dYcWxMTjVmZG1Uek9PLXI0REFxQUhpSUdkc2hxdHY1WThDYzVQUDNEX0s1ci1DOHfSAWBBVV95cUxQOHJOek5Cb1k1VE9xNm1jZFRwNUNESFZsajJoV0JINC0xa0xBdTYwaTRKbGJZRW1XeHk1M2p1S2tKNzZhaElfRmpaWjB3TVNhUHJuemE3SWVEa2M5dFNxdEk?oc=5"
+    },
+    {
+      "id": "news-4c24361372cc",
+      "category": "B",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "매일일보",
+      "date": "2026-12-21",
+      "added_at": "2026-12-24",
+      "title": "물류센터 운영 효율화를 위한 디지털 시뮬레이션 시스템 개발",
+      "summary": "물류센터 내부의 프로세스와 설비 운영을 가상으로 구현하여 최적의 작업 동선과 처리 용량을 미리 검증할 수 있는 시뮬레이션 시스템이 개발되었습니다. 센터 설계 단계부터 운영 최적화까지 리스크를 줄이는 데 기여합니다.",
+      "tags": [
+        "물류센터",
+        "시뮬레이션",
+        "디지털트윈"
+      ],
+      "job_impact": "센터 설계 및 신규 자동화 설비 도입 시 물동량 처리 병목 구간을 사전 예측하고, 작업자 동선 최적화를 통한 생산성(UPH) 향상과 운영 원가 절감 전략 수립에 활용됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5tVEVNdDFlZjF4U1hCdFNsZmY0VnhPU3pMQ2RyTG1WcDNzeGpuM1lGUHI0Y1lRR3ltd2FVdURjcE9vNTNMUDlOTlBWUmhiZVlKRmxQV3VHX1RKSjFia0tBbWtLSmo?oc=5"
     },
     {
       "id": "seed-a-001",
@@ -108,7 +352,11 @@
       "added_at": "2026-12-24",
       "title": "이커머스 풀필먼트 산업의 다품종 소량 피킹 구조와 고정비·변동비 특성",
       "summary": "유통·풀필먼트 업태는 소량 다빈도 주문 비중이 높아 입고·보관·피킹·포장·반품 처리 공정의 인건비와 포장재 변동비 비중이 크며, 물동량 규모에 따른 고정비 레버리지가 수익성을 좌우합니다.",
-      "tags": ["풀필먼트구조", "물류원가", "피킹생산성"],
+      "tags": [
+        "풀필먼트구조",
+        "물류원가",
+        "피킹생산성"
+      ],
       "job_impact": "주문 1건당 출고 원가(피킹·포장·배송비)를 분해 관리하고, 프로모션·명절 등 피크 시즌 물량 급증 시 작업 병목 구간(예시: 검수·포장 라인)을 사전에 완화하는 캐파 계획이 필수입니다.",
       "url": "https://www.kiet.re.kr/trends/indstService"
     },
@@ -122,7 +370,11 @@
       "added_at": "2026-12-24",
       "title": "에너지 비용 변동과 계절성 피크 속 콜드체인 정온 유지(온도 이탈 방지) 현안",
       "summary": "신선식품·의약품 등 저온 물류 수요가 꾸준히 늘면서 냉동·냉장 센터의 전력비 부담과 차량 상하차 도크 구간의 온도 이탈(콜드브레이크) 관리가 주요 현안으로 다뤄지고 있습니다.",
-      "tags": ["콜드체인", "정온관리", "에너지효율"],
+      "tags": [
+        "콜드체인",
+        "정온관리",
+        "에너지효율"
+      ],
       "job_impact": "IoT 온도 센서 기반 실시간 모니터링과 도크 쉘터·예냉 표준작업절차(SOP)를 정착시켜 품질 클레임과 폐기 손실을 줄이고, 전력 피크 시간대 냉동 설비 운영비를 최적화해야 합니다.",
       "url": "https://news.google.com/search?q=%EC%BD%9C%EB%93%9C%EC%B2%B4%EC%9D%B8+%EB%AC%BC%EB%A5%98&hl=ko&gl=KR&ceid=KR:ko"
     },
@@ -136,9 +388,49 @@
       "added_at": "2026-12-24",
       "title": "AI 수요예측 및 디지털 트윈 기반 제조 공급망 가시성(Visibility) 고도화 동향",
       "summary": "제조SCM 분야에서 과거 출하 실적과 외부 변수(계절성·프로모션·리드타임)를 결합한 AI 수요예측과 공급망 디지털 트윈을 통해 재고 과부족을 선제적으로 시뮬레이션하는 기술 도입이 이어지고 있습니다.",
-      "tags": ["AI수요예측", "공급망가시성", "디지털트윈"],
+      "tags": [
+        "AI수요예측",
+        "공급망가시성",
+        "디지털트윈"
+      ],
       "job_impact": "예측 오차율(MAPE 등)을 정기 점검하고 S&OP(판매·운영 계획) 회의에서 영업·생산·물류 간 재고 버퍼 기준을 데이터 기반으로 조율하는 역량이 요구됩니다.",
       "url": "https://www.kiet.re.kr/trends/indstEngine"
+    },
+    {
+      "id": "news-4baafcdcd529",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "경북매일",
+      "date": "2026-12-18",
+      "added_at": "2026-12-24",
+      "title": "대규모 풀필먼트 센터의 지역 인재 채용 및 고용 연계 동향",
+      "summary": "대형 물류센터와 지자체가 협력하여 지역 인재를 채용하는 모델이 확대되고 있습니다. 이는 센터 운영의 핵심 요소인 안정적인 현장 인력 수급 문제를 해결하고 지역 상생을 도모하는 중요한 운영 전략으로 작용합니다.",
+      "tags": [
+        "풀필먼트",
+        "인력관리",
+        "지역상생"
+      ],
+      "job_impact": "안정적인 현장 작업자 및 오퍼레이터 확보는 센터 내 처리 물동량의 변동성에 대응하고 피크 타임 SLA를 준수하는 데 직접적인 영향을 미치므로, 채용 연계 프로세스 관리가 중요합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1pR25Ob0Zxb1FwbEZLOXZhSzBVc3JuclRJcU5hZ3U2cVZqR3FabXNWNjUxYmgwRW4yTlhhSjJHRHpkRTlNd3phb2xRQnJuTVdZTGtXb0E3UE8wZw?oc=5"
+    },
+    {
+      "id": "news-37085f2f0f54",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-18",
+      "added_at": "2026-12-24",
+      "title": "대규모 풀필먼트 센터 현장 인력 채용 및 운영",
+      "summary": "물류센터 대규모 인력 확보는 피크 타임 처리 능력과 직접 연동되며, 지역 거점 물류 인프라 확장 시 안정적인 현장 인력 수급과 고용 안정성이 핵심 과제로 대두된다.",
+      "tags": [
+        "풀필먼트",
+        "현장인력",
+        "물류센터"
+      ],
+      "job_impact": "대규모 현장 인력 투입에 따른 단위 시간당 생산성 관리와 안전사고 예방 프로세스 구축이 센터 운영 KPI 달성의 핵심이다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1PUTlzOTlZcXUyVngxM2hDV0lZTFBxUkZ4RFVsREJzU2l1c1NBZHBuUnh5RWpYRGhWaU1TRW16em1tVHJSaE1vT3lkaWhMUEE0MEVzVGpQeWw0aTDSAWBBVV95cUxOLUJNLXgtNUJFcUZCZEtmSWxkTWFuZ2xIWjdPOEVBUWJYUnktRkFNbEVEM0NuZVotV09ScmNLdzlCV3NaQ2Nld0lMbG96TTExVGM2c0VHS3FNbzBTd0x6d0Y?oc=5"
     },
     {
       "id": "seed-d-002",
@@ -150,7 +442,11 @@
       "added_at": "2026-12-24",
       "title": "중소 셀러 대상 통합 풀필먼트(보관·포장·반품 일괄 위탁) 3PL 서비스 확장 전략",
       "summary": "단순 택배 운송 단가 경쟁에서 벗어나 입고·재고관리·합포장·반품 검수까지 묶어 제공하는 통합 3PL·풀필먼트 서비스로 객단가와 고객 락인(Lock-in)을 높이는 전략이 강화되고 있습니다.",
-      "tags": ["통합3PL", "반품물류", "서비스고도화"],
+      "tags": [
+        "통합3PL",
+        "반품물류",
+        "서비스고도화"
+      ],
       "job_impact": "화주사별 상이한 출고 마감 시간과 포장 규격을 WMS 표준 프로세스로 흡수하고, 반품 재입고 리드타임과 오배송률을 핵심 계약 SLA 지표로 관리해야 합니다.",
       "url": "https://news.google.com/search?q=%ED%92%80%ED%95%84%EB%A8%BC%ED%8A%B8+3PL+%EB%AC%BC%EB%A5%98&hl=ko&gl=KR&ceid=KR:ko"
     },
@@ -164,7 +460,11 @@
       "added_at": "2026-12-24",
       "title": "근거리 소매·편의점 콜드체인의 다빈도 소량 배송 및 온도대별 분리 운영 구조",
       "summary": "편의점·소형 점포 물류는 점포 내 저장 공간이 협소해 상온·냉장(저온)·냉동(초저온) 3온도대 분리 또는 멀티온도 차량 기반의 다빈도·정시 배송 체계가 산업 본질적 특성으로 자리 잡고 있습니다.",
-      "tags": ["3온도대", "정시배송", "점포물류"],
+      "tags": [
+        "3온도대",
+        "정시배송",
+        "점포물류"
+      ],
       "job_impact": "차량 적재율(체적·중량)과 점포별 납품 시간대 준수율(OTIF)을 동시에 높이기 위해 권역별 배송 노선(라우팅)과 롤테이너 상차 순서를 체계적으로 설계해야 합니다.",
       "url": "https://www.kiet.re.kr/trends/indstService"
     },
@@ -178,7 +478,11 @@
       "added_at": "2026-12-24",
       "title": "허브·서브 터미널 자동 분류기(휠소터·크로스벨트) 및 TMS 배차 최적화 동향",
       "summary": "택배·3PL 터미널의 소형·이형 화물 처리 효율을 높이는 자동 분류 설비 고도화와 함께, 실시간 교통·물량 데이터를 반영한 TMS(운송관리시스템) 동적 배차 솔루션 도입이 체크포인트로 꼽힙니다.",
-      "tags": ["자동분류기", "TMS", "운송최적화"],
+      "tags": [
+        "자동분류기",
+        "TMS",
+        "운송최적화"
+      ],
       "job_impact": "분류기 오분류율과 이형 화물 수작업 비중을 추적해 터미널 체류 시간을 단축하고, 공차율 저감 및 복화 운송 확대를 통해 간선 운송비를 절감하는 개선 활동이 핵심입니다.",
       "url": "https://finance.naver.com/research/industry_list.naver"
     },
@@ -192,7 +496,11 @@
       "added_at": "2026-12-24",
       "title": "글로벌 해상·항공 운임 변동성과 원자재·부품 조달 리드타임 불확실성 대응",
       "summary": "지정학적 변수와 항만 혼잡 여부에 따라 해상·항공 운임과 선복 수급이 수시로 변동하면서, 제조기업의 조달 리드타임 방어와 운송 수단 다변화가 지속적인 현안으로 남아 있습니다.",
-      "tags": ["운임변동성", "조달리드타임", "선복관리"],
+      "tags": [
+        "운임변동성",
+        "조달리드타임",
+        "선복관리"
+      ],
       "job_impact": "핵심 부품의 안전재고 수준을 리드타임 변동폭에 맞춰 주기적으로 재산정하고, 장기운송계약(SC)과 스팟(Spot) 물량 비중 및 비상 항공 전환 기준을 사전에 수립해야 합니다.",
       "url": "https://news.google.com/search?q=SCM+%ED%95%B4%EC%83%81%EC%9A%B4%EC%9E%84+%EA%B3%B5%EA%B8%89%EB%A7%9D&hl=ko&gl=KR&ceid=KR:ko"
     },
@@ -206,7 +514,11 @@
       "added_at": "2026-12-24",
       "title": "퀵커머스·점포 픽업 연계형 콜드체인 재고 공유 및 신선식품 폐기율 저감 모델",
       "summary": "오프라인 점포를 근거리 배송 거점으로 활용하는 퀵커머스·픽업 모델이 확산되며, 유통기한이 짧은 신선·간편식의 재고 가시성 확보와 폐기율 저감이 신규 운영모델의 성패를 가르고 있습니다.",
-      "tags": ["퀵커머스", "재고공유", "폐기율저감"],
+      "tags": [
+        "퀵커머스",
+        "재고공유",
+        "폐기율저감"
+      ],
       "job_impact": "선입선출(FEFO: 유통기한 우선 출고) 관리와 점포-센터 간 실시간 재고 동기화를 정교화해 결품 기회손실과 유통기한 임박 폐기 비용 사이의 균형점을 찾아야 합니다.",
       "url": "https://www.kiet.re.kr/trends/indstService"
     },
@@ -220,7 +532,11 @@
       "added_at": "2026-12-24",
       "title": "제조업 공급망(SCM)의 조달·생산·출하 연계 구조와 안전재고·리드타임 관리 특성",
       "summary": "제조SCM은 원부자재 조달(Inbound)부터 공장 내 생산·완제품 창고 보관·국내외 출하(Outbound)까지 긴 밸류체인으로 연결되어 있어 채찍효과(Bullwhip Effect) 완화와 재고회전율 관리가 핵심 특성입니다.",
-      "tags": ["제조SCM", "안전재고", "채찍효과"],
+      "tags": [
+        "제조SCM",
+        "안전재고",
+        "채찍효과"
+      ],
       "job_impact": "재고회전일수(DIO), 납기준수율, 보관·하역·운송비 비율을 통합 모니터링하며 생산계획 변동이 물류 창고 적재율과 배차 계획에 미치는 파급효과를 선제 조율해야 합니다.",
       "url": "https://www.kiet.re.kr/trends/indstMain"
     }
