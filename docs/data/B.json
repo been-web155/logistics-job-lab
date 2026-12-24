@@ -1,138 +1,246 @@
 {
-    "category":  "B",
-    "name":  "제품·기술 트렌드",
-    "last_checked_at":  "2026-12-24T21:15:37+09:00",
-    "last_updated_at":  "2026-12-24",
-    "count":  7,
-    "items":  [
-                  {
-                      "id":  "news-65c3b1bfdacf",
-                      "category":  "B",
-                      "sector":  "전체",
-                      "source_type":  "news",
-                      "source_name":  "Chosunbiz",
-                      "date":  "2026-12-23",
-                      "added_at":  "2026-12-24",
-                      "title":  "정부, 2035년까지 물류산업 AI 활용률 대폭 확대 추진",
-                      "summary":  "정부는 2035년까지 물류 산업 전반의 인공지능(AI) 활용률을 기존 수준에서 대폭 끌어올려 공급망 효율성을 극대화하는 중장기 전략을 추진합니다. 물류 현장의 디지털 전환 가속화와 자동화 시스템 도입이 핵심 과제로 다뤄지고 있습니다.",
-                      "tags":  [
-                                   "물류AI",
-                                   "디지털전환",
-                                   "스마트물류"
-                               ],
-                      "job_impact":  "센터 운영 및 배차 관리에서 AI 수요예측 및 최적화 알고리즘 도입이 필수 역량이 되며, 관련 기술 적응을 위한 현장 운영 프로세스 혁신이 요구됩니다.",
-                      "url":  "https://news.google.com/rss/articles/CBMihgFBVV95cUxPc3dZYzdSS0FKcEZ3d0tFLTdHa3RoNjFhZ3A2ZzJLbnZVVHBUVWhfQ0YyalhPNVFaV2s4b1hoaFNQdWlEU3llTTdGdjRtMHk2UWEtNmdlUDBaWWwyM1dxc0dlNXFpRThDOHJwa0hEV0FlNEk0aEpLUEszMGJCbllaRkhncVNnZ9IBmgFBVV95cUxQSjhhRG14bDNYMlA1UWZYVDBFWC1uNzFhYkJlQWMtRXRteHVMX3o4RDFKYktPMk9uaXgtOWZzMU5JOUpVYms2Q3FNODBvUkU4a1NQX3ZRaTFhdElVMGxvV3lsMW5tb0lCUnduRHFELWpYOXMxRDBaWGhMTlB2QS1kSTVjWGh6aGlaZDJYd3M2aFhQZjVpREExZ2t3?oc=5"
-                  },
-                  {
-                      "id":  "news-0f6804deb464",
-                      "category":  "B",
-                      "sector":  "유통·풀필먼트",
-                      "source_type":  "news",
-                      "source_name":  "서울경제",
-                      "date":  "2026-12-23",
-                      "added_at":  "2026-12-24",
-                      "title":  "자연어 기반 대화형 인터페이스를 활용한 풀필먼트 데이터 분석 고도화",
-                      "summary":  "일상 대화를 통해 풀필먼트 센터의 복잡한 물류 데이터를 분석하고 관리하는 기술이 도입되고 있다. 이를 통해 현장 관리자는 전문적인 쿼리 작성 없이도 재고와 출하 현황을 직관적으로 파악할 수 있다.",
-                      "tags":  [
-                                   "풀필먼트",
-                                   "물류데이터",
-                                   "자연어분석"
-                               ],
-                      "job_impact":  "센터 운영 데이터 접근성이 높아짐에 따라 실시간 재고 파악 및 병목 구간 분석 속도가 향상되며, 현장 지표(KPI) 관리의 효율성이 극대화된다.",
-                      "url":  "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5peE1mOFk5cHgxYURWa0pvOFdaYk1UckZOSEM3QWRFdFJ0U203TjFzcGFaYkoxdWRKOWFRZ21ZTzc4U1ROaXFxNGNvdFlLQ3NCZGfSAVNBVV95cUxQcWpqbExsUlhmdnEzSkQtVUcyenZHc2JLVEJJWXRYYWNicDhTSXQ0QVZTV20wdGRDVDZ4dlo1S3dLZnV4Ry1FWTZnUFVBcGtEUFhEYw?oc=5"
-                  },
-                  {
-                      "id":  "seed-b-001",
-                      "category":  "B",
-                      "sector":  "유통·풀필먼트",
-                      "source_type":  "naver_research",
-                      "source_name":  "증권사 산업리포트 (체크포인트)",
-                      "date":  "2026-12-22",
-                      "added_at":  "2026-12-24",
-                      "title":  "풀필먼트 센터 AMR·셔틀 기반 GTP(Goods-to-Person) 자동화 도입 체크포인트",
-                      "summary":  "다품종 소량 주문이 집중되는 유통·풀필먼트 센터에서 작업자 이동 동선을 줄이는 GTP(로봇이 선반·토트를 작업자에게 운반) 방식의 설비 투자와 ROI 회수 구조가 주목받고 있습니다.",
-                      "tags":  [
-                                   "스마트물류",
-                                   "GTP자동화",
-                                   "AMR"
-                               ],
-                      "job_impact":  "설비 도입 전 SKU 회전율(ABC 등급)을 분석해 고속 회전 품목과 자동화 구역을 분리 배치하고, 시간당 피킹 생산성(UPH) 및 설비 가동률 KPI를 관리하는 실무 관점이 핵심입니다.",
-                      "url":  "",
-                      "is_seed":  true
-                  },
-                  {
-                      "id":  "news-d6503e69c230",
-                      "category":  "B",
-                      "sector":  "제조SCM",
-                      "source_type":  "news",
-                      "source_name":  "연합뉴스",
-                      "date":  "2026-12-21",
-                      "added_at":  "2026-12-24",
-                      "title":  "제조 및 물류 산업을 위한 로봇 기반 신기술 및 전략 공개",
-                      "summary":  "글로벌 제조 및 물류 현장에서 자동화와 효율성을 극대화하기 위한 새로운 로봇 기술과 중장기 물류 산업 전략이 공개될 예정입니다. 이는 전통적인 제조SCM과 풀필먼트 센터의 무인화 전환 속도를 가속화하는 핵심 동인으로 작용합니다.",
-                      "tags":  [
-                                   "물류로봇",
-                                   "제조SCM",
-                                   "스마트팩토리"
-                               ],
-                      "job_impact":  "현장 물류 센터 운영 시 신규 도입되는 물류 로봇의 현장 정합성 검증, 작업 동선 최적화 및 로봇 연계 WMS/WCS 시스템 안정화 역량이 핵심 KPI로 부각될 것입니다.",
-                      "url":  "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9xYXozOW1lclBqZVVSU19RYW5lV25lNE9DOVhHQmd0bURRM1dYcWxMTjVmZG1Uek9PLXI0REFxQUhpSUdkc2hxdHY1WThDYzVQUDNEX0s1ci1DOHfSAWBBVV95cUxQOHJOek5Cb1k1VE9xNm1jZFRwNUNESFZsajJoV0JINC0xa0xBdTYwaTRKbGJZRW1XeHk1M2p1S2tKNzZhaElfRmpaWjB3TVNhUHJuemE3SWVEa2M5dFNxdEk?oc=5"
-                  },
-                  {
-                      "id":  "news-4c24361372cc",
-                      "category":  "B",
-                      "sector":  "택배·3PL",
-                      "source_type":  "news",
-                      "source_name":  "매일일보",
-                      "date":  "2026-12-21",
-                      "added_at":  "2026-12-24",
-                      "title":  "물류센터 운영 효율화를 위한 디지털 시뮬레이션 시스템 개발",
-                      "summary":  "물류센터 내부의 프로세스와 설비 운영을 가상으로 구현하여 최적의 작업 동선과 처리 용량을 미리 검증할 수 있는 시뮬레이션 시스템이 개발되었습니다. 센터 설계 단계부터 운영 최적화까지 리스크를 줄이는 데 기여합니다.",
-                      "tags":  [
-                                   "물류센터",
-                                   "시뮬레이션",
-                                   "디지털트윈"
-                               ],
-                      "job_impact":  "센터 설계 및 신규 자동화 설비 도입 시 물동량 처리 병목 구간을 사전 예측하고, 작업자 동선 최적화를 통한 생산성(UPH) 향상과 운영 원가 절감 전략 수립에 활용됩니다.",
-                      "url":  "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5tVEVNdDFlZjF4U1hCdFNsZmY0VnhPU3pMQ2RyTG1WcDNzeGpuM1lGUHI0Y1lRR3ltd2FVdURjcE9vNTNMUDlOTlBWUmhiZVlKRmxQV3VHX1RKSjFia0tBbWtLSmo?oc=5"
-                  },
-                  {
-                      "id":  "seed-b-002",
-                      "category":  "B",
-                      "sector":  "제조SCM",
-                      "source_type":  "kiet",
-                      "source_name":  "한국산업연구원(신성장동력산업)",
-                      "date":  "2026-12-18",
-                      "added_at":  "2026-12-24",
-                      "title":  "AI 수요예측 및 디지털 트윈 기반 제조 공급망 가시성(Visibility) 고도화 동향",
-                      "summary":  "제조SCM 분야에서 과거 출하 실적과 외부 변수(계절성·프로모션·리드타임)를 결합한 AI 수요예측과 공급망 디지털 트윈을 통해 재고 과부족을 선제적으로 시뮬레이션하는 기술 도입이 이어지고 있습니다.",
-                      "tags":  [
-                                   "AI수요예측",
-                                   "공급망가시성",
-                                   "디지털트윈"
-                               ],
-                      "job_impact":  "예측 오차율(MAPE 등)을 정기 점검하고 S\u0026OP(판매·운영 계획) 회의에서 영업·생산·물류 간 재고 버퍼 기준을 데이터 기반으로 조율하는 역량이 요구됩니다.",
-                      "url":  "",
-                      "is_seed":  true
-                  },
-                  {
-                      "id":  "seed-b-003",
-                      "category":  "B",
-                      "sector":  "택배·3PL",
-                      "source_type":  "naver_research",
-                      "source_name":  "증권사 산업리포트 (체크포인트)",
-                      "date":  "2026-12-15",
-                      "added_at":  "2026-12-24",
-                      "title":  "허브·서브 터미널 자동 분류기(휠소터·크로스벨트) 및 TMS 배차 최적화 동향",
-                      "summary":  "택배·3PL 터미널의 소형·이형 화물 처리 효율을 높이는 자동 분류 설비 고도화와 함께, 실시간 교통·물량 데이터를 반영한 TMS(운송관리시스템) 동적 배차 솔루션 도입이 체크포인트로 꼽힙니다.",
-                      "tags":  [
-                                   "자동분류기",
-                                   "TMS",
-                                   "운송최적화"
-                               ],
-                      "job_impact":  "분류기 오분류율과 이형 화물 수작업 비중을 추적해 터미널 체류 시간을 단축하고, 공차율 저감 및 복화 운송 확대를 통해 간선 운송비를 절감하는 개선 활동이 핵심입니다.",
-                      "url":  "",
-                      "is_seed":  true
-                  }
-              ]
+  "category": "B",
+  "name": "제품·기술 트렌드",
+  "last_checked_at": "2026-12-24T21:48:09+09:00",
+  "last_updated_at": "2026-12-24",
+  "count": 13,
+  "items": [
+    {
+      "id": "news-65c3b1bfdacf",
+      "category": "B",
+      "sector": "전체",
+      "source_type": "news",
+      "source_name": "Chosunbiz",
+      "date": "2026-12-23",
+      "added_at": "2026-12-24",
+      "title": "정부, 2035년까지 물류산업 AI 활용률 대폭 확대 추진",
+      "summary": "정부는 2035년까지 물류 산업 전반의 인공지능(AI) 활용률을 기존 수준에서 대폭 끌어올려 공급망 효율성을 극대화하는 중장기 전략을 추진합니다. 물류 현장의 디지털 전환 가속화와 자동화 시스템 도입이 핵심 과제로 다뤄지고 있습니다.",
+      "tags": [
+        "물류AI",
+        "디지털전환",
+        "스마트물류"
+      ],
+      "job_impact": "센터 운영 및 배차 관리에서 AI 수요예측 및 최적화 알고리즘 도입이 필수 역량이 되며, 관련 기술 적응을 위한 현장 운영 프로세스 혁신이 요구됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPc3dZYzdSS0FKcEZ3d0tFLTdHa3RoNjFhZ3A2ZzJLbnZVVHBUVWhfQ0YyalhPNVFaV2s4b1hoaFNQdWlEU3llTTdGdjRtMHk2UWEtNmdlUDBaWWwyM1dxc0dlNXFpRThDOHJwa0hEV0FlNEk0aEpLUEszMGJCbllaRkhncVNnZ9IBmgFBVV95cUxQSjhhRG14bDNYMlA1UWZYVDBFWC1uNzFhYkJlQWMtRXRteHVMX3o4RDFKYktPMk9uaXgtOWZzMU5JOUpVYms2Q3FNODBvUkU4a1NQX3ZRaTFhdElVMGxvV3lsMW5tb0lCUnduRHFELWpYOXMxRDBaWGhMTlB2QS1kSTVjWGh6aGlaZDJYd3M2aFhQZjVpREExZ2t3?oc=5"
+    },
+    {
+      "id": "news-0f6804deb464",
+      "category": "B",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "서울경제",
+      "date": "2026-12-23",
+      "added_at": "2026-12-24",
+      "title": "자연어 기반 대화형 인터페이스를 활용한 풀필먼트 데이터 분석 고도화",
+      "summary": "일상 대화를 통해 풀필먼트 센터의 복잡한 물류 데이터를 분석하고 관리하는 기술이 도입되고 있다. 이를 통해 현장 관리자는 전문적인 쿼리 작성 없이도 재고와 출하 현황을 직관적으로 파악할 수 있다.",
+      "tags": [
+        "풀필먼트",
+        "물류데이터",
+        "자연어분석"
+      ],
+      "job_impact": "센터 운영 데이터 접근성이 높아짐에 따라 실시간 재고 파악 및 병목 구간 분석 속도가 향상되며, 현장 지표(KPI) 관리의 효율성이 극대화된다.",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5peE1mOFk5cHgxYURWa0pvOFdaYk1UckZOSEM3QWRFdFJ0U203TjFzcGFaYkoxdWRKOWFRZ21ZTzc4U1ROaXFxNGNvdFlLQ3NCZGfSAVNBVV95cUxQcWpqbExsUlhmdnEzSkQtVUcyenZHc2JLVEJJWXRYYWNicDhTSXQ0QVZTV20wdGRDVDZ4dlo1S3dLZnV4Ry1FWTZnUFVBcGtEUFhEYw?oc=5"
+    },
+    {
+      "id": "seed-b-001",
+      "category": "B",
+      "sector": "유통·풀필먼트",
+      "source_type": "naver_research",
+      "source_name": "증권사 산업리포트 (체크포인트)",
+      "date": "2026-12-22",
+      "added_at": "2026-12-24",
+      "title": "풀필먼트 센터 AMR·셔틀 기반 GTP(Goods-to-Person) 자동화 도입 체크포인트",
+      "summary": "다품종 소량 주문이 집중되는 유통·풀필먼트 센터에서 작업자 이동 동선을 줄이는 GTP(로봇이 선반·토트를 작업자에게 운반) 방식의 설비 투자와 ROI 회수 구조가 주목받고 있습니다.",
+      "tags": [
+        "스마트물류",
+        "GTP자동화",
+        "AMR"
+      ],
+      "job_impact": "설비 도입 전 SKU 회전율(ABC 등급)을 분석해 고속 회전 품목과 자동화 구역을 분리 배치하고, 시간당 피킹 생산성(UPH) 및 설비 가동률 KPI를 관리하는 실무 관점이 핵심입니다.",
+      "url": "",
+      "is_seed": true
+    },
+    {
+      "id": "news-d6503e69c230",
+      "category": "B",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-21",
+      "added_at": "2026-12-24",
+      "title": "제조 및 물류 산업을 위한 로봇 기반 신기술 및 전략 공개",
+      "summary": "글로벌 제조 및 물류 현장에서 자동화와 효율성을 극대화하기 위한 새로운 로봇 기술과 중장기 물류 산업 전략이 공개될 예정입니다. 이는 전통적인 제조SCM과 풀필먼트 센터의 무인화 전환 속도를 가속화하는 핵심 동인으로 작용합니다.",
+      "tags": [
+        "물류로봇",
+        "제조SCM",
+        "스마트팩토리"
+      ],
+      "job_impact": "현장 물류 센터 운영 시 신규 도입되는 물류 로봇의 현장 정합성 검증, 작업 동선 최적화 및 로봇 연계 WMS/WCS 시스템 안정화 역량이 핵심 KPI로 부각될 것입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9xYXozOW1lclBqZVVSU19RYW5lV25lNE9DOVhHQmd0bURRM1dYcWxMTjVmZG1Uek9PLXI0REFxQUhpSUdkc2hxdHY1WThDYzVQUDNEX0s1ci1DOHfSAWBBVV95cUxQOHJOek5Cb1k1VE9xNm1jZFRwNUNESFZsajJoV0JINC0xa0xBdTYwaTRKbGJZRW1XeHk1M2p1S2tKNzZhaElfRmpaWjB3TVNhUHJuemE3SWVEa2M5dFNxdEk?oc=5"
+    },
+    {
+      "id": "news-4c24361372cc",
+      "category": "B",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "매일일보",
+      "date": "2026-12-21",
+      "added_at": "2026-12-24",
+      "title": "물류센터 운영 효율화를 위한 디지털 시뮬레이션 시스템 개발",
+      "summary": "물류센터 내부의 프로세스와 설비 운영을 가상으로 구현하여 최적의 작업 동선과 처리 용량을 미리 검증할 수 있는 시뮬레이션 시스템이 개발되었습니다. 센터 설계 단계부터 운영 최적화까지 리스크를 줄이는 데 기여합니다.",
+      "tags": [
+        "물류센터",
+        "시뮬레이션",
+        "디지털트윈"
+      ],
+      "job_impact": "센터 설계 및 신규 자동화 설비 도입 시 물동량 처리 병목 구간을 사전 예측하고, 작업자 동선 최적화를 통한 생산성(UPH) 향상과 운영 원가 절감 전략 수립에 활용됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5tVEVNdDFlZjF4U1hCdFNsZmY0VnhPU3pMQ2RyTG1WcDNzeGpuM1lGUHI0Y1lRR3ltd2FVdURjcE9vNTNMUDlOTlBWUmhiZVlKRmxQV3VHX1RKSjFia0tBbWtLSmo?oc=5"
+    },
+    {
+      "id": "seed-b-002",
+      "category": "B",
+      "sector": "제조SCM",
+      "source_type": "kiet",
+      "source_name": "한국산업연구원(신성장동력산업)",
+      "date": "2026-12-18",
+      "added_at": "2026-12-24",
+      "title": "AI 수요예측 및 디지털 트윈 기반 제조 공급망 가시성(Visibility) 고도화 동향",
+      "summary": "제조SCM 분야에서 과거 출하 실적과 외부 변수(계절성·프로모션·리드타임)를 결합한 AI 수요예측과 공급망 디지털 트윈을 통해 재고 과부족을 선제적으로 시뮬레이션하는 기술 도입이 이어지고 있습니다.",
+      "tags": [
+        "AI수요예측",
+        "공급망가시성",
+        "디지털트윈"
+      ],
+      "job_impact": "예측 오차율(MAPE 등)을 정기 점검하고 S&OP(판매·운영 계획) 회의에서 영업·생산·물류 간 재고 버퍼 기준을 데이터 기반으로 조율하는 역량이 요구됩니다.",
+      "url": "",
+      "is_seed": true
+    },
+    {
+      "id": "kiet-8e09c72f44e5",
+      "category": "B",
+      "sector": "유통·풀필먼트",
+      "source_type": "kiet",
+      "source_name": "한국산업연구원(신성장동력산업)",
+      "date": "2026-12-17",
+      "added_at": "2026-12-24",
+      "title": "글로벌 로봇산업 데이터로 본 서비스용 로봇 동향",
+      "summary": "글로벌 서비스용 로봇 산업의 최신 데이터를 분석한 동향 보고서로 물류 현장에서 활용되는 물류 로봇 및 자동화 설비의 기술 확산 추이를 점검할 수 있는 핵심 체크 포인트를 제공합니다.",
+      "tags": [
+        "서비스로봇",
+        "물류자동화",
+        "풀필먼트"
+      ],
+      "job_impact": "센터 내 피킹 및 운반 자동화를 위한 AMR, AGV 등 로봇 도입 시 생산성 지표(UPH) 향상과 투자 비용 회수 기간(ROI) 산정의 기준을 마련하는 데 기여합니다.",
+      "url": "https://www.kiet.re.kr/research/tpcView?tpc_no=21"
+    },
+    {
+      "id": "seed-b-003",
+      "category": "B",
+      "sector": "택배·3PL",
+      "source_type": "naver_research",
+      "source_name": "증권사 산업리포트 (체크포인트)",
+      "date": "2026-12-15",
+      "added_at": "2026-12-24",
+      "title": "허브·서브 터미널 자동 분류기(휠소터·크로스벨트) 및 TMS 배차 최적화 동향",
+      "summary": "택배·3PL 터미널의 소형·이형 화물 처리 효율을 높이는 자동 분류 설비 고도화와 함께, 실시간 교통·물량 데이터를 반영한 TMS(운송관리시스템) 동적 배차 솔루션 도입이 체크포인트로 꼽힙니다.",
+      "tags": [
+        "자동분류기",
+        "TMS",
+        "운송최적화"
+      ],
+      "job_impact": "분류기 오분류율과 이형 화물 수작업 비중을 추적해 터미널 체류 시간을 단축하고, 공차율 저감 및 복화 운송 확대를 통해 간선 운송비를 절감하는 개선 활동이 핵심입니다.",
+      "url": "",
+      "is_seed": true
+    },
+    {
+      "id": "kiet-bfa81019b68f",
+      "category": "B",
+      "sector": "제조SCM",
+      "source_type": "kiet",
+      "source_name": "한국산업연구원(신성장동력산업)",
+      "date": "2026-12-10",
+      "added_at": "2026-12-24",
+      "title": "글로벌 제조용 로봇 산업 동향 및 SCM 적용 분석",
+      "summary": "국제로봇연맹(IFR) 데이터를 바탕으로 글로벌 제조용 로봇 산업의 최신 동향을 파악합니다. 본문이 없는 메타데이터 분석으로, 제조 공정 및 공급망 내 로봇 도입 추이를 통해 생산성 향상과 물류 자동화의 방향성을 제시합니다.",
+      "tags": [
+        "제조용로봇",
+        "공장자동화",
+        "SCM"
+      ],
+      "job_impact": "제조 공정 및 SCM 현장에서의 로봇 도입 확산에 따른 설비 가동률 관리, 단위 시간당 생산성(UPH) 분석, 그리고 자동화 설비 투자 대비 효율성(ROI) 검증 역량이 중요해집니다.",
+      "url": "https://www.kiet.re.kr/research/tpcView?tpc_no=16"
+    },
+    {
+      "id": "kiet-1d8ec03db354",
+      "category": "B",
+      "sector": "제조SCM",
+      "source_type": "kiet",
+      "source_name": "한국산업연구원(신성장동력산업)",
+      "date": "2026-12-10",
+      "added_at": "2026-12-24",
+      "title": "미·중 AI 공급망 경쟁과 한국의 가치사슬 위치 및 피지컬 AI 부문 비교우위 분석",
+      "summary": "한국산업연구원의 이슈 브리핑 자료로, 미·중 AI 공급망 재편 속에서 AI 일반, 산업 AX, 그리고 물리적 자동화와 연계된 피지컬 AI 부문의 주요국 비교우위 구조를 점검하고 가치사슬 위치를 분석합니다.",
+      "tags": [
+        "AI공급망",
+        "피지컬AI",
+        "가치사슬"
+      ],
+      "job_impact": "제조SCM 및 스마트 물류 현장의 AI 자율화와 피지컬 AI 도입 시, 글로벌 기술 공급망 변화에 따른 리스크를 사전에 파악하고 물류 로보틱스 적용 타당성을 검토해야 합니다.",
+      "url": "https://www.kiet.re.kr/research/tpcView?tpc_no=17"
+    },
+    {
+      "id": "kiet-1da6c112a219",
+      "category": "B",
+      "sector": "전체",
+      "source_type": "kiet",
+      "source_name": "한국산업연구원(신성장동력산업)",
+      "date": "2026-11-30",
+      "added_at": "2026-12-24",
+      "title": "산업 전반의 AX 및 피지컬 AI 도입 동향",
+      "summary": "산업 자율화와 지능화를 촉진하는 AI 전환 및 피지컬 AI 동향을 다룬 연구보고서로, 물류 현장의 자율주행, 로보틱스, 지능형 SCM 고도화에 미치는 영향을 파악할 수 있는 핵심 체크 포인트를 제공합니다.",
+      "tags": [
+        "피지컬AI",
+        "물류자동화",
+        "AX전환"
+      ],
+      "job_impact": "현장 자동화 설비와 로봇 제어 시스템 도입 시 생산성 지표(KPI) 향상 및 오배송률 저감을 위한 운영 전략 수립에 시사점을 줍니다.",
+      "url": "https://www.kiet.re.kr/research/tpcView?tpc_no=10"
+    },
+    {
+      "id": "kiet-046559e8f191",
+      "category": "B",
+      "sector": "전체",
+      "source_type": "kiet",
+      "source_name": "한국산업연구원(신성장동력산업)",
+      "date": "2026-11-24",
+      "added_at": "2026-12-24",
+      "title": "주요국 피지컬 AI 전략 전개와 물류자동화 시사점",
+      "summary": "미국, EU, 일본, 중국 등 주요국의 피지컬 AI 정책 동향을 분석한 연구원으로, 향후 물류 현장의 자율주행 로봇과 지능형 자동화 설비 도입에 미치는 거시적 정책 환경과 기술 발전 방향을 제시하고 있다.",
+      "tags": [
+        "피지컬AI",
+        "물류자동화",
+        "스마트물류"
+      ],
+      "job_impact": "글로벌 피지컬 AI 기술 확산에 따른 물류센터 내 AMR·AGV 및 지능형 자동화 설비 도입 전략을 수립하고, 향후 생산성과 인프라 효율성을 제고하는 방향으로 운영 KPI를 재설정해야 합니다.",
+      "url": "https://www.kiet.re.kr/research/tpcView?tpc_no=6"
+    },
+    {
+      "id": "kiet-0793c26c14d0",
+      "category": "B",
+      "sector": "전체",
+      "source_type": "kiet",
+      "source_name": "한국산업연구원(신성장동력산업)",
+      "date": "2026-11-18",
+      "added_at": "2026-12-24",
+      "title": "산업 전반의 AX 및 피지컬 AI 도입 동향과 물류 적용",
+      "summary": "한국산업연구원의 산업 AX 및 피지컬 AI 동향 자료를 바탕으로 한 제조 및 물류 현장의 지능형 자동화 적용 가능성과 기술 융합 흐름을 점검합니다.",
+      "tags": [
+        "피지컬AI",
+        "산업AX",
+        "물류자동화"
+      ],
+      "job_impact": "피지컬 AI와 자율화 기술의 현장 도입에 따라 물류 센터 운영의 자동화 수준을 높이고 실시간 데이터 기반의 예지 보전 및 프로세스 최적화 전략을 수립해야 합니다.",
+      "url": "https://www.kiet.re.kr/research/tpcView?tpc_no=2"
+    }
+  ]
 }

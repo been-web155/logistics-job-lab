@@ -1,246 +1,300 @@
 {
-    "category":  "C",
-    "name":  "최근 이슈",
-    "last_checked_at":  "2026-12-24T21:15:37+09:00",
-    "last_updated_at":  "2026-12-24",
-    "count":  13,
-    "items":  [
-                  {
-                      "id":  "news-65cc1aefe64f",
-                      "category":  "C",
-                      "sector":  "택배·3PL",
-                      "source_type":  "news",
-                      "source_name":  "네이버 프리미엄콘텐츠",
-                      "date":  "2026-12-24",
-                      "added_at":  "2026-12-24",
-                      "title":  "택배 산업 내 점유율 및 경쟁 구도 재편",
-                      "summary":  "전통적인 택배 시장의 선두 주자 위상 변화와 함께 주요 물류 기업들의 시장 점유율 경쟁과 배송 서비스 체계가 급변하고 있습니다. 이에 따라 물류 업계는 전통적인 물동량 처리 방식을 넘어 새로운 운영 전략 마련이 요구됩니다.",
-                      "tags":  [
-                                   "택배시장",
-                                   "점유율경쟁",
-                                   "물류운영"
-                               ],
-                      "job_impact":  "택배 시장의 경쟁 심화에 대응하여 간선 및 배송 네트워크의 고정비를 절감하고, 라스트마일 서비스 품질 지표(SLA)를 개선하기 위한 효율적인 센터 운영 전략이 필수적입니다.",
-                      "url":  "https://news.google.com/rss/articles/CBMifkFVX3lxTE5fVnZXU00xbW83enB0X2xnWEhCdnVGX3NkZm50SzNuWm44RExwYWZOaHhWSnFaZU5NWkRDdlEyU1lTUktVVlU4b05YNGF0OVNVQWlNYU40X1Q1UXl2SVlfeEszTGxFdUJyeHR4d1JTM2pGYjJuWjVTdHhqWlkyQQ?oc=5"
-                  },
-                  {
-                      "id":  "news-34a8c6288463",
-                      "category":  "C",
-                      "sector":  "택배·3PL",
-                      "source_type":  "news",
-                      "source_name":  "김천인터넷뉴스",
-                      "date":  "2026-12-24",
-                      "added_at":  "2026-12-24",
-                      "title":  "AI 기반 항만 및 물류 산업 전환과 전문 역량 강화",
-                      "summary":  "인공지능 기술 도입으로 급변하는 항만 및 물류 산업 환경 속에서 전문성과 실무 역량을 갖춘 인재 확보의 중요성이 강조되고 있습니다. 시스템 고도화에 따른 현장 운영 인력의 전문성 제고가 핵심 과제로 부각되고 있습니다.",
-                      "tags":  [
-                                   "AI물류",
-                                   "물류전문가",
-                                   "스마트항만"
-                               ],
-                      "job_impact":  "AI 기반 물류 시스템 도입에 발맞추어 현장 운영 관리자는 신기술 적응력과 데이터 분석 역량을 강화하여 센터 운영 효율성 및 SLA를 최적화해야 합니다.",
-                      "url":  "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMkJSYmNEd011ajI1SWFRSkNzNU1RUS1qZy1Qa1pMeDRKS3J6cHI4WmZST2tUeVJsV09wMUZXX2ZJM0tnUUc1VUFPdlVWV09vUFJwempNMjFiaEwwdFJzQndGeWRIOWZIOWppV3hDUV9OOG9WSTdEWUdpX3h4Tld2NC13?oc=5"
-                  },
-                  {
-                      "id":  "news-1f7d637407cf",
-                      "category":  "C",
-                      "sector":  "제조SCM",
-                      "source_type":  "news",
-                      "source_name":  "연합뉴스",
-                      "date":  "2026-12-24",
-                      "added_at":  "2026-12-24",
-                      "title":  "지자체 축산기자재 종합물류센터 준공에 따른 SCM 인프라 확충",
-                      "summary":  "해남군이 축산기자재 종합물류센터를 준공하며 지역 내 농축산물 공급망의 거점 시설을 확보함. 물류 거점 다변화와 효율적인 자재 보관·공급 체계 구축이 가능해짐에 따라 지역 물류 효율성이 향상될 것으로 기대됨.",
-                      "tags":  [
-                                   "물류센터",
-                                   "축산기자재",
-                                   "공급망인프라"
-                               ],
-                      "job_impact":  "지역 거점 센터 준공에 따른 입출고 프로세스 정립, 재고 가시성 확보 및 보관 효율화 중심의 센터 운영 전략 수립이 요구됨.",
-                      "url":  "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSHBWUFpZem5JOTlnVWN2bmVLVWNPczJCM3NJdV9mODJQWlM3a3I2eUJtSVRaZjB3SUtDRE9oVWJyMWVoNUI3bVRsZHA0amptZTZXWS1hLWxTQkHSAWBBVV95cUxQU292YzMwdWdaeG80amprSnFLeXI4QjNWckNVSFlFT1BzMkpMVGRMZURwenpiZ2FZZ0dXdmFfNWk3MVhXa3hMd2x3N0VhN2VrR0EzRzdrN1YzTDR1YkR5UGc?oc=5"
-                  },
-                  {
-                      "id":  "seed-c-001",
-                      "category":  "C",
-                      "sector":  "택배·3PL",
-                      "source_type":  "news",
-                      "source_name":  "물류 산업 브리핑",
-                      "date":  "2026-12-23",
-                      "added_at":  "2026-12-24",
-                      "title":  "주7일 배송 체계 확산에 따른 허브 터미널 가동률 및 교대 인력 운영 과제",
-                      "summary":  "택배·3PL 업태 전반에서 휴일 배송 확대가 논의되며 주말 물량 편차에 맞춘 간선 배차, 터미널 가동 스케줄, 배송 기사 휴무 보장 체계가 핵심 현안으로 부상하고 있습니다.",
-                      "tags":  [
-                                   "주7일배송",
-                                   "터미널운영",
-                                   "배차최적화"
-                               ],
-                      "job_impact":  "요일별 물량 변동폭을 예측해 간선 차량 투입량과 상하차 작업자 교대조(예시: 주5일 순환 배치)를 유연하게 설계하고, 건당 원가 상승을 방어하는 SLA 관리 역량이 중요합니다.",
-                      "url":  "",
-                      "is_seed":  true
-                  },
-                  {
-                      "id":  "news-b49501adfd3c",
-                      "category":  "C",
-                      "sector":  "편의점·콜드체인",
-                      "source_type":  "news",
-                      "source_name":  "물류신문",
-                      "date":  "2026-12-23",
-                      "added_at":  "2026-12-24",
-                      "title":  "의약품 물류센터 화재 예방 및 안전 관리 체계 강화 동향",
-                      "summary":  "의약품 물류센터를 중심으로 화재 예방 및 시설 안전 관리의 중요성이 대두되고 있으며, 관련 지자체 표창 등 현장 안전 역량 제고 노력이 이어지고 있습니다. 콜드체인 및 특수 물류 인프라의 화재 안전성 확보는 필수적인 운영 과제입니다.",
-                      "tags":  [
-                                   "안전관리",
-                                   "의약품물류",
-                                   "콜드체인"
-                               ],
-                      "job_impact":  "물류센터 운영 시 화재 및 안전사고 예방 프로세스를 점검하고, 시설물 안전 관리 KPI를 수립하여 안정적인 공급망 연속성을 확보해야 합니다.",
-                      "url":  "https://news.google.com/rss/articles/CBMia0FVX3lxTE1oVW9oM0JBNG9ZVVR1WW80WjB2STV1WG1TT2swQjBYMTJ4WTEwd1hxSE91T0tNUWo4VVllOFllM3p3RlhHVm1Fb3FUd3BJa2dZcGUxMHBobzZpVnZxTy1WTnB4RDlyQVRNMTBZ?oc=5"
-                  },
-                  {
-                      "id":  "news-2b7c41695d23",
-                      "category":  "C",
-                      "sector":  "전체",
-                      "source_type":  "news",
-                      "source_name":  "물류신문",
-                      "date":  "2026-12-23",
-                      "added_at":  "2026-12-24",
-                      "title":  "정부, 2035년 물류산업 청사진 확정 및 글로벌 경쟁력 강화 전략",
-                      "summary":  "정부가 2035년을 목표로 국가 물류산업의 중장기 청사진을 확정하고 물류경쟁력 세계 10위권 진입을 추진한다. 인프라 고도화와 제도 정비를 통해 국내 물류 효율성을 높이고 글로벌 공급망 대응력을 강화하는 것이 핵심이다.",
-                      "tags":  [
-                                   "물류정책",
-                                   "물류경쟁력",
-                                   "중장기청사진"
-                               ],
-                      "job_impact":  "정부의 중장기 물류 정책 방향에 발맞추어 물류 센터 운영 효율성, 친환경 물류 전환, 그리고 표준화된 KPI 관리 체계의 선제적 도입이 요구되는 시점이다.",
-                      "url":  "https://news.google.com/rss/articles/CBMia0FVX3lxTE1SOTJBT3N3UTg5eDlkYnJSRTVUQkR4dXQzM3JZaC1VUGFnWWpyOWxYbFdlYjNSNElGNVk1ZEl0Z1BacmVKM1FyMUc0ZFo3SC1CZW5tTlpPMkFQYjJEUEpHZFJ3bC1DbE9qMXQ0?oc=5"
-                  },
-                  {
-                      "id":  "news-dd30a3f57d75",
-                      "category":  "C",
-                      "sector":  "택배·3PL",
-                      "source_type":  "news",
-                      "source_name":  "물류신문",
-                      "date":  "2026-12-22",
-                      "added_at":  "2026-12-24",
-                      "title":  "택배사 연계형 C2C 플랫폼 문앞배송 서비스 개편",
-                      "summary":  "개인 간 거래(C2C) 플랫폼이 물류 인프라를 보유한 공공·전문 택배망과 연계하여 방문 수거 및 문앞 배송 서비스를 개편함으로써 배송 편의성을 높이고 있습니다. 이는 물류 네트워크와의 제휴를 통한 라스트마일 효율화의 일환입니다.",
-                      "tags":  [
-                                   "택배서비스",
-                                   "라스트마일",
-                                   "C2C물류"
-                               ],
-                      "job_impact":  "택배 네트워크와 연계된 C2C 물류 처리 과정에서 집화 및 배송 리드타임 관리, 라스트마일 물류비 정산 구조 최적화 등 운영 효율성 확보가 핵심 과제로 대두됩니다.",
-                      "url":  "https://news.google.com/rss/articles/CBMia0FVX3lxTE1MNS03NjNCbHJMS1ZOd0dQNXpmd2JaWC0ybjBRVm40ZkVPOG01V09idnFWUXJ0NDVHRWNER21vSi16ZC02OGZMQlRfanhhWEV5aVlHWUlHUmVNVWVGR0dOTXlQWjJLdm1tS0dB?oc=5"
-                  },
-                  {
-                      "id":  "news-b21257b62f18",
-                      "category":  "C",
-                      "sector":  "택배·3PL",
-                      "source_type":  "news",
-                      "source_name":  "쉬핑뉴스넷",
-                      "date":  "2026-12-22",
-                      "added_at":  "2026-12-24",
-                      "title":  "운수업조사 결과 발표를 통한 물류산업 구조 파악",
-                      "summary":  "최신 운수업조사 잠정 결과를 바탕으로 국내 물류 및 운수 산업 전반의 업태별 구조적 변화와 시장 규모를 점검한다. 본문 세부 수치가 부재하므로 공식 통계 지표 발표에 따른 거시적 산업 동향 파악의 기준점으로 활용해야 한다.",
-                      "tags":  [
-                                   "물류산업통계",
-                                   "운수업조사",
-                                   "시장규모"
-                               ],
-                      "job_impact":  "국가 물류 통계 변화 추이를 파악하여 운송비용 변동 및 3PL 서비스 시장의 거시적 수요 예측과 운영 전략 수립에 반영해야 한다.",
-                      "url":  "https://news.google.com/rss/articles/CBMic0FVX3lxTFA5bjdRMFRiU3VuTXBicE1reExNWkFtd21XOHhKZGF5ZmRfZWJ5aUo0UkN2dFQ5YUdiQ0JLQms2UW9GXy1wMEpPVVdvZFNkVGh5bzNESjBwd0d2UTBCY2hrSGJnd21SNjRuMzZkS3pfN3UyV2M?oc=5"
-                  },
-                  {
-                      "id":  "news-f0ae9426cb7e",
-                      "category":  "C",
-                      "sector":  "편의점·콜드체인",
-                      "source_type":  "news",
-                      "source_name":  "히트뉴스",
-                      "date":  "2026-12-21",
-                      "added_at":  "2026-12-24",
-                      "title":  "물류센터 화재 예방 및 안전관리 체계 강화 동향",
-                      "summary":  "물류센터 내 대형 화재 사고 예방과 안전관리 체계 구축의 중요성이 강조되고 있다. 철저한 시설 점검과 선제적 예방 활동은 안정적인 공급망 운영을 위한 필수 요소로 자리 잡았다.",
-                      "tags":  [
-                                   "물류센터안전",
-                                   "화재예방",
-                                   "리스크관리"
-                               ],
-                      "job_impact":  "센터 운영 시 소방 및 안전관리 규정 준수, 비상 대응 매뉴얼 숙지, 시설물 점검 KPI 관리가 물류 시설의 리스크 관리 핵심 역량으로 작용한다.",
-                      "url":  "https://news.google.com/rss/articles/CBMia0FVX3lxTE13djBLXzVDUnYzRFlILXVaZ3Y2MDRpakprUzV5Q0VqNkRzNWdHZ1JjMHozRGNjQ2NJenl3NDJCWllScWExWW93TkJSUjRmYjUwODlrUVF4RkVCR3VpYWhxWm5DYWVjVnZLZWFF?oc=5"
-                  },
-                  {
-                      "id":  "seed-c-002",
-                      "category":  "C",
-                      "sector":  "편의점·콜드체인",
-                      "source_type":  "news",
-                      "source_name":  "물류 산업 브리핑",
-                      "date":  "2026-12-19",
-                      "added_at":  "2026-12-24",
-                      "title":  "에너지 비용 변동과 계절성 피크 속 콜드체인 정온 유지(온도 이탈 방지) 현안",
-                      "summary":  "신선식품·의약품 등 저온 물류 수요가 꾸준히 늘면서 냉동·냉장 센터의 전력비 부담과 차량 상하차 도크 구간의 온도 이탈(콜드브레이크) 관리가 주요 현안으로 다뤄지고 있습니다.",
-                      "tags":  [
-                                   "콜드체인",
-                                   "정온관리",
-                                   "에너지효율"
-                               ],
-                      "job_impact":  "IoT 온도 센서 기반 실시간 모니터링과 도크 쉘터·예냉 표준작업절차(SOP)를 정착시켜 품질 클레임과 폐기 손실을 줄이고, 전력 피크 시간대 냉동 설비 운영비를 최적화해야 합니다.",
-                      "url":  "",
-                      "is_seed":  true
-                  },
-                  {
-                      "id":  "news-4baafcdcd529",
-                      "category":  "C",
-                      "sector":  "유통·풀필먼트",
-                      "source_type":  "news",
-                      "source_name":  "경북매일",
-                      "date":  "2026-12-18",
-                      "added_at":  "2026-12-24",
-                      "title":  "대규모 풀필먼트 센터의 지역 인재 채용 및 고용 연계 동향",
-                      "summary":  "대형 물류센터와 지자체가 협력하여 지역 인재를 채용하는 모델이 확대되고 있습니다. 이는 센터 운영의 핵심 요소인 안정적인 현장 인력 수급 문제를 해결하고 지역 상생을 도모하는 중요한 운영 전략으로 작용합니다.",
-                      "tags":  [
-                                   "풀필먼트",
-                                   "인력관리",
-                                   "지역상생"
-                               ],
-                      "job_impact":  "안정적인 현장 작업자 및 오퍼레이터 확보는 센터 내 처리 물동량의 변동성에 대응하고 피크 타임 SLA를 준수하는 데 직접적인 영향을 미치므로, 채용 연계 프로세스 관리가 중요합니다.",
-                      "url":  "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1pR25Ob0Zxb1FwbEZLOXZhSzBVc3JuclRJcU5hZ3U2cVZqR3FabXNWNjUxYmgwRW4yTlhhSjJHRHpkRTlNd3phb2xRQnJuTVdZTGtXb0E3UE8wZw?oc=5"
-                  },
-                  {
-                      "id":  "news-37085f2f0f54",
-                      "category":  "C",
-                      "sector":  "유통·풀필먼트",
-                      "source_type":  "news",
-                      "source_name":  "연합뉴스",
-                      "date":  "2026-12-18",
-                      "added_at":  "2026-12-24",
-                      "title":  "대규모 풀필먼트 센터 현장 인력 채용 및 운영",
-                      "summary":  "물류센터 대규모 인력 확보는 피크 타임 처리 능력과 직접 연동되며, 지역 거점 물류 인프라 확장 시 안정적인 현장 인력 수급과 고용 안정성이 핵심 과제로 대두된다.",
-                      "tags":  [
-                                   "풀필먼트",
-                                   "현장인력",
-                                   "물류센터"
-                               ],
-                      "job_impact":  "대규모 현장 인력 투입에 따른 단위 시간당 생산성 관리와 안전사고 예방 프로세스 구축이 센터 운영 KPI 달성의 핵심이다.",
-                      "url":  "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1PUTlzOTlZcXUyVngxM2hDV0lZTFBxUkZ4RFVsREJzU2l1c1NBZHBuUnh5RWpYRGhWaU1TRW16em1tVHJSaE1vT3lkaWhMUEE0MEVzVGpQeWw0aTDSAWBBVV95cUxOLUJNLXgtNUJFcUZCZEtmSWxkTWFuZ2xIWjdPOEVBUWJYUnktRkFNbEVEM0NuZVotV09ScmNLdzlCV3NaQ2Nld0lMbG96TTExVGM2c0VHS3FNbzBTd0x6d0Y?oc=5"
-                  },
-                  {
-                      "id":  "seed-c-003",
-                      "category":  "C",
-                      "sector":  "제조SCM",
-                      "source_type":  "news",
-                      "source_name":  "물류 산업 브리핑",
-                      "date":  "2026-12-14",
-                      "added_at":  "2026-12-24",
-                      "title":  "글로벌 해상·항공 운임 변동성과 원자재·부품 조달 리드타임 불확실성 대응",
-                      "summary":  "지정학적 변수와 항만 혼잡 여부에 따라 해상·항공 운임과 선복 수급이 수시로 변동하면서, 제조기업의 조달 리드타임 방어와 운송 수단 다변화가 지속적인 현안으로 남아 있습니다.",
-                      "tags":  [
-                                   "운임변동성",
-                                   "조달리드타임",
-                                   "선복관리"
-                               ],
-                      "job_impact":  "핵심 부품의 안전재고 수준을 리드타임 변동폭에 맞춰 주기적으로 재산정하고, 장기운송계약(SC)과 스팟(Spot) 물량 비중 및 비상 항공 전환 기준을 사전에 수립해야 합니다.",
-                      "url":  "",
-                      "is_seed":  true
-                  }
-              ]
+  "category": "C",
+  "name": "최근 이슈",
+  "last_checked_at": "2026-12-24T21:48:09+09:00",
+  "last_updated_at": "2026-12-24",
+  "count": 16,
+  "items": [
+    {
+      "id": "news-ac8e9d565f9f",
+      "category": "C",
+      "sector": "편의점·콜드체인",
+      "source_type": "news",
+      "source_name": "MEDI:GATE NEWS",
+      "date": "2026-12-24",
+      "added_at": "2026-12-24",
+      "title": "의약품 물류센터 화재 예방 및 안전관리 체계 강화 현안",
+      "summary": "의약품 및 콜드체인 물류센터를 중심으로 화재 예방 등 안전관리 공로 표창 사례가 보도되었습니다. 이는 민감 화물의 안정적인 공급망 유지와 사고 예방을 위한 시설 안전 관리의 중요성을 시사합니다.",
+      "tags": [
+        "콜드체인",
+        "안전관리",
+        "물류센터"
+      ],
+      "job_impact": "센터 운영 시 소방 및 안전 관리 프로세스를 점검하고, 사고 발생 리스크를 최소화하여 중단 없는 의약품 공급망 SLA를 유지하는 능력이 요구됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9uMnczazhmbF9sZ01mMnhUSDN5RkEtelhGYmJCUUR0YkU2LVVFNG9SVDBzbl9ITHRWN2RKUmtVSl9qOWZKa2cwczBfa2doR0dHOEYwdWd1MA?oc=5"
+    },
+    {
+      "id": "news-65cc1aefe64f",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "네이버 프리미엄콘텐츠",
+      "date": "2026-12-24",
+      "added_at": "2026-12-24",
+      "title": "택배 산업 내 점유율 및 경쟁 구도 재편",
+      "summary": "전통적인 택배 시장의 선두 주자 위상 변화와 함께 주요 물류 기업들의 시장 점유율 경쟁과 배송 서비스 체계가 급변하고 있습니다. 이에 따라 물류 업계는 전통적인 물동량 처리 방식을 넘어 새로운 운영 전략 마련이 요구됩니다.",
+      "tags": [
+        "택배시장",
+        "점유율경쟁",
+        "물류운영"
+      ],
+      "job_impact": "택배 시장의 경쟁 심화에 대응하여 간선 및 배송 네트워크의 고정비를 절감하고, 라스트마일 서비스 품질 지표(SLA)를 개선하기 위한 효율적인 센터 운영 전략이 필수적입니다.",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5fVnZXU00xbW83enB0X2xnWEhCdnVGX3NkZm50SzNuWm44RExwYWZOaHhWSnFaZU5NWkRDdlEyU1lTUktVVlU4b05YNGF0OVNVQWlNYU40X1Q1UXl2SVlfeEszTGxFdUJyeHR4d1JTM2pGYjJuWjVTdHhqWlkyQQ?oc=5"
+    },
+    {
+      "id": "news-34a8c6288463",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "김천인터넷뉴스",
+      "date": "2026-12-24",
+      "added_at": "2026-12-24",
+      "title": "AI 기반 항만 및 물류 산업 전환과 전문 역량 강화",
+      "summary": "인공지능 기술 도입으로 급변하는 항만 및 물류 산업 환경 속에서 전문성과 실무 역량을 갖춘 인재 확보의 중요성이 강조되고 있습니다. 시스템 고도화에 따른 현장 운영 인력의 전문성 제고가 핵심 과제로 부각되고 있습니다.",
+      "tags": [
+        "AI물류",
+        "물류전문가",
+        "스마트항만"
+      ],
+      "job_impact": "AI 기반 물류 시스템 도입에 발맞추어 현장 운영 관리자는 신기술 적응력과 데이터 분석 역량을 강화하여 센터 운영 효율성 및 SLA를 최적화해야 합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMkJSYmNEd011ajI1SWFRSkNzNU1RUS1qZy1Qa1pMeDRKS3J6cHI4WmZST2tUeVJsV09wMUZXX2ZJM0tnUUc1VUFPdlVWV09vUFJwempNMjFiaEwwdFJzQndGeWRIOWZIOWppV3hDUV9OOG9WSTdEWUdpX3h4Tld2NC13?oc=5"
+    },
+    {
+      "id": "news-1f7d637407cf",
+      "category": "C",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-24",
+      "added_at": "2026-12-24",
+      "title": "지자체 축산기자재 종합물류센터 준공에 따른 SCM 인프라 확충",
+      "summary": "해남군이 축산기자재 종합물류센터를 준공하며 지역 내 농축산물 공급망의 거점 시설을 확보함. 물류 거점 다변화와 효율적인 자재 보관·공급 체계 구축이 가능해짐에 따라 지역 물류 효율성이 향상될 것으로 기대됨.",
+      "tags": [
+        "물류센터",
+        "축산기자재",
+        "공급망인프라"
+      ],
+      "job_impact": "지역 거점 센터 준공에 따른 입출고 프로세스 정립, 재고 가시성 확보 및 보관 효율화 중심의 센터 운영 전략 수립이 요구됨.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSHBWUFpZem5JOTlnVWN2bmVLVWNPczJCM3NJdV9mODJQWlM3a3I2eUJtSVRaZjB3SUtDRE9oVWJyMWVoNUI3bVRsZHA0amptZTZXWS1hLWxTQkHSAWBBVV95cUxQU292YzMwdWdaeG80amprSnFLeXI4QjNWckNVSFlFT1BzMkpMVGRMZURwenpiZ2FZZ0dXdmFfNWk3MVhXa3hMd2x3N0VhN2VrR0EzRzdrN1YzTDR1YkR5UGc?oc=5"
+    },
+    {
+      "id": "seed-c-001",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "물류 산업 브리핑",
+      "date": "2026-12-23",
+      "added_at": "2026-12-24",
+      "title": "주7일 배송 체계 확산에 따른 허브 터미널 가동률 및 교대 인력 운영 과제",
+      "summary": "택배·3PL 업태 전반에서 휴일 배송 확대가 논의되며 주말 물량 편차에 맞춘 간선 배차, 터미널 가동 스케줄, 배송 기사 휴무 보장 체계가 핵심 현안으로 부상하고 있습니다.",
+      "tags": [
+        "주7일배송",
+        "터미널운영",
+        "배차최적화"
+      ],
+      "job_impact": "요일별 물량 변동폭을 예측해 간선 차량 투입량과 상하차 작업자 교대조(예시: 주5일 순환 배치)를 유연하게 설계하고, 건당 원가 상승을 방어하는 SLA 관리 역량이 중요합니다.",
+      "url": "",
+      "is_seed": true
+    },
+    {
+      "id": "news-b49501adfd3c",
+      "category": "C",
+      "sector": "편의점·콜드체인",
+      "source_type": "news",
+      "source_name": "물류신문",
+      "date": "2026-12-23",
+      "added_at": "2026-12-24",
+      "title": "의약품 물류센터 화재 예방 및 안전 관리 체계 강화 동향",
+      "summary": "의약품 물류센터를 중심으로 화재 예방 및 시설 안전 관리의 중요성이 대두되고 있으며, 관련 지자체 표창 등 현장 안전 역량 제고 노력이 이어지고 있습니다. 콜드체인 및 특수 물류 인프라의 화재 안전성 확보는 필수적인 운영 과제입니다.",
+      "tags": [
+        "안전관리",
+        "의약품물류",
+        "콜드체인"
+      ],
+      "job_impact": "물류센터 운영 시 화재 및 안전사고 예방 프로세스를 점검하고, 시설물 안전 관리 KPI를 수립하여 안정적인 공급망 연속성을 확보해야 합니다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1oVW9oM0JBNG9ZVVR1WW80WjB2STV1WG1TT2swQjBYMTJ4WTEwd1hxSE91T0tNUWo4VVllOFllM3p3RlhHVm1Fb3FUd3BJa2dZcGUxMHBobzZpVnZxTy1WTnB4RDlyQVRNMTBZ?oc=5"
+    },
+    {
+      "id": "news-2b7c41695d23",
+      "category": "C",
+      "sector": "전체",
+      "source_type": "news",
+      "source_name": "물류신문",
+      "date": "2026-12-23",
+      "added_at": "2026-12-24",
+      "title": "정부, 2035년 물류산업 청사진 확정 및 글로벌 경쟁력 강화 전략",
+      "summary": "정부가 2035년을 목표로 국가 물류산업의 중장기 청사진을 확정하고 물류경쟁력 세계 10위권 진입을 추진한다. 인프라 고도화와 제도 정비를 통해 국내 물류 효율성을 높이고 글로벌 공급망 대응력을 강화하는 것이 핵심이다.",
+      "tags": [
+        "물류정책",
+        "물류경쟁력",
+        "중장기청사진"
+      ],
+      "job_impact": "정부의 중장기 물류 정책 방향에 발맞추어 물류 센터 운영 효율성, 친환경 물류 전환, 그리고 표준화된 KPI 관리 체계의 선제적 도입이 요구되는 시점이다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1SOTJBT3N3UTg5eDlkYnJSRTVUQkR4dXQzM3JZaC1VUGFnWWpyOWxYbFdlYjNSNElGNVk1ZEl0Z1BacmVKM1FyMUc0ZFo3SC1CZW5tTlpPMkFQYjJEUEpHZFJ3bC1DbE9qMXQ0?oc=5"
+    },
+    {
+      "id": "news-dd30a3f57d75",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "물류신문",
+      "date": "2026-12-22",
+      "added_at": "2026-12-24",
+      "title": "택배사 연계형 C2C 플랫폼 문앞배송 서비스 개편",
+      "summary": "개인 간 거래(C2C) 플랫폼이 물류 인프라를 보유한 공공·전문 택배망과 연계하여 방문 수거 및 문앞 배송 서비스를 개편함으로써 배송 편의성을 높이고 있습니다. 이는 물류 네트워크와의 제휴를 통한 라스트마일 효율화의 일환입니다.",
+      "tags": [
+        "택배서비스",
+        "라스트마일",
+        "C2C물류"
+      ],
+      "job_impact": "택배 네트워크와 연계된 C2C 물류 처리 과정에서 집화 및 배송 리드타임 관리, 라스트마일 물류비 정산 구조 최적화 등 운영 효율성 확보가 핵심 과제로 대두됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1MNS03NjNCbHJMS1ZOd0dQNXpmd2JaWC0ybjBRVm40ZkVPOG01V09idnFWUXJ0NDVHRWNER21vSi16ZC02OGZMQlRfanhhWEV5aVlHWUlHUmVNVWVGR0dOTXlQWjJLdm1tS0dB?oc=5"
+    },
+    {
+      "id": "news-b21257b62f18",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "쉬핑뉴스넷",
+      "date": "2026-12-22",
+      "added_at": "2026-12-24",
+      "title": "운수업조사 결과 발표를 통한 물류산업 구조 파악",
+      "summary": "최신 운수업조사 잠정 결과를 바탕으로 국내 물류 및 운수 산업 전반의 업태별 구조적 변화와 시장 규모를 점검한다. 본문 세부 수치가 부재하므로 공식 통계 지표 발표에 따른 거시적 산업 동향 파악의 기준점으로 활용해야 한다.",
+      "tags": [
+        "물류산업통계",
+        "운수업조사",
+        "시장규모"
+      ],
+      "job_impact": "국가 물류 통계 변화 추이를 파악하여 운송비용 변동 및 3PL 서비스 시장의 거시적 수요 예측과 운영 전략 수립에 반영해야 한다.",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA5bjdRMFRiU3VuTXBicE1reExNWkFtd21XOHhKZGF5ZmRfZWJ5aUo0UkN2dFQ5YUdiQ0JLQms2UW9GXy1wMEpPVVdvZFNkVGh5bzNESjBwd0d2UTBCY2hrSGJnd21SNjRuMzZkS3pfN3UyV2M?oc=5"
+    },
+    {
+      "id": "news-18202163823c",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "동아일보",
+      "date": "2026-12-22",
+      "added_at": "2026-12-24",
+      "title": "택배업계 주 7일 배송 도입에 따른 운영 모델 경쟁",
+      "summary": "택배 업계가 주 7일 배송 체계를 본격 도입하며 휴일 배송 경쟁이 가속화되고 있습니다. 이는 소비자의 빠른 배송 니즈를 충족하기 위한 전략이나, 물류 센터 운영 및 배송 인력의 스케줄 관리 방식에 큰 변화를 요구하고 있습니다.",
+      "tags": [
+        "주7일배송",
+        "택배운영",
+        "라스트마일"
+      ],
+      "job_impact": "주 7일 배송에 대응하기 위해 유연 근무 스케줄링, 휴일 가동 센터의 고정비 최적화, 그리고 서비스 수준(SLA) 유지를 위한 실시간 배차 및 재고 관리 프로세스 개편이 필수적입니다.",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9XYkJVV3hLRzRiQXFMYldDV1R3TnpDYTJTVGpESXlBMm5YR0J2SjVOTV9McWhDSVJLR0VQeTNNS2pBQUZTUkdwdWt5ektsbnpDYmZramF1UHd2WkxiUE14RHB6aE5QblVxR1dFRHJqVUYzVlVGT3fSAWZBVV95cUxQTlVPMzA0RnNndEdIQVlfQTUwc2JTOC1xTUdhcl9JZldaZ1UyMC1hcnFXME9GcW8wZkFTaXd1OVJsRDNMX2Qta19kcjRObEtudkFzNHFjUnZjaGdvY2RhNDVCNWxtbUE?oc=5"
+    },
+    {
+      "id": "news-f0ae9426cb7e",
+      "category": "C",
+      "sector": "편의점·콜드체인",
+      "source_type": "news",
+      "source_name": "히트뉴스",
+      "date": "2026-12-21",
+      "added_at": "2026-12-24",
+      "title": "물류센터 화재 예방 및 안전관리 체계 강화 동향",
+      "summary": "물류센터 내 대형 화재 사고 예방과 안전관리 체계 구축의 중요성이 강조되고 있다. 철저한 시설 점검과 선제적 예방 활동은 안정적인 공급망 운영을 위한 필수 요소로 자리 잡았다.",
+      "tags": [
+        "물류센터안전",
+        "화재예방",
+        "리스크관리"
+      ],
+      "job_impact": "센터 운영 시 소방 및 안전관리 규정 준수, 비상 대응 매뉴얼 숙지, 시설물 점검 KPI 관리가 물류 시설의 리스크 관리 핵심 역량으로 작용한다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13djBLXzVDUnYzRFlILXVaZ3Y2MDRpakprUzV5Q0VqNkRzNWdHZ1JjMHozRGNjQ2NJenl3NDJCWllScWExWW93TkJSUjRmYjUwODlrUVF4RkVCR3VpYWhxWm5DYWVjVnZLZWFF?oc=5"
+    },
+    {
+      "id": "seed-c-002",
+      "category": "C",
+      "sector": "편의점·콜드체인",
+      "source_type": "news",
+      "source_name": "물류 산업 브리핑",
+      "date": "2026-12-19",
+      "added_at": "2026-12-24",
+      "title": "에너지 비용 변동과 계절성 피크 속 콜드체인 정온 유지(온도 이탈 방지) 현안",
+      "summary": "신선식품·의약품 등 저온 물류 수요가 꾸준히 늘면서 냉동·냉장 센터의 전력비 부담과 차량 상하차 도크 구간의 온도 이탈(콜드브레이크) 관리가 주요 현안으로 다뤄지고 있습니다.",
+      "tags": [
+        "콜드체인",
+        "정온관리",
+        "에너지효율"
+      ],
+      "job_impact": "IoT 온도 센서 기반 실시간 모니터링과 도크 쉘터·예냉 표준작업절차(SOP)를 정착시켜 품질 클레임과 폐기 손실을 줄이고, 전력 피크 시간대 냉동 설비 운영비를 최적화해야 합니다.",
+      "url": "",
+      "is_seed": true
+    },
+    {
+      "id": "news-4baafcdcd529",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "경북매일",
+      "date": "2026-12-18",
+      "added_at": "2026-12-24",
+      "title": "대규모 풀필먼트 센터의 지역 인재 채용 및 고용 연계 동향",
+      "summary": "대형 물류센터와 지자체가 협력하여 지역 인재를 채용하는 모델이 확대되고 있습니다. 이는 센터 운영의 핵심 요소인 안정적인 현장 인력 수급 문제를 해결하고 지역 상생을 도모하는 중요한 운영 전략으로 작용합니다.",
+      "tags": [
+        "풀필먼트",
+        "인력관리",
+        "지역상생"
+      ],
+      "job_impact": "안정적인 현장 작업자 및 오퍼레이터 확보는 센터 내 처리 물동량의 변동성에 대응하고 피크 타임 SLA를 준수하는 데 직접적인 영향을 미치므로, 채용 연계 프로세스 관리가 중요합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1pR25Ob0Zxb1FwbEZLOXZhSzBVc3JuclRJcU5hZ3U2cVZqR3FabXNWNjUxYmgwRW4yTlhhSjJHRHpkRTlNd3phb2xRQnJuTVdZTGtXb0E3UE8wZw?oc=5"
+    },
+    {
+      "id": "news-37085f2f0f54",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-18",
+      "added_at": "2026-12-24",
+      "title": "대규모 풀필먼트 센터 현장 인력 채용 및 운영",
+      "summary": "물류센터 대규모 인력 확보는 피크 타임 처리 능력과 직접 연동되며, 지역 거점 물류 인프라 확장 시 안정적인 현장 인력 수급과 고용 안정성이 핵심 과제로 대두된다.",
+      "tags": [
+        "풀필먼트",
+        "현장인력",
+        "물류센터"
+      ],
+      "job_impact": "대규모 현장 인력 투입에 따른 단위 시간당 생산성 관리와 안전사고 예방 프로세스 구축이 센터 운영 KPI 달성의 핵심이다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1PUTlzOTlZcXUyVngxM2hDV0lZTFBxUkZ4RFVsREJzU2l1c1NBZHBuUnh5RWpYRGhWaU1TRW16em1tVHJSaE1vT3lkaWhMUEE0MEVzVGpQeWw0aTDSAWBBVV95cUxOLUJNLXgtNUJFcUZCZEtmSWxkTWFuZ2xIWjdPOEVBUWJYUnktRkFNbEVEM0NuZVotV09ScmNLdzlCV3NaQ2Nld0lMbG96TTExVGM2c0VHS3FNbzBTd0x6d0Y?oc=5"
+    },
+    {
+      "id": "news-143d8a253bc5",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "뉴스웍스",
+      "date": "2026-12-18",
+      "added_at": "2026-12-24",
+      "title": "대규모 풀필먼트 센터 인력 채용과 지역 일자리 협력",
+      "summary": "대규모 풀필먼트 거점 확충에 따른 대규모 인력 채용 진행 및 지자체 연계 일자리 창출 협약 체결 현황. 센터 운영 효율성 제고와 지역 고용 연계에 초점.",
+      "tags": [
+        "풀필먼트",
+        "물류인력",
+        "센터운영"
+      ],
+      "job_impact": "대규모 인력 수급 변동은 센터 가동률, 피킹·패킹 생산성 및 인건비 원가 구조에 직접적 영향을 미치므로 단계별 온보딩 및 인력 운영 최적화가 필수적이다.",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5XNDhUeUI5Y20ySjgwTkZmbnNwUlBBR2JYMlVMN0V1UmNrVXdCd3dHaUVndWdwS2VXN2hHSm9rTzVxMlNud0d1RnMxOER0b3BaaENlb1gtTWxmcHJ3bUJvTmVmQjJrcHM4cGg4MVpWd9IBc0FVX3lxTE43MXMzWk1BQUhFSktkcDRCVWxobWo1ZmlidWtoTnJkdVRfVXl0SEJEVjVEYWJLQzBmYndHQTFEM2NlR3c4eUhUZktmaDktM0dDSnlUMnE0WTNINDlPbG9XcDNzaExGRDkzTXM5SG1PdDdTSFk?oc=5"
+    },
+    {
+      "id": "seed-c-003",
+      "category": "C",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "물류 산업 브리핑",
+      "date": "2026-12-14",
+      "added_at": "2026-12-24",
+      "title": "글로벌 해상·항공 운임 변동성과 원자재·부품 조달 리드타임 불확실성 대응",
+      "summary": "지정학적 변수와 항만 혼잡 여부에 따라 해상·항공 운임과 선복 수급이 수시로 변동하면서, 제조기업의 조달 리드타임 방어와 운송 수단 다변화가 지속적인 현안으로 남아 있습니다.",
+      "tags": [
+        "운임변동성",
+        "조달리드타임",
+        "선복관리"
+      ],
+      "job_impact": "핵심 부품의 안전재고 수준을 리드타임 변동폭에 맞춰 주기적으로 재산정하고, 장기운송계약(SC)과 스팟(Spot) 물량 비중 및 비상 항공 전환 기준을 사전에 수립해야 합니다.",
+      "url": "",
+      "is_seed": true
+    }
+  ]
 }
