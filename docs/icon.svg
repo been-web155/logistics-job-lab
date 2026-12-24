@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="물류LAB 아이콘">
+  <rect width="192" height="192" rx="40" fill="#F5C400"/>
+  <g fill="none" stroke="#1E1E1E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="96,38 148,66 148,126 96,154 44,126 44,66"/>
+    <polyline points="44,66 96,94 148,66"/>
+    <line x1="96" y1="94" x2="96" y2="154"/>
+    <line x1="70" y1="52" x2="122" y2="80"/>
+  </g>
+</svg>

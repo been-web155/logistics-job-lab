@@ -1,0 +1,145 @@
+app:
+  name: "물류LAB"
+  timezone: "Asia/Seoul"
+  new_badge_days: 7
+
+gemini:
+  model: "gemini-3.5-flash-lite"
+  api_version: "v1"
+  max_retries: 3
+  base_backoff_seconds: 2.0
+  max_items_per_run: 25
+
+paths:
+  canonical_items: "data/items.json"
+  state_file: "data/state.json"
+  docs_data_dir: "docs/data"
+
+categories:
+  A:
+    code: "A"
+    name: "산업특성"
+    short_desc: "물류 업태별 구조·비용·운영 원리와 산업 동향"
+    default_tags: ["업태구조", "물류원가", "공급망"]
+  B:
+    code: "B"
+    name: "제품·기술 트렌드"
+    short_desc: "자동화·AI·WMS/TMS·친환경 물류 기술 변화"
+    default_tags: ["스마트물류", "자동화", "WMS"]
+  C:
+    code: "C"
+    name: "최근 이슈"
+    short_desc: "배송 체계·규제·운임·인력 등 현업 핵심 현안"
+    default_tags: ["주7일배송", "운임동향", "물류현안"]
+  D:
+    code: "D"
+    name: "신제품 전략"
+    short_desc: "신규 풀필먼트·콜드체인·구독형 운영모델 전략"
+    default_tags: ["운영모델", "풀필먼트", "서비스혁신"]
+
+sectors:
+  - "전체"
+  - "유통·풀필먼트"
+  - "편의점·콜드체인"
+  - "택배·3PL"
+  - "제조SCM"
+
+collectors:
+  http_timeout_seconds: 15
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+
+  google_news:
+    enabled: true
+    hl: "ko"
+    gl: "KR"
+    ceid: "KR:ko"
+    lookback_days: 7
+    max_per_keyword: 5
+    max_total: 20
+    keywords:
+      - "물류산업"
+      - "물류센터"
+      - "택배"
+      - "풀필먼트"
+      - "콜드체인"
+      - "주7일배송"
+      - "스마트물류"
+      - "물류자동화"
+      - "SCM"
+      - "화물운송"
+
+  kiet:
+    enabled: true
+    max_per_board: 15
+    boards:
+      - name: "KIET 주력산업"
+        url: "https://www.kiet.re.kr/trends/indstMain"
+        default_category: "A"
+      - name: "KIET 신성장동력산업"
+        url: "https://www.kiet.re.kr/trends/indstEngine"
+        default_category: "B"
+      - name: "KIET 서비스산업"
+        url: "https://www.kiet.re.kr/trends/indstService"
+        default_category: "A"
+    relevance_keywords:
+      - "물류"
+      - "유통"
+      - "제조"
+      - "AI"
+      - "인공지능"
+      - "로봇"
+      - "자동화"
+      - "그린"
+      - "탄소"
+      - "친환경"
+      - "공급망"
+      - "SCM"
+      - "운송"
+      - "해운"
+      - "항공"
+      - "커머스"
+      - "소매"
+      - "서비스"
+
+  naver_research:
+    enabled: true
+    list_url: "https://finance.naver.com/research/industry_list.naver"
+    max_pages: 2
+    max_total: 15
+    relevance_keywords:
+      - "물류"
+      - "운송"
+      - "유통"
+      - "SCM"
+      - "로봇"
+      - "자동화"
+      - "이커머스"
+      - "택배"
+      - "해운"
+      - "항공"
+      - "편의점"
+      - "풀필먼트"
+      - "콜드체인"
+      - "공급망"
+      - "소매"
+
+  thesis:
+    # 추후 환경변수 DATA_GO_KR_API_KEY 등록 시 자동 활성화
+    enabled: true
+    api_env_var: "DATA_GO_KR_API_KEY"
+    endpoint: "https://apis.data.go.kr/9720000/searchservice/basic"
+    lookback_years: 3
+    max_per_keyword: 5
+    keywords:
+      - "산업발전전략"
+      - "물류산업"
+      - "SCM"
+      - "스마트물류"
+    priority_school_keywords:
+      - "특수대학원"
+      - "MBA"
+      - "경영전문대학원"
+      - "물류대학원"
+      - "산업대학원"
+      - "정책대학원"
+      - "최고위"

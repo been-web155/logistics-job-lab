@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>물류LAB · 물류 산업분석</title>
+  <meta name="description" content="물류관리(운영) 직무 대비 순수 물류 산업·업태 분석 포털 아카이브" />
+  <meta name="theme-color" content="#F5C400" />
+
+  <!-- PWA & iOS Home Screen -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="물류LAB" />
+
+  <!-- Pretendard Webfont -->
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 상단 공통 헤더 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="logoBtn" class="brand-logo" aria-label="물류LAB 홈으로 이동">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"></polygon>
+            <polyline points="4 7.5 12 12 20 7.5"></polyline>
+            <line x1="12" y1="12" x2="12" y2="21"></line>
+          </svg>
+        </span>
+        <span class="brand-text">물류<span class="brand-lab">LAB</span></span>
+      </button>
+
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="산업특성, 기술 트렌드, 이슈, 태그 검색..."
+          autocomplete="off"
+          aria-label="물류 산업분석 검색"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear" aria-label="검색어 지우기" hidden>
+          ✕
+        </button>
+      </div>
+
+      <button type="button" id="themeToggleBtn" class="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+        <span class="theme-label" id="themeLabel">다크</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- 로딩/에러 안내 -->
+    <div id="statusNotice" class="status-notice" hidden></div>
+
+    <!-- 첫 화면: 2x2 대칭 카드 4장만 깔끔하게 노출 -->
+    <section id="homeView" class="home-view" aria-label="물류 산업분석 4대 카테고리">
+      <div id="homeGrid" class="home-grid"></div>
+    </section>
+
+    <!-- 통합 검색 결과 뷰 (홈에서 검색 시) -->
+    <section id="searchView" class="detail-view" hidden aria-label="통합 검색 결과">
+      <div class="detail-topbar">
+        <button type="button" id="searchBackBtn" class="back-btn">← 홈</button>
+        <div class="search-summary-title" id="searchResultHeader">검색 결과</div>
+      </div>
+      <div id="searchResultList" class="article-list"></div>
+    </section>
+
+    <!-- 상세 화면: 카테고리 클릭 시 진입 -->
+    <section id="detailView" class="detail-view" hidden aria-label="카테고리 상세 아카이브">
+      <div class="detail-topbar">
+        <button type="button" id="backHomeBtn" class="back-btn">← 홈</button>
+        <nav class="mini-tabs" id="miniTabs" role="tablist" aria-label="카테고리 전환"></nav>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-row">
+          <span class="filter-label">업태</span>
+          <div class="chip-group" id="sectorChips" role="group" aria-label="업태 필터"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">출처</span>
+          <div class="chip-group" id="sourceChips" role="group" aria-label="출처 필터"></div>
+          <div class="bookmark-filter-wrap">
+            <button type="button" id="starredOnlyBtn" class="chip chip-utility" aria-pressed="false">
+              ★ 중요만 보기
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="list-meta-bar">
+        <span id="resultCountText" class="result-count">총 0건</span>
+        <span id="categoryUpdatedText" class="updated-meta"></span>
+      </div>
+
+      <div id="articleList" class="article-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>물류LAB · 물류관리(운영) 직무 대비 순수 산업·업태 분석 아카이브</span>
+      <span id="footerCheckedAt" class="footer-checked"></span>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

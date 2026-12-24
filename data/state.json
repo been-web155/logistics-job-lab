@@ -1,0 +1,22 @@
+{
+  "last_checked_at": "2026-12-24T21:00:00+09:00",
+  "last_updated_at": "2026-12-24T21:00:00+09:00",
+  "categories": {
+    "A": {
+      "last_updated_at": "2026-12-24",
+      "count": 3
+    },
+    "B": {
+      "last_updated_at": "2026-12-24",
+      "count": 3
+    },
+    "C": {
+      "last_updated_at": "2026-12-24",
+      "count": 3
+    },
+    "D": {
+      "last_updated_at": "2026-12-24",
+      "count": 3
+    }
+  }
+}

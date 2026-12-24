@@ -1,0 +1,51 @@
+{
+  "category": "B",
+  "name": "제품·기술 트렌드",
+  "last_checked_at": "2026-12-24T21:00:00+09:00",
+  "last_updated_at": "2026-12-24",
+  "count": 3,
+  "items": [
+    {
+      "id": "seed-b-001",
+      "category": "B",
+      "sector": "유통·풀필먼트",
+      "source_type": "naver_research",
+      "source_name": "증권사 산업리포트 (체크포인트)",
+      "date": "2026-12-22",
+      "added_at": "2026-12-24",
+      "title": "풀필먼트 센터 AMR·셔틀 기반 GTP(Goods-to-Person) 자동화 도입 체크포인트",
+      "summary": "다품종 소량 주문이 집중되는 유통·풀필먼트 센터에서 작업자 이동 동선을 줄이는 GTP(로봇이 선반·토트를 작업자에게 운반) 방식의 설비 투자와 ROI 회수 구조가 주목받고 있습니다.",
+      "tags": ["스마트물류", "GTP자동화", "AMR"],
+      "job_impact": "설비 도입 전 SKU 회전율(ABC 등급)을 분석해 고속 회전 품목과 자동화 구역을 분리 배치하고, 시간당 피킹 생산성(UPH) 및 설비 가동률 KPI를 관리하는 실무 관점이 핵심입니다.",
+      "url": "https://finance.naver.com/research/industry_list.naver"
+    },
+    {
+      "id": "seed-b-002",
+      "category": "B",
+      "sector": "제조SCM",
+      "source_type": "kiet",
+      "source_name": "한국산업연구원(신성장동력산업)",
+      "date": "2026-12-18",
+      "added_at": "2026-12-24",
+      "title": "AI 수요예측 및 디지털 트윈 기반 제조 공급망 가시성(Visibility) 고도화 동향",
+      "summary": "제조SCM 분야에서 과거 출하 실적과 외부 변수(계절성·프로모션·리드타임)를 결합한 AI 수요예측과 공급망 디지털 트윈을 통해 재고 과부족을 선제적으로 시뮬레이션하는 기술 도입이 이어지고 있습니다.",
+      "tags": ["AI수요예측", "공급망가시성", "디지털트윈"],
+      "job_impact": "예측 오차율(MAPE 등)을 정기 점검하고 S&OP(판매·운영 계획) 회의에서 영업·생산·물류 간 재고 버퍼 기준을 데이터 기반으로 조율하는 역량이 요구됩니다.",
+      "url": "https://www.kiet.re.kr/trends/indstEngine"
+    },
+    {
+      "id": "seed-b-003",
+      "category": "B",
+      "sector": "택배·3PL",
+      "source_type": "naver_research",
+      "source_name": "증권사 산업리포트 (체크포인트)",
+      "date": "2026-12-15",
+      "added_at": "2026-12-24",
+      "title": "허브·서브 터미널 자동 분류기(휠소터·크로스벨트) 및 TMS 배차 최적화 동향",
+      "summary": "택배·3PL 터미널의 소형·이형 화물 처리 효율을 높이는 자동 분류 설비 고도화와 함께, 실시간 교통·물량 데이터를 반영한 TMS(운송관리시스템) 동적 배차 솔루션 도입이 체크포인트로 꼽힙니다.",
+      "tags": ["자동분류기", "TMS", "운송최적화"],
+      "job_impact": "분류기 오분류율과 이형 화물 수작업 비중을 추적해 터미널 체류 시간을 단축하고, 공차율 저감 및 복화 운송 확대를 통해 간선 운송비를 절감하는 개선 활동이 핵심입니다.",
+      "url": "https://finance.naver.com/research/industry_list.naver"
+    }
+  ]
+}
