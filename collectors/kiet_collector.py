@@ -1,10 +1,16 @@
-"""Source 2: KIET (한국산업연구원) industry trends collector (metadata only, no PDF download)."""
+"""Source 2: KIET (한국산업연구원) industry trends collector (metadata only, no PDF download).
+
+Extracts individual detail page URLs (e.g. /research/issueView?issue_no=...,
+/research/reportView?report_no=..., /research/tpcView?tpc_no=...,
+/research/economyDetailView?detail_no=...) from ul.list_box li.item.
+Never falls back to the board list URL when a detail URL cannot be extracted.
+"""
 
 from __future__ import annotations
 
 import logging
 import re
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
@@ -19,73 +25,118 @@ from collectors.base import (
 
 logger = logging.getLogger(__name__)
 
+KIET_BASE_URL = "https://www.kiet.re.kr"
+
+# Board list path pattern that must never be stored as an article detail URL
+_LIST_URL_PATTERN = re.compile(r"/trends/indst[A-Za-z]*", re.IGNORECASE)
+# Recognizable detail page path/query patterns on KIET
+_DETAIL_URL_PATTERN = re.compile(
+    r"(/research/(?:issueView|reportView|tpcView|economyDetailView|[^/?#]*View)"
+    r"|(?:issue_no|report_no|tpc_no|detail_no|idx|seq|no)=\d+)",
+    re.IGNORECASE,
+)
+
+
+def _is_valid_kiet_detail_url(url: str) -> bool:
+    """Return True only if url points to an individual KIET article detail page."""
+    if not url:
+        return False
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return False
+    if _LIST_URL_PATTERN.search(parsed.path):
+        return False
+    return bool(_DETAIL_URL_PATTERN.search(url))
+
+
+def _resolve_detail_href(link_el, base_url: str) -> str:
+    """Extract and resolve an individual detail URL from an <a> element."""
+    href = (link_el.get("href") or "").strip()
+    if href and not href.lower().startswith(("javascript:", "#")):
+        candidate = urljoin(base_url, href)
+        if _is_valid_kiet_detail_url(candidate):
+            return candidate
+
+    # Check onclick for explicit detail path if href is javascript:
+    onclick = (link_el.get("onclick") or "").strip()
+    if onclick:
+        m_path = re.search(r"['\"](/research/[A-Za-z0-9_/?=&-]+)['\"]", onclick)
+        if m_path:
+            candidate = urljoin(KIET_BASE_URL, m_path.group(1))
+            if _is_valid_kiet_detail_url(candidate):
+                return candidate
+
+    return ""
+
 
 def _extract_kiet_rows(soup: BeautifulSoup, base_url: str) -> list[dict]:
-    """Parse KIET board list items defensively across table or list HTML layouts."""
+    """Parse KIET ul.list_box li.item entries and extract exact detail URLs."""
     rows: list[dict] = []
 
-    # 1) Standard board table rows
-    for tr in soup.select("table tbody tr, .board_list tbody tr, .tbl_list tbody tr"):
-        link_el = tr.select_one("a[href]")
+    # 1) Primary live KIET structure: <ul class="list_box"><li class="item"><div class="rpt_tit">...
+    items = soup.select("ul.list_box li.item")
+    for item in items:
+        tit_box = item.select_one(".rpt_tit") or item
+        link_el = None
+        for a in tit_box.select("a[href]"):
+            # Skip PDF preview / press links; pick the main title detail link
+            if "pdf" in (a.get("class") or []) or "press" in (a.get("class") or []):
+                continue
+            link_el = a
+            break
+
         if not link_el:
             continue
+
         title = normalize_whitespace(link_el.get_text(" "))
-        href = (link_el.get("href") or "").strip()
         if not title or len(title) < 4:
             continue
-        if href.lower().startswith("javascript:"):
-            # Try to recover article detail link from onclick if present
-            onclick = link_el.get("onclick") or ""
-            m_id = re.search(r"['\"]?(\d{4,})['\"]?", onclick)
-            url = f"{base_url}?idx={m_id.group(1)}" if m_id else base_url
-        else:
-            url = urljoin(base_url, href)
 
-        row_text = normalize_whitespace(tr.get_text(" "))
-        date_str = parse_date_to_iso(row_text)
+        detail_url = _resolve_detail_href(link_el, base_url)
+        if not detail_url:
+            logger.warning("KIET detail URL extraction failed (skipping): '%s'", title[:60])
+            continue
 
-        # Try to extract sub-category/classification column if available
-        cells = [normalize_whitespace(td.get_text(" ")) for td in tr.find_all(["td", "th"])]
-        sub_cat = ""
-        for cell in cells:
-            if cell and cell != title and not re.search(r"20\d{2}[.\-/]\d{1,2}", cell) and not cell.isdigit():
-                if 2 <= len(cell) <= 25:
-                    sub_cat = cell
-                    break
+        clsf_el = tit_box.select_one("span.clsf")
+        sub_cat = normalize_whitespace(clsf_el.get_text(" ")) if clsf_el else ""
+
+        date_el = tit_box.select_one("span.date")
+        date_raw = (
+            normalize_whitespace(date_el.get_text(" "))
+            if date_el
+            else normalize_whitespace(tit_box.get_text(" "))
+        )
+        date_str = parse_date_to_iso(date_raw)
 
         rows.append(
             {
                 "title": title,
-                "url": url,
+                "url": detail_url,
                 "date": date_str,
                 "sub_category": sub_cat,
-                "row_text": row_text,
             }
         )
 
-    # 2) Fallback: ul/li or div-based board list
+    # 2) Fallback for any table-based KIET sub-pages (still strictly requiring a detail URL)
     if not rows:
-        for item in soup.select(".board_list li, .list_wrap li, .bbs_list li, article"):
-            link_el = item.select_one("a[href]")
+        for tr in soup.select("table tbody tr"):
+            link_el = tr.select_one("a[href]")
             if not link_el:
                 continue
             title = normalize_whitespace(link_el.get_text(" "))
-            href = (link_el.get("href") or "").strip()
-            if not title or len(title) < 6:
+            if not title or len(title) < 4:
                 continue
-            if href.lower().startswith("javascript:"):
-                url = base_url
-            else:
-                url = urljoin(base_url, href)
-            item_text = normalize_whitespace(item.get_text(" "))
-            date_str = parse_date_to_iso(item_text)
+            detail_url = _resolve_detail_href(link_el, base_url)
+            if not detail_url:
+                logger.warning("KIET table row detail URL missing (skipping): '%s'", title[:60])
+                continue
+            row_text = normalize_whitespace(tr.get_text(" "))
             rows.append(
                 {
                     "title": title,
-                    "url": url,
-                    "date": date_str,
+                    "url": detail_url,
+                    "date": parse_date_to_iso(row_text),
                     "sub_category": "",
-                    "row_text": item_text,
                 }
             )
 

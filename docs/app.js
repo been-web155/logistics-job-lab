@@ -132,16 +132,23 @@
   }
 
   function safeUrl(url) {
-    if (!url) return "#";
+    if (!url || !String(url).trim()) return "";
     try {
       const parsed = new URL(url, window.location.href);
       if (parsed.protocol === "http:" || parsed.protocol === "https:") {
         return parsed.href;
       }
-      return "#";
+      return "";
     } catch {
-      return "#";
+      return "";
     }
+  }
+
+  function isListPageUrl(url) {
+    if (!url) return false;
+    return /(\/trends\/indst[a-z]*|industry_list\.naver|\/research\/industry\/?(?:\?.*)?$)/i.test(
+      url
+    );
   }
 
   function formatMonthDay(dateStr) {
@@ -287,12 +294,24 @@
   function buildArticleCardHtml(item, showCategoryBadge = false) {
     const isRead = state.readIds.has(item.id);
     const isStarred = state.starredIds.has(item.id);
-    const isNew = isWithinDays(item.added_at, 7);
+    const isNew = !item.is_seed && isWithinDays(item.added_at, 7);
+    const isSeed = Boolean(item.is_seed);
     const tagsHtml = (item.tags || [])
       .slice(0, 3)
       .map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`)
       .join("");
     const href = safeUrl(item.url);
+    const isListLink = isListPageUrl(href);
+
+    const titleHtml = href
+      ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
+      : `<span>${escapeHtml(item.title)}</span>`;
+
+    const linkBtnHtml = !href
+      ? ""
+      : isListLink
+        ? `<a class="source-link source-link-list" href="${href}" target="_blank" rel="noopener noreferrer">출처 목록 ↗</a>`
+        : `<a class="source-link" href="${href}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>`;
 
     return `
       <article class="article-card ${isRead ? "is-read" : ""}" data-id="${escapeHtml(item.id)}">
@@ -300,6 +319,7 @@
           <div class="article-badges">
             ${showCategoryBadge ? `<span class="cat-mini-badge">${escapeHtml(item.category)} · ${escapeHtml(CATEGORY_LABELS[item.category] || "")}</span>` : ""}
             <span class="sector-badge">${escapeHtml(item.sector || "전체")}</span>
+            ${isSeed ? '<span class="seed-badge">샘플 요약</span>' : ""}
             <span class="source-chip">${escapeHtml(sourceTypeLabel(item.source_type))} · ${escapeHtml(item.source_name || "")}</span>
             <span class="dot-sep">·</span>
             <time datetime="${escapeHtml(item.date || "")}">${escapeHtml(item.date || "")}</time>
@@ -315,9 +335,7 @@
           </div>
         </div>
 
-        <h3 class="article-title">
-          <a href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-        </h3>
+        <h3 class="article-title">${titleHtml}</h3>
 
         <p class="article-summary">${escapeHtml(item.summary)}</p>
 
@@ -328,7 +346,7 @@
 
         <div class="article-footer">
           <div class="article-tags">${tagsHtml}</div>
-          <a class="source-link" href="${href}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+          ${linkBtnHtml}
         </div>
       </article>
     `;

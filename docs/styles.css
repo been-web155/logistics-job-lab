@@ -286,6 +286,19 @@ a {
   letter-spacing: 0.04em;
 }
 
+.seed-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background-color: var(--chip-bg);
+  color: var(--text-sub);
+  font-size: 11px;
+  font-weight: 600;
+}
+
 .card-title {
   margin: 0 0 8px;
   font-size: 22px;
@@ -656,6 +669,11 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+
+.source-link-list {
+  color: var(--text-sub);
+  font-weight: 600;
 }
 
 .source-link:hover {

@@ -103,8 +103,10 @@ collectors:
 
   naver_research:
     enabled: true
+    api_url: "https://m.stock.naver.com/api/research/industry"
     list_url: "https://finance.naver.com/research/industry_list.naver"
-    max_pages: 2
+    max_pages: 3
+    page_size: 20
     max_total: 15
     relevance_keywords:
       - "물류"

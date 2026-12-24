@@ -168,7 +168,10 @@ class IncrementalStore:
             "url",
         )
         for item in self.items:
-            public_items.append({k: item.get(k) for k in public_fields})
+            exported = {k: item.get(k) for k in public_fields}
+            if item.get("is_seed"):
+                exported["is_seed"] = True
+            public_items.append(exported)
 
         for cat in VALID_CATEGORIES:
             cat_items = [it for it in public_items if it.get("category") == cat]
