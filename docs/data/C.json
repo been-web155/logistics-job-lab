@@ -1,9 +1,9 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2026-12-25T07:22:30+09:00",
-  "last_updated_at": "2026-12-25",
-  "count": 19,
+  "last_checked_at": "2026-12-26T07:21:32+09:00",
+  "last_updated_at": "2026-12-26",
+  "count": 23,
   "items": [
     {
       "id": "news-ac8e9d565f9f",
@@ -133,6 +133,24 @@
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1SOTJBT3N3UTg5eDlkYnJSRTVUQkR4dXQzM3JZaC1VUGFnWWpyOWxYbFdlYjNSNElGNVk1ZEl0Z1BacmVKM1FyMUc0ZFo3SC1CZW5tTlpPMkFQYjJEUEpHZFJ3bC1DbE9qMXQ0?oc=5"
     },
     {
+      "id": "news-9d22307af608",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "전자신문",
+      "date": "2026-12-22",
+      "added_at": "2026-12-26",
+      "title": "풀필먼트 센터 중장년층 채용 확대에 따른 인력 운영 전략",
+      "summary": "물류 및 풀필먼트 업계에서 중장년층 구직자 채용을 만 62세 미만까지 대폭 확대하고 있다. 이는 고령화 및 구인난 심화에 대응하기 위한 인력 수급 구조의 다변화 조치로 풀이된다.",
+      "tags": [
+        "중장년채용",
+        "풀필먼트",
+        "인력운영"
+      ],
+      "job_impact": "현장 작업자의 연령대 다변화에 맞춰 안전 관리 규정 강화 및 직무 숙련도를 높이는 교육 프로그램 설계가 필수적이다.",
+      "url": "https://news.google.com/rss/articles/CBMisgZBVV95cUxNM1oxY1c5bmUzc2tLa1VWQUUwQW1Hdi1uRFdHVFlhRGVFMElKTFlKeEY5dDVRbzVLU3FvTV9FNW1kMVBaUlowWFUtczkwY01wYi00S1JrX2Nfc01ZNlphZ2NyVmphTkJHWTljUXNRTXZUWUhXQ3o1TWljZ3NjVjNYRlBjNklrLXVzNDI4TVdBclJ2RW01ZFRyX01LOHFQdml2NGFfR2M5QndUTGUxX09Eb1hpSzZKY0pWakx5NllFWlVjcFVyX19FNTBSa01fSEtzTkdNZE1aVUNyM0hUa29JQm8xR2RWdXZqTVBFVHlUWXZYM2RGSEhWcF9ibUFaUUtMU2VnRU0zdkVsREhBVWl4NnJrTlBRZlBDdDcwaklWUzF2SjV4aDQyVjhod1lIUzRQeml3VWJiY2x5ekxHLUdJNi1Ub1lzVmVoMHE2eHpCU0VXbmNJRjBqOHd3WkVtbDdYbU0zTW5CZExma2FCdHhnN2x4Rmp1R2hrMGdjREhsMU4tNzdJU1JBY20yZXo2N0p6X1BsUnVkbVhqZkdzMVhUblVVQjRwNWhobVhfdDFIaWtBel8xdjJPSnhiZDZQaTExNHRXWkNVQll6WmN5WVJDdmRZQzB5Ykp6bGJjdXYyc2NzOExLVjRvS3YyQ3M4R2t5UmtmVGhKaU1HZEVuUWFjYXVhVmN0OThfRTEwY2pRUzdObFI3MXpjQnNjRGZhSzBHNlYxSVM3U1lTTHl3YUVZTmd3RHh6NzgwOE1TS013VVdyd09sYXVZcDdhNXpfWmdmSTFrUXNWTnU3WXluUDVLMTY3STNzUzMtUkl2Z1RjVFNmQlF6V096UWgwQzZUYlhUN1VzdFAzUVZHU2FUUWNDMUJRekU5X1NIOTRMRVpOR2lQcGlHLUFaczZvMG1Qa2tHancxVlhIeG5tRHJ4djVJQ3N3TzRyeWFMYVl6SS1kYjNDUWh2U1FQOHlkbW9NUGpJMlBZOGdMcmJibjF0cDMtdHNiRlgzMDYyaEFGcmI3ZnhrcTdRUi1aR2JaWkF2NWphbThaTlEyUU5IaW13UEUxTzBzcEtqcld2N1RMbXRBcGtYQQ?oc=5"
+    },
+    {
       "id": "news-6ed5ad933508",
       "category": "C",
       "sector": "택배·3PL",
@@ -257,6 +275,60 @@
       ],
       "job_impact": "센터 운영 시 소방 및 안전관리 규정 준수, 비상 대응 매뉴얼 숙지, 시설물 점검 KPI 관리가 물류 시설의 리스크 관리 핵심 역량으로 작용한다.",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13djBLXzVDUnYzRFlILXVaZ3Y2MDRpakprUzV5Q0VqNkRzNWdHZ1JjMHozRGNjQ2NJenl3NDJCWllScWExWW93TkJSUjRmYjUwODlrUVF4RkVCR3VpYWhxWm5DYWVjVnZLZWFF?oc=5"
+    },
+    {
+      "id": "news-98d09c87b637",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "IT타임스",
+      "date": "2026-12-20",
+      "added_at": "2026-12-26",
+      "title": "대규모 풀필먼트 센터 현장 인력 채용 및 지역 고용 연계",
+      "summary": "지역 거점 풀필먼트 센터의 확장과 대규모 현장 운영 인력 수급 협약은 물류 센터의 처리 능력 확대와 직접 연계됩니다. 가동률 상승에 따른 안정적인 인력 확보가 핵심 운영 과제로 대두되고 있습니다.",
+      "tags": [
+        "풀필먼트",
+        "현장인력",
+        "센터운영"
+      ],
+      "job_impact": "대규모 현장 인력 투입 시, 센터 내 생산성(UPH) 관리와 안전 관리 프로세스 확립이 필수적이며, 숙련도 격차에 따른 단위당 물류비 변동을 통제해야 합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1jWF9WSENIUW5GbmFfaUJGRjJ1eDVVdVBmSWUyMDl1WjR1X1ZmazMtY3ZkR2Z3QXlFQXpGMlVscVlUeWhPQXFPZEtZOHBJNkVqdzZoVkNpbVFacGdJUWs3Zi03Mm9iS1JE?oc=5"
+    },
+    {
+      "id": "news-8b96b953a6a6",
+      "category": "C",
+      "sector": "편의점·콜드체인",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-20",
+      "added_at": "2026-12-26",
+      "title": "편의점 기반 소형 택배 서비스 이용량 증가 추세",
+      "summary": "편의점 네트워크를 활용한 근거리 택배 서비스의 이용 건수가 전년 대비 크게 증가하며 물류 접점으로서의 편의점 역할이 확대되고 있다. 접근성을 무기로 한 생활 물류 서비스의 수요가 지속적으로 성장하는 양상을 보인다.",
+      "tags": [
+        "편의점택배",
+        "생활물류",
+        "라스트마일"
+      ],
+      "job_impact": "점포 내 물류 보관 공간 확보 및 택배 집화·분류 프로세스의 효율성 관리가 중요하며, 물동량 변동에 따른 3PL 연계 배차 및 라스트마일 비용 최적화가 요구된다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9HQlNCUWJxeUV5VTJYNmZJOTRKRTRkbTh4RWFEa3R5Z05DQmNRbi16RGZETDYzWFhjd0F0cmdPTzk2aVZMazlWeHpUU2NZcnNNZHZrajZXSGhSXzDSAWBBVV95cUxOcXFSWGVvNndNY1paWjhwZU5YQ0phcmVrOXl0eDAxR0JQXzRMVm03RklYYWotV1FYdFV2REFacjhGSWk2eXpBajFVY0RaUG5ZLUxQVDVnWW8tcUh0VEsycEo?oc=5"
+    },
+    {
+      "id": "news-70a9d09a5085",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "경북일보",
+      "date": "2026-12-20",
+      "added_at": "2026-12-26",
+      "title": "대형 풀필먼트 센터의 지역 인력 수급 및 우선 채용 협약",
+      "summary": "지자체와 대형 풀필먼트 센터 운영 주체가 협력하여 지역 주민 우선 채용을 추진하는 현안입니다. 물류센터 운영에 필수적인 현장 인력의 안정적인 수급과 지역 상생 모델을 보여주며, 센터 가동률 안정화에 기여합니다.",
+      "tags": [
+        "풀필먼트",
+        "물류센터",
+        "인력수급"
+      ],
+      "job_impact": "센터 운영 시 안정적인 상시 및 단기 인력 확보는 물류 처리 리드타임과 직결됩니다. 채용 채널 다변화와 인력 수급 변동성에 따른 현장 생산성(UPH) 관리 전략 수립이 필요합니다.",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBnMkdVajYxZE0yVTZSbTFOekw1RGZFbnZFMVlyM2trampHWXd3ZW9WdFlkY0lPSWQwZ1VnaVFJa1htWEsyNTlMOG9qUVdGVVY5Q0ZKZDlLSlg4WUtkNWNYN1F5VFlVOEVHNnlzZGFrbw?oc=5"
     },
     {
       "id": "seed-c-002",

@@ -1,9 +1,9 @@
 {
   "category": "D",
   "name": "신제품 전략",
-  "last_checked_at": "2026-12-25T07:22:30+09:00",
-  "last_updated_at": "2026-12-24",
-  "count": 3,
+  "last_checked_at": "2026-12-26T07:21:32+09:00",
+  "last_updated_at": "2026-12-26",
+  "count": 4,
   "items": [
     {
       "id": "seed-d-001",
@@ -23,6 +23,24 @@
       "job_impact": "도심 거점의 높은 임차료를 상쇄하기 위해 고회전 핵심 SKU만 선별 적재하고, 광역센터에서 MFC로의 보충 발주(Replenishment) 주기를 정교화해 결품과 과잉재고를 동시에 제어해야 합니다.",
       "url": "",
       "is_seed": true
+    },
+    {
+      "id": "news-864153e1783a",
+      "category": "D",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "매일경제 마켓",
+      "date": "2026-12-20",
+      "added_at": "2026-12-26",
+      "title": "이커머스 풀필먼트의 새벽 및 일요일 배송 확대와 운영 전략",
+      "summary": "온라인 플랫폼들이 주 7일 배송 체계와 새벽 배송 서비스를 본격 확대하며 자체 풀필먼트 모델인 FBN(Fulfillment By Naver 등) 도입을 가속화하고 있습니다. 이는 소비자 편의성 제고와 함께 물류 센터의 운영 시간 연장 및 프로세스 재설계를 요구합니다.",
+      "tags": [
+        "풀필먼트",
+        "새벽배송",
+        "일요배송"
+      ],
+      "job_impact": "주 7일 및 새벽 배송 확대에 따라 입출고 마감 시간 단축, 라스트마일 연계 배차 최적화, 그리고 풀필먼트 센터의 교대 근무 체계 및 인력 운영 효율화가 핵심 관리 지표가 됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5HeWhqZ3hnRGdIenoxNVdBNjd4LXFUeHZPT0VXMUxMWjl2cE9CVG9rUFFRRXRvX0tNSmU0UDlweTF1OXF0bzhLbTQ1bF9MTXRvVUE?oc=5"
     },
     {
       "id": "seed-d-002",
