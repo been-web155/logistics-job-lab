@@ -1,4 +1,4 @@
-"""Incremental accumulation, deduplication, and frontend JSON export for 물류LAB."""
+"""Incremental accumulation, deduplication, and frontend JSON export for LogiScope."""
 
 from __future__ import annotations
 
@@ -50,7 +50,13 @@ class IncrementalStore:
         self.state_path = root_dir / paths_cfg.get("state_file", "data/state.json")
         self.docs_data_dir = root_dir / paths_cfg.get("docs_data_dir", "docs/data")
 
-        self.items: list[dict] = _load_json(self.items_path, [])
+        raw_items: list[dict] = _load_json(self.items_path, [])
+        # 샘플/시드(더미) 항목은 영구 배제
+        self.items: list[dict] = [
+            it
+            for it in raw_items
+            if not it.get("is_seed") and not str(it.get("id", "")).startswith("seed-")
+        ]
         self.state: dict = _load_json(
             self.state_path,
             {
@@ -168,9 +174,9 @@ class IncrementalStore:
             "url",
         )
         for item in self.items:
+            if item.get("is_seed") or str(item.get("id", "")).startswith("seed-"):
+                continue
             exported = {k: item.get(k) for k in public_fields}
-            if item.get("is_seed"):
-                exported["is_seed"] = True
             public_items.append(exported)
 
         for cat in VALID_CATEGORIES:
@@ -178,7 +184,7 @@ class IncrementalStore:
             meta = cat_meta_cfg.get(cat, {})
             latest_item = cat_items[0] if cat_items else None
 
-            # Collect top 3 representative tags from recent items, fallback to config defaults
+            # Collect top 3 representative tags from actual collected items only
             tag_pool: list[str] = []
             for it in cat_items[:5]:
                 for t in it.get("tags") or []:
@@ -188,8 +194,6 @@ class IncrementalStore:
                         break
                 if len(tag_pool) >= 3:
                     break
-            if not tag_pool:
-                tag_pool = list(meta.get("default_tags", []))[:3]
 
             has_new = any((it.get("added_at") or "") >= cutoff_date for it in cat_items)
             cat_last_updated = (
@@ -204,7 +208,7 @@ class IncrementalStore:
                 "count": len(cat_items),
                 "has_new": has_new,
                 "last_updated_at": cat_last_updated,
-                "latest_summary": latest_item.get("summary", "") if latest_item else meta.get("short_desc", ""),
+                "latest_summary": latest_item.get("summary", "") if latest_item else "",
                 "tags": tag_pool[:3],
                 "data_file": f"data/{cat}.json",
             }
@@ -228,7 +232,7 @@ class IncrementalStore:
                 source_counts[st] += 1
 
         index_payload = {
-            "app_name": self.config.get("app", {}).get("name", "물류LAB"),
+            "app_name": self.config.get("app", {}).get("name", "LogiScope"),
             "last_checked_at": self.state["last_checked_at"],
             "last_updated_at": self.state["last_updated_at"],
             "total_count": len(public_items),

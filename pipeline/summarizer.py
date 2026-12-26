@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import time
 from typing import Literal
 
@@ -45,10 +46,10 @@ class EnrichedAnalysis(BaseModel):
         description="가장 적합한 업태 1개: 전체 | 유통·풀필먼트 | 편의점·콜드체인 | 택배·3PL | 제조SCM"
     )
     clean_title: str = Field(
-        description="특정 기업명을 배제하거나 산업·업태 관점으로 다듬은 간결한 한국어 제목 (원제목의 핵심 의미 유지, 50자 이내)"
+        description="원문 텍스트에 실제로 등장하는 사실·키워드만 사용해 간결하게 다듬은 한국어 제목 (50자 이내). 원문에 없는 개념(예: SCM, 스마트물류, AI 에이전트 등) 절대 추가 금지, 제목 핵심 키워드는 summary에도 반드시 포함."
     )
     summary: str = Field(
-        description="핵심 1~2줄 요약 (한국어, 110~180자). 원문 본문이 없는 메타데이터는 수치를 지어내지 말고 제목 기반 체크 포인트로만 작성."
+        description="원문 텍스트에 실제로 등장하는 사실·수치·키워드만 반영한 1~2줄 요약 (한국어, 110~180자). 원문에 없는 개념 추론·확장 절대 금지, clean_title의 핵심 키워드와 근거를 반드시 포함."
     )
     job_impact: str = Field(
         description="물류관리(운영) 직무 시사점 1~2줄 (KPI, 원가·재고·배차·센터운영·SLA 등 실무 연결 관점, 80~150자)"
@@ -58,23 +59,52 @@ class EnrichedAnalysis(BaseModel):
     )
 
 
-SYSTEM_PROMPT = """너는 '물류LAB'의 물류관리(운영) 직무 대비 순수 산업·업태 분석 에디터다.
+SYSTEM_PROMPT = """너는 'LogiScope'의 물류관리(운영) 직무 대비 순수 산업·업태 분석 에디터다.
 다음 원칙을 반드시 지켜 JSON으로만 응답하라.
 
-1. 순수 산업·업태 분석 집중:
-   - 특정 개별 기업명(예: 특정 유통사/택배사/제조사 고유명)을 분석 중심으로 삼지 말고, 업태(유통·풀필먼트, 편의점·콜드체인, 택배·3PL, 제조SCM)와 산업 구조 관점으로 일반화해 서술하라.
+1. 엄격한 사실 기반 작성 규칙 (최우선 원칙):
+   - 반드시 제공된 원문 텍스트(title, snippet)에 **실제로 등장하는 사실·수치·키워드만** 사용하라.
+   - 원문에 없는 개념(예: `SCM`, `스마트물류`, `AI 에이전트`, `AX`, `풀필먼트`, `콜드체인` 등)을 제목(`clean_title`)이나 요약(`summary`)에 임의로 추론·확장해 끼워 넣지 마라.
+   - 제목(`clean_title`)에 사용한 핵심 키워드·약어는 반드시 요약 본문(`summary`)에도 원문 근거와 함께 그대로 포함되어야 한다.
+   - 원문 내용이 지나치게 빈약하거나 물류 산업·운영 주제와 직접 관련이 없으면 억지로 끼워 맞춰 요약하지 말고 반드시 `is_relevant: false`로 수집 대상에서 제외하라.
+2. 순수 산업·업태 분석 집중:
+   - 특정 개별 기업의 단순 홍보·주가 보도는 제외하고, 실제 원문이 다루는 물류 업태(유통·풀필먼트, 편의점·콜드체인, 택배·3PL, 제조SCM)와 산업 구조 관점으로 정리하라.
    - 5분 스피치, 면접 대본, 타이머 문구는 절대 넣지 마라.
-2. 카테고리 분류 기준:
+3. 카테고리 분류 기준:
    - A (산업특성): 업태별 구조, 물류비·원가 구조, 공급망 체계, 장기 산업 동향
    - B (제품·기술 트렌드): 자동화 설비, 로봇(AMR/AGV), WMS/TMS/AI 수요예측, 친환경·그린 물류 기술
    - C (최근 이슈): 배송 체계 변화(주7일 등), 운임·유가·인력·규제, 공급망 교란 등 현안
    - D (신제품 전략): 신규 풀필먼트 서비스, 콜드체인 고도화 모델, 구독형·당일/새벽 배송 운영모델 전략
-3. 사실성 및 메타데이터 전용 원칙 (매우 중요):
-   - 입력에 `metadata_only: true`가 표시되어 있거나 원문 본문이 없는 경우(증권사 리포트 제목, KIET 목록 제목, 논문 제목 등), 본문에 없는 수치·통계·실적을 절대 지어내지 마라.
-   - 이 경우 제목에서 확인 가능한 핵심 체크 포인트와 물류관리(운영) 직무 관점의 시사점 수준으로만 담백하게 작성하라.
-4. 관련성 필터링:
+4. 메타데이터 전용 항목 처리:
+   - 입력에 `metadata_only: true`가 표시되어 있거나 본문 스니펫이 없는 경우, 본문에 없는 수치·통계·실적을 절대 지어내지 말고 원제목에 실제로 명시된 범위 내에서만 담백하게 정리하라.
+   - 원제목만으로 물류 운영과의 직접 연관성이 불분명하면 `is_relevant: false`로 제외하라.
+5. 관련성 필터링:
    - 단순 개별 기업 실적 속보, 주식 매수/목표가 추천, 부동산/정치/연예 등 물류 운영과 무관한 항목은 `is_relevant: false`로 표시하라.
 """
+
+
+def _validate_grounded_result(raw: RawItem, result: EnrichedAnalysis) -> EnrichedAnalysis | None:
+    """Reject or sanitize results where title introduces acronyms absent from source or summary."""
+    if not result.is_relevant:
+        return result
+
+    source_text = f"{raw.title} {raw.snippet}".lower()
+    summary_text = (result.summary or "").lower()
+    title_acronyms = re.findall(r"[A-Z]{2,}[0-9]*", result.clean_title or "")
+
+    ungrounded = [
+        ac
+        for ac in title_acronyms
+        if ac.lower() not in source_text or ac.lower() not in summary_text
+    ]
+    if ungrounded:
+        logger.info(
+            "Dropping ungrounded item (title acronyms %s missing in source/summary): %s",
+            ungrounded,
+            result.clean_title[:60],
+        )
+        return None
+    return result
 
 
 def _is_retryable_error(exc: Exception) -> bool:
@@ -159,10 +189,10 @@ class GeminiSummarizer:
                 )
                 parsed = getattr(response, "parsed", None)
                 if isinstance(parsed, EnrichedAnalysis):
-                    return parsed
+                    return _validate_grounded_result(raw, parsed)
                 text = (getattr(response, "text", None) or "").strip()
                 if text:
-                    return EnrichedAnalysis.model_validate_json(text)
+                    return _validate_grounded_result(raw, EnrichedAnalysis.model_validate_json(text))
                 raise ValueError("Empty response from Gemini API")
             except Exception as exc:
                 last_err = exc

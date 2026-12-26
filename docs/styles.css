@@ -689,17 +689,6 @@ a {
   font-weight: 800;
 }
 
-.seed-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 7px;
-  border: 1px solid var(--black);
-  background-color: var(--white);
-  color: var(--black);
-  font-size: 11px;
-  font-weight: 700;
-}
-
 .source-chip {
   font-weight: 700;
   color: var(--black);
@@ -839,6 +828,136 @@ a {
   text-align: center;
   font-size: 14.5px;
   font-weight: 600;
+}
+
+/* ==================== E. 주간 5분 면접 스피치 ==================== */
+.speech-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 2px solid var(--black);
+  background-color: var(--surface);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.speech-meta-items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.speech-meta-item strong {
+  color: var(--black);
+  font-weight: 800;
+  margin-left: 4px;
+}
+
+.speech-meta-sep {
+  color: var(--black);
+  opacity: 0.4;
+}
+
+.copy-speech-btn {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 16px;
+}
+
+.copy-speech-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.speech-body {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+}
+
+.speech-section {
+  padding: 26px 28px;
+  border-bottom: 2px solid var(--black);
+}
+
+.speech-section:last-child {
+  border-bottom: none;
+}
+
+.speech-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.speech-section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 6px;
+  background-color: var(--black);
+  color: var(--yellow);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.speech-section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.speech-section-text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.88;
+  color: var(--black);
+  white-space: pre-line;
+}
+
+.speech-refs {
+  margin-top: 16px;
+  border: 2px solid var(--black);
+  background-color: var(--surface);
+  padding: 18px 22px;
+}
+
+.speech-refs-title {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--black);
+}
+
+.speech-refs-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+}
+
+.speech-refs-list a:hover {
+  background-color: var(--yellow);
+}
+
+.speech-refs-meta {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-left: 6px;
 }
 
 /* Footer */

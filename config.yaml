@@ -1,5 +1,5 @@
 app:
-  name: "물류LAB"
+  name: "LogiScope"
   timezone: "Asia/Seoul"
   new_badge_days: 7
 

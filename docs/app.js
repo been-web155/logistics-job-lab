@@ -2,11 +2,13 @@
   "use strict";
 
   const CATEGORY_ORDER = ["A", "B", "C", "D"];
+  const MENU_ORDER = ["A", "B", "C", "D", "E"];
   const CATEGORY_LABELS = {
     A: "산업특성",
     B: "제품·기술 트렌드",
     C: "최근 이슈",
     D: "신제품 전략",
+    E: "5분 스피치",
   };
 
   const SECTORS = [
@@ -32,9 +34,10 @@
 
   const state = {
     data: null,
+    speech: null,
     stage: 1, // 1: 인트로 | 2: 대기 | 3: 콘텐츠
     menuOpen: false,
-    view: "detail", // "detail" | "search" (3단계 내 뷰)
+    view: "detail", // "detail" | "search" | "speech" (3단계 내 뷰)
     activeCategory: "A",
     sectorFilter: "전체",
     sourceFilter: "all",
@@ -76,6 +79,14 @@
     resultCountText: document.getElementById("resultCountText"),
     categoryUpdatedText: document.getElementById("categoryUpdatedText"),
     articleList: document.getElementById("articleList"),
+    speechView: document.getElementById("speechView"),
+    speechMiniTabs: document.getElementById("speechMiniTabs"),
+    speechDate: document.getElementById("speechDate"),
+    speechNextDate: document.getElementById("speechNextDate"),
+    speechDuration: document.getElementById("speechDuration"),
+    copySpeechBtn: document.getElementById("copySpeechBtn"),
+    speechBody: document.getElementById("speechBody"),
+    speechRefs: document.getElementById("speechRefs"),
     footerCheckedAt: document.getElementById("footerCheckedAt"),
   };
 
@@ -132,6 +143,13 @@
     if (!dateStr) return "-";
     const m = String(dateStr).match(/(\d{4})-(\d{2})-(\d{2})/);
     if (m) return `${m[2]}.${m[3]}`;
+    return String(dateStr).slice(0, 10);
+  }
+
+  function formatDotDate(dateStr) {
+    if (!dateStr) return "-";
+    const m = String(dateStr).match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return `${m[1]}.${m[2]}.${m[3]}`;
     return String(dateStr).slice(0, 10);
   }
 
@@ -213,14 +231,37 @@
   // ==================== Rendering ====================
   function renderSideMenu() {
     const categories = state.data?.categories || {};
-    els.sideMenuNav.innerHTML = CATEGORY_ORDER.map((code) => {
+    els.sideMenuNav.innerHTML = MENU_ORDER.map((code) => {
+      if (code === "E") {
+        const isActive = state.stage === 3 && state.view === "speech";
+        const metaText = state.speech?.generated_date
+          ? `주간 브리핑 · ${formatMonthDay(state.speech.generated_date)}`
+          : "7일 주기 주간 브리핑";
+        return `
+          <button
+            type="button"
+            class="menu-section-btn ${isActive ? "active" : ""}"
+            data-menu-category="E"
+          >
+            <span class="menu-section-left">
+              <span class="menu-section-code">E</span>
+              <span class="menu-section-info">
+                <span class="menu-section-title">5분 스피치</span>
+                <span class="menu-section-meta">${escapeHtml(metaText)}</span>
+              </span>
+            </span>
+            <span class="menu-section-arrow" aria-hidden="true">→</span>
+          </button>
+        `;
+      }
+
       const cat = categories[code] || {
         code,
         name: CATEGORY_LABELS[code],
         count: 0,
         last_updated_at: null,
       };
-      const isActive = state.stage === 3 && state.activeCategory === code;
+      const isActive = state.stage === 3 && state.view !== "speech" && state.activeCategory === code;
       const countText = `${Number(cat.count || 0)}건`;
       const updatedText = cat.last_updated_at
         ? ` · ${formatMonthDay(cat.last_updated_at)}`
@@ -245,24 +286,27 @@
     }).join("");
   }
 
-  function renderMiniTabs() {
-    els.activeSectionCode.textContent = state.activeCategory;
-    els.activeSectionTitle.textContent = CATEGORY_LABELS[state.activeCategory] || "";
-
-    els.miniTabs.innerHTML = CATEGORY_ORDER.map((code) => {
-      const active = code === state.activeCategory ? "active" : "";
+  function buildMiniTabsHtml(activeCode) {
+    return MENU_ORDER.map((code) => {
+      const active = code === activeCode ? "active" : "";
       return `
         <button
           type="button"
           class="mini-tab ${active}"
           role="tab"
-          aria-selected="${code === state.activeCategory}"
+          aria-selected="${code === activeCode}"
           data-tab="${code}"
         >
           ${code} ${escapeHtml(CATEGORY_LABELS[code])}
         </button>
       `;
     }).join("");
+  }
+
+  function renderMiniTabs() {
+    els.activeSectionCode.textContent = state.activeCategory;
+    els.activeSectionTitle.textContent = CATEGORY_LABELS[state.activeCategory] || "";
+    els.miniTabs.innerHTML = buildMiniTabsHtml(state.activeCategory);
   }
 
   function renderFilterChips() {
@@ -295,8 +339,7 @@
   function buildArticleCardHtml(item, showCategoryBadge = false) {
     const isRead = state.readIds.has(item.id);
     const isStarred = state.starredIds.has(item.id);
-    const isNew = !item.is_seed && isWithinDays(item.added_at, 7);
-    const isSeed = Boolean(item.is_seed);
+    const isNew = isWithinDays(item.added_at, 7);
     const tagsHtml = (item.tags || [])
       .slice(0, 3)
       .map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`)
@@ -320,7 +363,6 @@
           <div class="article-badges">
             ${showCategoryBadge ? `<span class="cat-mini-badge">${escapeHtml(item.category)} · ${escapeHtml(CATEGORY_LABELS[item.category] || "")}</span>` : ""}
             <span class="sector-badge">${escapeHtml(item.sector || "전체")}</span>
-            ${isSeed ? '<span class="seed-badge">샘플 요약</span>' : ""}
             <span class="source-chip">${escapeHtml(sourceTypeLabel(item.source_type))} · ${escapeHtml(item.source_name || "")}</span>
             <span class="dot-sep">·</span>
             <time datetime="${escapeHtml(item.date || "")}">${escapeHtml(item.date || "")}</time>
@@ -356,8 +398,8 @@
   function renderDetailList() {
     if (!state.data) return;
     const allItems = state.data.items || [];
-    const filtered = allItems
-      .filter((it) => it.category === state.activeCategory)
+    const categoryItems = allItems.filter((it) => it.category === state.activeCategory);
+    const filtered = categoryItems
       .filter((it) => state.sectorFilter === "전체" || it.sector === state.sectorFilter)
       .filter((it) => state.sourceFilter === "all" || it.source_type === state.sourceFilter)
       .filter((it) => !state.starredOnly || state.starredIds.has(it.id))
@@ -369,6 +411,11 @@
     els.categoryUpdatedText.textContent = catMeta?.last_updated_at
       ? `마지막 업데이트 ${formatMonthDay(catMeta.last_updated_at)}`
       : "";
+
+    if (categoryItems.length === 0) {
+      els.articleList.innerHTML = `<div class="empty-state">현재 수집된 실제 자료가 없습니다.</div>`;
+      return;
+    }
 
     if (filtered.length === 0) {
       els.articleList.innerHTML = `<div class="empty-state">조건에 맞는 산업분석 자료가 없습니다. 필터나 검색어를 조정해 보세요.</div>`;
@@ -397,9 +444,106 @@
       .join("");
   }
 
+  function buildSpeechPlainText() {
+    const sp = state.speech;
+    if (!sp || !Array.isArray(sp.sections) || sp.sections.length === 0) return "";
+    const header = `[LogiScope 주간 5분 면접 스피치 | 기준일 ${formatDotDate(sp.generated_date)}]`;
+    const body = sp.sections
+      .map((sec) => `${sec.number}. ${sec.title}\n${sec.content}`)
+      .join("\n\n");
+    return `${header}\n\n${body}`;
+  }
+
+  function renderSpeechView() {
+    els.speechMiniTabs.innerHTML = buildMiniTabsHtml("E");
+    const sp = state.speech;
+
+    if (!sp || !Array.isArray(sp.sections) || sp.sections.length === 0) {
+      els.speechDate.textContent = "-";
+      els.speechNextDate.textContent = "-";
+      els.speechDuration.textContent = "약 5분";
+      els.copySpeechBtn.disabled = true;
+      els.speechBody.innerHTML = `<div class="empty-state" style="border:none;">현재 수집된 실제 자료가 없습니다.<br/>GitHub Actions(주간 7일 주기 또는 수동 실행) 완료 후 최근 7일 실제 자료 기반 5분 스피치가 자동 생성됩니다.</div>`;
+      els.speechRefs.hidden = true;
+      return;
+    }
+
+    els.speechDate.textContent = formatDotDate(sp.generated_date);
+    els.speechNextDate.textContent = formatDotDate(sp.next_update_date);
+    const mins = Number(sp.estimated_minutes || 5);
+    const charInfo = sp.char_count ? ` (${sp.char_count}자)` : "";
+    els.speechDuration.textContent = `약 ${mins}분${charInfo}`;
+    els.copySpeechBtn.disabled = false;
+
+    els.speechBody.innerHTML = sp.sections
+      .map(
+        (sec) => `
+        <article class="speech-section">
+          <div class="speech-section-head">
+            <span class="speech-section-num">${escapeHtml(sec.number || "")}</span>
+            <h3 class="speech-section-title">${escapeHtml(sec.title || "")}</h3>
+          </div>
+          <p class="speech-section-text">${escapeHtml(sec.content || "")}</p>
+        </article>
+      `
+      )
+      .join("");
+
+    const refs = Array.isArray(sp.references) ? sp.references : [];
+    if (refs.length > 0) {
+      els.speechRefs.hidden = false;
+      els.speechRefs.innerHTML = `
+        <h4 class="speech-refs-title">근거 자료 (최근 7일 실제 수집)</h4>
+        <ul class="speech-refs-list">
+          ${refs
+            .map((ref) => {
+              const href = safeUrl(ref.url);
+              const titleHtml = href
+                ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.title)}</a>`
+                : `<span>${escapeHtml(ref.title)}</span>`;
+              return `<li>${titleHtml}<span class="speech-refs-meta">${escapeHtml(ref.source || "")}${ref.date ? ` · ${escapeHtml(ref.date)}` : ""}</span></li>`;
+            })
+            .join("")}
+        </ul>
+      `;
+    } else {
+      els.speechRefs.hidden = true;
+    }
+  }
+
+  async function handleCopySpeech() {
+    const text = buildSpeechPlainText();
+    if (!text) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const prev = els.copySpeechBtn.textContent;
+      els.copySpeechBtn.textContent = "✓ 복사 완료";
+      setTimeout(() => {
+        els.copySpeechBtn.textContent = prev;
+      }, 1800);
+    } catch {
+      els.copySpeechBtn.textContent = "복사 실패";
+      setTimeout(() => {
+        els.copySpeechBtn.textContent = "전체 복사";
+      }, 1800);
+    }
+  }
+
   function syncContentViews() {
     els.detailView.hidden = state.view !== "detail";
     els.searchView.hidden = state.view !== "search";
+    els.speechView.hidden = state.view !== "speech";
 
     if (state.view === "detail") {
       renderMiniTabs();
@@ -407,20 +551,27 @@
       renderDetailList();
     } else if (state.view === "search") {
       renderSearchView();
+    } else if (state.view === "speech") {
+      renderSpeechView();
     }
   }
 
   // ==================== Navigation & Events ====================
   function openSection(catCode) {
-    if (!CATEGORY_ORDER.includes(catCode)) return;
-    state.activeCategory = catCode;
-    state.sectorFilter = "전체";
-    state.sourceFilter = "all";
-    state.starredOnly = false;
+    if (!MENU_ORDER.includes(catCode)) return;
     state.searchQuery = "";
     els.searchInput.value = "";
     els.searchClearBtn.hidden = true;
-    state.view = "detail";
+
+    if (catCode === "E") {
+      state.view = "speech";
+    } else {
+      state.activeCategory = catCode;
+      state.sectorFilter = "전체";
+      state.sourceFilter = "all";
+      state.starredOnly = false;
+      state.view = "detail";
+    }
     setMenuOpen(false);
     setStage(3);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -484,15 +635,22 @@
       }
     });
 
-    // 3단계 내 A/B/C/D 미니 탭
-    els.miniTabs.addEventListener("click", (e) => {
+    // 3단계 내 A/B/C/D/E 미니 탭
+    const handleMiniTabClick = (e) => {
       const tab = e.target.closest(".mini-tab");
-      if (tab && tab.dataset.tab) {
+      if (!tab || !tab.dataset.tab) return;
+      if (tab.dataset.tab === "E") {
+        state.view = "speech";
+        syncContentViews();
+      } else {
         state.activeCategory = tab.dataset.tab;
         state.view = "detail";
         syncContentViews();
       }
-    });
+    };
+    els.miniTabs.addEventListener("click", handleMiniTabClick);
+    els.speechMiniTabs.addEventListener("click", handleMiniTabClick);
+    els.copySpeechBtn.addEventListener("click", handleCopySpeech);
 
     // 필터 칩
     els.sectorChips.addEventListener("click", (e) => {
@@ -563,6 +721,17 @@
       state.data = await res.json();
       els.statusNotice.hidden = true;
       els.footerCheckedAt.textContent = formatCheckedAt(state.data.last_checked_at);
+
+      // 주간 5분 스피치 데이터 로드 (아직 생성 전이면 null 유지)
+      try {
+        const spRes = await fetch("./data/speech.json", { cache: "no-cache" });
+        if (spRes.ok) {
+          state.speech = await spRes.json();
+        }
+      } catch {
+        state.speech = null;
+      }
+
       renderSideMenu();
       if (state.stage === 3) {
         syncContentViews();

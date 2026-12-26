@@ -5,6 +5,12 @@ on:
     # 매일 오전 6시 50분(KST) = UTC 21:50
     - cron: "50 21 * * *"
   workflow_dispatch:
+    inputs:
+      force_speech:
+        description: "주간 5분 스피치 강제 재생성 (--force-speech)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -42,7 +48,11 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: |
-          python scripts/run_daily.py
+          if [ "${{ github.event.inputs.force_speech }}" = "true" ]; then
+            python scripts/run_daily.py --force-speech
+          else
+            python scripts/run_daily.py
+          fi
 
       - name: Commit and push if changed (rebase retry up to 3 times)
         run: |

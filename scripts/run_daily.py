@@ -1,11 +1,13 @@
-"""Daily incremental collector & summarizer entry point for 물류LAB.
+"""Daily incremental collector & summarizer entry point for LogiScope.
 
 Usage:
     python scripts/run_daily.py
+    python scripts/run_daily.py --force-speech
 """
 
 from __future__ import annotations
 
+import argparse
 import logging
 import sys
 from pathlib import Path
@@ -23,6 +25,7 @@ from collectors.google_news_collector import collect_google_news
 from collectors.kiet_collector import collect_kiet
 from collectors.naver_research_collector import collect_naver_research
 from collectors.thesis_collector import collect_thesis
+from pipeline.speech_generator import generate_weekly_speech_if_needed
 from pipeline.summarizer import GeminiSummarizer
 from pipeline.updater import IncrementalStore
 
@@ -39,7 +42,17 @@ def load_config(root_dir: Path) -> dict:
         return yaml.safe_load(f)
 
 
-def run() -> int:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="LogiScope daily collector & speech generator")
+    parser.add_argument(
+        "--force-speech",
+        action="store_true",
+        help="Force regeneration of weekly 5-minute interview speech (docs/data/speech.json)",
+    )
+    return parser.parse_args(argv)
+
+
+def run(force_speech: bool = False) -> int:
     load_dotenv(ROOT_DIR / ".env")
     config = load_config(ROOT_DIR)
     store = IncrementalStore(ROOT_DIR, config)
@@ -122,8 +135,10 @@ def run() -> int:
                 )
 
     store.finalize_and_export(added_by_category)
+    generate_weekly_speech_if_needed(ROOT_DIR, config, store.items, force=force_speech)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(run())
+    args = parse_args()
+    raise SystemExit(run(force_speech=args.force_speech))

@@ -8,11 +8,12 @@
   <meta name="theme-color" content="#FACC15" />
 
   <!-- Favicon & PWA -->
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=1" />
-  <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico?v=1" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=1" />
-  <link rel="apple-touch-icon" href="./icon.svg?v=1" />
+  <link rel="manifest" href="./manifest.json?v=2" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2" />
+  <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=2" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LogiScope" />
@@ -184,6 +185,33 @@
 
         <div id="articleList" class="article-list"></div>
       </section>
+
+      <!-- E. 주간 5분 면접 스피치 뷰 -->
+      <section id="speechView" class="detail-view" hidden aria-label="주간 5분 면접 스피치">
+        <div class="section-topbar">
+          <div class="section-title-group">
+            <span class="section-code-badge">E</span>
+            <h2 class="section-heading">주간 5분 면접 스피치</h2>
+          </div>
+          <nav class="mini-tabs" id="speechMiniTabs" role="tablist" aria-label="카테고리 전환"></nav>
+        </div>
+
+        <div id="speechMetaBar" class="speech-meta-bar">
+          <div class="speech-meta-items">
+            <span class="speech-meta-item">기준일 <strong id="speechDate">-</strong></span>
+            <span class="speech-meta-sep">|</span>
+            <span class="speech-meta-item">다음 업데이트 예정일 <strong id="speechNextDate">-</strong></span>
+            <span class="speech-meta-sep">|</span>
+            <span class="speech-meta-item">예상 소요 시간 <strong id="speechDuration">약 5분</strong></span>
+          </div>
+          <button type="button" id="copySpeechBtn" class="flat-btn copy-speech-btn">
+            전체 복사
+          </button>
+        </div>
+
+        <div id="speechBody" class="speech-body"></div>
+        <div id="speechRefs" class="speech-refs" hidden></div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -214,7 +242,7 @@
       </button>
     </div>
 
-    <nav class="menu-nav" id="sideMenuNav" aria-label="A/B/C/D 섹션 선택"></nav>
+    <nav class="menu-nav" id="sideMenuNav" aria-label="A/B/C/D/E 섹션 선택"></nav>
 
     <div class="menu-panel-footer">
       <button type="button" id="menuStandbyBtn" class="menu-util-btn">대기 화면</button>

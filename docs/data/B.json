@@ -1,9 +1,9 @@
 {
   "category": "B",
   "name": "제품·기술 트렌드",
-  "last_checked_at": "2026-12-26T21:58:33+09:00",
+  "last_checked_at": "2026-12-27T00:20:18+09:00",
   "last_updated_at": "2026-12-26",
-  "count": 20,
+  "count": 17,
   "items": [
     {
       "id": "news-840dd1e4c2e6",
@@ -76,25 +76,6 @@
       ],
       "job_impact": "센터 운영 데이터 접근성이 높아짐에 따라 실시간 재고 파악 및 병목 구간 분석 속도가 향상되며, 현장 지표(KPI) 관리의 효율성이 극대화된다.",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5peE1mOFk5cHgxYURWa0pvOFdaYk1UckZOSEM3QWRFdFJ0U203TjFzcGFaYkoxdWRKOWFRZ21ZTzc4U1ROaXFxNGNvdFlLQ3NCZGfSAVNBVV95cUxQcWpqbExsUlhmdnEzSkQtVUcyenZHc2JLVEJJWXRYYWNicDhTSXQ0QVZTV20wdGRDVDZ4dlo1S3dLZnV4Ry1FWTZnUFVBcGtEUFhEYw?oc=5"
-    },
-    {
-      "id": "seed-b-001",
-      "category": "B",
-      "sector": "유통·풀필먼트",
-      "source_type": "naver_research",
-      "source_name": "증권사 산업리포트 (체크포인트)",
-      "date": "2026-12-22",
-      "added_at": "2026-12-24",
-      "title": "풀필먼트 센터 AMR·셔틀 기반 GTP(Goods-to-Person) 자동화 도입 체크포인트",
-      "summary": "다품종 소량 주문이 집중되는 유통·풀필먼트 센터에서 작업자 이동 동선을 줄이는 GTP(로봇이 선반·토트를 작업자에게 운반) 방식의 설비 투자와 ROI 회수 구조가 주목받고 있습니다.",
-      "tags": [
-        "스마트물류",
-        "GTP자동화",
-        "AMR"
-      ],
-      "job_impact": "설비 도입 전 SKU 회전율(ABC 등급)을 분석해 고속 회전 품목과 자동화 구역을 분리 배치하고, 시간당 피킹 생산성(UPH) 및 설비 가동률 KPI를 관리하는 실무 관점이 핵심입니다.",
-      "url": "",
-      "is_seed": true
     },
     {
       "id": "news-f0751823d008",
@@ -223,25 +204,6 @@
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5tVEVNdDFlZjF4U1hCdFNsZmY0VnhPU3pMQ2RyTG1WcDNzeGpuM1lGUHI0Y1lRR3ltd2FVdURjcE9vNTNMUDlOTlBWUmhiZVlKRmxQV3VHX1RKSjFia0tBbWtLSmo?oc=5"
     },
     {
-      "id": "seed-b-002",
-      "category": "B",
-      "sector": "제조SCM",
-      "source_type": "kiet",
-      "source_name": "한국산업연구원(신성장동력산업)",
-      "date": "2026-12-18",
-      "added_at": "2026-12-24",
-      "title": "AI 수요예측 및 디지털 트윈 기반 제조 공급망 가시성(Visibility) 고도화 동향",
-      "summary": "제조SCM 분야에서 과거 출하 실적과 외부 변수(계절성·프로모션·리드타임)를 결합한 AI 수요예측과 공급망 디지털 트윈을 통해 재고 과부족을 선제적으로 시뮬레이션하는 기술 도입이 이어지고 있습니다.",
-      "tags": [
-        "AI수요예측",
-        "공급망가시성",
-        "디지털트윈"
-      ],
-      "job_impact": "예측 오차율(MAPE 등)을 정기 점검하고 S&OP(판매·운영 계획) 회의에서 영업·생산·물류 간 재고 버퍼 기준을 데이터 기반으로 조율하는 역량이 요구됩니다.",
-      "url": "",
-      "is_seed": true
-    },
-    {
       "id": "kiet-8e09c72f44e5",
       "category": "B",
       "sector": "유통·풀필먼트",
@@ -258,25 +220,6 @@
       ],
       "job_impact": "센터 내 피킹 및 운반 자동화를 위한 AMR, AGV 등 로봇 도입 시 생산성 지표(UPH) 향상과 투자 비용 회수 기간(ROI) 산정의 기준을 마련하는 데 기여합니다.",
       "url": "https://www.kiet.re.kr/research/tpcView?tpc_no=21"
-    },
-    {
-      "id": "seed-b-003",
-      "category": "B",
-      "sector": "택배·3PL",
-      "source_type": "naver_research",
-      "source_name": "증권사 산업리포트 (체크포인트)",
-      "date": "2026-12-15",
-      "added_at": "2026-12-24",
-      "title": "허브·서브 터미널 자동 분류기(휠소터·크로스벨트) 및 TMS 배차 최적화 동향",
-      "summary": "택배·3PL 터미널의 소형·이형 화물 처리 효율을 높이는 자동 분류 설비 고도화와 함께, 실시간 교통·물량 데이터를 반영한 TMS(운송관리시스템) 동적 배차 솔루션 도입이 체크포인트로 꼽힙니다.",
-      "tags": [
-        "자동분류기",
-        "TMS",
-        "운송최적화"
-      ],
-      "job_impact": "분류기 오분류율과 이형 화물 수작업 비중을 추적해 터미널 체류 시간을 단축하고, 공차율 저감 및 복화 운송 확대를 통해 간선 운송비를 절감하는 개선 활동이 핵심입니다.",
-      "url": "",
-      "is_seed": true
     },
     {
       "id": "kiet-bfa81019b68f",

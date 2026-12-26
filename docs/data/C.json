@@ -1,9 +1,9 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2026-12-26T21:58:33+09:00",
+  "last_checked_at": "2026-12-27T00:20:18+09:00",
   "last_updated_at": "2026-12-26",
-  "count": 23,
+  "count": 20,
   "items": [
     {
       "id": "news-ac8e9d565f9f",
@@ -76,25 +76,6 @@
       ],
       "job_impact": "지역 거점 센터 준공에 따른 입출고 프로세스 정립, 재고 가시성 확보 및 보관 효율화 중심의 센터 운영 전략 수립이 요구됨.",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSHBWUFpZem5JOTlnVWN2bmVLVWNPczJCM3NJdV9mODJQWlM3a3I2eUJtSVRaZjB3SUtDRE9oVWJyMWVoNUI3bVRsZHA0amptZTZXWS1hLWxTQkHSAWBBVV95cUxQU292YzMwdWdaeG80amprSnFLeXI4QjNWckNVSFlFT1BzMkpMVGRMZURwenpiZ2FZZ0dXdmFfNWk3MVhXa3hMd2x3N0VhN2VrR0EzRzdrN1YzTDR1YkR5UGc?oc=5"
-    },
-    {
-      "id": "seed-c-001",
-      "category": "C",
-      "sector": "택배·3PL",
-      "source_type": "news",
-      "source_name": "물류 산업 브리핑",
-      "date": "2026-12-23",
-      "added_at": "2026-12-24",
-      "title": "주7일 배송 체계 확산에 따른 허브 터미널 가동률 및 교대 인력 운영 과제",
-      "summary": "택배·3PL 업태 전반에서 휴일 배송 확대가 논의되며 주말 물량 편차에 맞춘 간선 배차, 터미널 가동 스케줄, 배송 기사 휴무 보장 체계가 핵심 현안으로 부상하고 있습니다.",
-      "tags": [
-        "주7일배송",
-        "터미널운영",
-        "배차최적화"
-      ],
-      "job_impact": "요일별 물량 변동폭을 예측해 간선 차량 투입량과 상하차 작업자 교대조(예시: 주5일 순환 배치)를 유연하게 설계하고, 건당 원가 상승을 방어하는 SLA 관리 역량이 중요합니다.",
-      "url": "",
-      "is_seed": true
     },
     {
       "id": "news-b49501adfd3c",
@@ -331,25 +312,6 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBnMkdVajYxZE0yVTZSbTFOekw1RGZFbnZFMVlyM2trampHWXd3ZW9WdFlkY0lPSWQwZ1VnaVFJa1htWEsyNTlMOG9qUVdGVVY5Q0ZKZDlLSlg4WUtkNWNYN1F5VFlVOEVHNnlzZGFrbw?oc=5"
     },
     {
-      "id": "seed-c-002",
-      "category": "C",
-      "sector": "편의점·콜드체인",
-      "source_type": "news",
-      "source_name": "물류 산업 브리핑",
-      "date": "2026-12-19",
-      "added_at": "2026-12-24",
-      "title": "에너지 비용 변동과 계절성 피크 속 콜드체인 정온 유지(온도 이탈 방지) 현안",
-      "summary": "신선식품·의약품 등 저온 물류 수요가 꾸준히 늘면서 냉동·냉장 센터의 전력비 부담과 차량 상하차 도크 구간의 온도 이탈(콜드브레이크) 관리가 주요 현안으로 다뤄지고 있습니다.",
-      "tags": [
-        "콜드체인",
-        "정온관리",
-        "에너지효율"
-      ],
-      "job_impact": "IoT 온도 센서 기반 실시간 모니터링과 도크 쉘터·예냉 표준작업절차(SOP)를 정착시켜 품질 클레임과 폐기 손실을 줄이고, 전력 피크 시간대 냉동 설비 운영비를 최적화해야 합니다.",
-      "url": "",
-      "is_seed": true
-    },
-    {
       "id": "news-4baafcdcd529",
       "category": "C",
       "sector": "유통·풀필먼트",
@@ -402,25 +364,6 @@
       ],
       "job_impact": "대규모 인력 수급 변동은 센터 가동률, 피킹·패킹 생산성 및 인건비 원가 구조에 직접적 영향을 미치므로 단계별 온보딩 및 인력 운영 최적화가 필수적이다.",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5XNDhUeUI5Y20ySjgwTkZmbnNwUlBBR2JYMlVMN0V1UmNrVXdCd3dHaUVndWdwS2VXN2hHSm9rTzVxMlNud0d1RnMxOER0b3BaaENlb1gtTWxmcHJ3bUJvTmVmQjJrcHM4cGg4MVpWd9IBc0FVX3lxTE43MXMzWk1BQUhFSktkcDRCVWxobWo1ZmlidWtoTnJkdVRfVXl0SEJEVjVEYWJLQzBmYndHQTFEM2NlR3c4eUhUZktmaDktM0dDSnlUMnE0WTNINDlPbG9XcDNzaExGRDkzTXM5SG1PdDdTSFk?oc=5"
-    },
-    {
-      "id": "seed-c-003",
-      "category": "C",
-      "sector": "제조SCM",
-      "source_type": "news",
-      "source_name": "물류 산업 브리핑",
-      "date": "2026-12-14",
-      "added_at": "2026-12-24",
-      "title": "글로벌 해상·항공 운임 변동성과 원자재·부품 조달 리드타임 불확실성 대응",
-      "summary": "지정학적 변수와 항만 혼잡 여부에 따라 해상·항공 운임과 선복 수급이 수시로 변동하면서, 제조기업의 조달 리드타임 방어와 운송 수단 다변화가 지속적인 현안으로 남아 있습니다.",
-      "tags": [
-        "운임변동성",
-        "조달리드타임",
-        "선복관리"
-      ],
-      "job_impact": "핵심 부품의 안전재고 수준을 리드타임 변동폭에 맞춰 주기적으로 재산정하고, 장기운송계약(SC)과 스팟(Spot) 물량 비중 및 비상 항공 전환 기준을 사전에 수립해야 합니다.",
-      "url": "",
-      "is_seed": true
     }
   ]
 }
