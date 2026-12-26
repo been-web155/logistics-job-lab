@@ -1,6 +1,6 @@
 {
-  "last_checked_at": "2026-12-26T07:21:32+09:00",
-  "last_updated_at": "2026-12-26T07:21:32+09:00",
+  "last_checked_at": "2026-12-26T21:58:33+09:00",
+  "last_updated_at": "2026-12-26T21:58:33+09:00",
   "categories": {
     "A": {
       "last_updated_at": "2026-12-25",
@@ -8,7 +8,7 @@
     },
     "B": {
       "last_updated_at": "2026-12-26",
-      "count": 18
+      "count": 20
     },
     "C": {
       "last_updated_at": "2026-12-26",

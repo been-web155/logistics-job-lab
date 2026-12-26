@@ -1,10 +1,10 @@
 {
   "app_name": "물류LAB",
-  "last_checked_at": "2026-12-26T07:21:32+09:00",
-  "last_updated_at": "2026-12-26T07:21:32+09:00",
-  "total_count": 54,
+  "last_checked_at": "2026-12-26T21:58:33+09:00",
+  "last_updated_at": "2026-12-26T21:58:33+09:00",
+  "total_count": 56,
   "source_counts": {
-    "news": 32,
+    "news": 34,
     "kiet": 17,
     "naver_research": 5,
     "thesis": 0
@@ -29,14 +29,14 @@
       "code": "B",
       "name": "제품·기술 트렌드",
       "short_desc": "자동화·AI·WMS/TMS·친환경 물류 기술 변화",
-      "count": 18,
+      "count": 20,
       "has_new": true,
       "last_updated_at": "2026-12-26",
-      "latest_summary": "CES 2027을 앞두고 물류 현장과 운송 영역에서 로봇과 자율주행 기술의 융합이 주요 화두로 부각될 전망입니다. 본 메타데이터에서는 구체적인 수치 없이 자율주행 기술 도입이 공급망 효율화에 미칠 영향을 주목합니다.",
+      "latest_summary": "현대차그룹의 피지컬 AI 및 로봇 기술이 물류 산업 전반으로 확장되면서, 센터 내 자동화와 무인화 인프라 구축이 가속화되는 추세입니다. 이는 풀필먼트 센터의 작업 생산성을 높이고 현장 운영 방식을 근본적으로 혁신할 것으로 전망됩니다.",
       "tags": [
-        "자율주행",
+        "피지컬AI",
         "물류로봇",
-        "공급망혁신"
+        "스마트물류"
       ],
       "data_file": "data/B.json"
     },
@@ -143,6 +143,24 @@
       ],
       "job_impact": "지역 거점 센터 준공에 따른 입출고 프로세스 정립, 재고 가시성 확보 및 보관 효율화 중심의 센터 운영 전략 수립이 요구됨.",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSHBWUFpZem5JOTlnVWN2bmVLVWNPczJCM3NJdV9mODJQWlM3a3I2eUJtSVRaZjB3SUtDRE9oVWJyMWVoNUI3bVRsZHA0amptZTZXWS1hLWxTQkHSAWBBVV95cUxQU292YzMwdWdaeG80amprSnFLeXI4QjNWckNVSFlFT1BzMkpMVGRMZURwenpiZ2FZZ0dXdmFfNWk3MVhXa3hMd2x3N0VhN2VrR0EzRzdrN1YzTDR1YkR5UGc?oc=5"
+    },
+    {
+      "id": "news-840dd1e4c2e6",
+      "category": "B",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "이코리아",
+      "date": "2026-12-23",
+      "added_at": "2026-12-26",
+      "title": "물류 산업의 피지컬 AI 및 로봇 기술 적용 확대",
+      "summary": "현대차그룹의 피지컬 AI 및 로봇 기술이 물류 산업 전반으로 확장되면서, 센터 내 자동화와 무인화 인프라 구축이 가속화되는 추세입니다. 이는 풀필먼트 센터의 작업 생산성을 높이고 현장 운영 방식을 근본적으로 혁신할 것으로 전망됩니다.",
+      "tags": [
+        "피지컬AI",
+        "물류로봇",
+        "스마트물류"
+      ],
+      "job_impact": "센터 운영 시 로봇 및 AI 설비 도입에 따른 피킹·패킹 공정의 생산성(UPH) 지표 변화를 모니터링하고, 자동화 설비와 현장 작업자 간의 협업 프로세스를 최적화해야 합니다.",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0tRjJYQ3ZCWGlkRHRFYWU3amdBZkczNm45Um5PckRqTVRVN2tOeFgyeWdJTDkxb1BiYW1GYTBqaVlJM2hpaHRrcDFNa2NfLTRKMFQyR3UwRjRPd1N3bldEdHJPM20wd1FUdVljVmM1Zw?oc=5"
     },
     {
       "id": "naver_research-04e58366196a",
@@ -361,6 +379,24 @@
       ],
       "job_impact": "주 7일 배송에 대응하기 위해 유연 근무 스케줄링, 휴일 가동 센터의 고정비 최적화, 그리고 서비스 수준(SLA) 유지를 위한 실시간 배차 및 재고 관리 프로세스 개편이 필수적입니다.",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9XYkJVV3hLRzRiQXFMYldDV1R3TnpDYTJTVGpESXlBMm5YR0J2SjVOTV9McWhDSVJLR0VQeTNNS2pBQUZTUkdwdWt5ektsbnpDYmZramF1UHd2WkxiUE14RHB6aE5QblVxR1dFRHJqVUYzVlVGT3fSAWZBVV95cUxQTlVPMzA0RnNndEdIQVlfQTUwc2JTOC1xTUdhcl9JZldaZ1UyMC1hcnFXME9GcW8wZkFTaXd1OVJsRDNMX2Qta19kcjRObEtudkFzNHFjUnZjaGdvY2RhNDVCNWxtbUE?oc=5"
+    },
+    {
+      "id": "news-f0751823d008",
+      "category": "B",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "연합뉴스TV",
+      "date": "2026-12-21",
+      "added_at": "2026-12-26",
+      "title": "제조 및 물류 산업의 CES 로봇 기술 활용과 미래 전략",
+      "summary": "글로벌 전시회인 CES를 통해 제조 및 물류 현장에 적용될 신형 물류 로봇과 공급망 혁신 전략이 공개되었습니다. 이는 현장 자동화와 무인화 수준을 높이는 핵심 기술 트렌드를 보여줍니다.",
+      "tags": [
+        "물류로봇",
+        "CES",
+        "자동화전략"
+      ],
+      "job_impact": "신규 로봇 도입에 따른 현장 레이아웃 설계, 피킹 효율성 개선 및 작업자 안전을 고려한 공정 표준화와 SLA 관리 역량이 중요해집니다.",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA4Q2JoOU1QSnBKaVpMTjhOVy1mcmVFR2lsVWYyN1lncEdvRFNuSW8wc2hOZWVaTWd3V2o5RkJBUWVYUkZzcktkYk01TTM4SWhKbkFCVVNteG80ZkV3dUVQZ1NUUFFPS28?oc=5"
     },
     {
       "id": "news-a46a6404615e",
