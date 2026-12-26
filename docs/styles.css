@@ -89,11 +89,12 @@ a {
 }
 
 .intro-bottom {
+  position: relative;
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  padding-bottom: clamp(8px, 2vh, 24px);
+  padding: 0 clamp(68px, 11vw, 128px) 0 0;
   border-bottom: 3px solid var(--black);
 }
 
@@ -101,15 +102,96 @@ a {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(24px, 6vw, 88px);
+  gap: clamp(16px, 5vw, 76px);
   width: 100%;
-  max-width: 720px;
+  max-width: 680px;
 }
 
 .truck-svg {
-  width: clamp(140px, 32vw, 280px);
+  width: clamp(118px, 28vw, 260px);
   height: auto;
   display: block;
+  overflow: visible;
+}
+
+.truck-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-spin-ccw 1.35s linear infinite;
+}
+
+.truck-body {
+  animation: truck-idle-bounce 0.5s ease-in-out infinite;
+}
+
+.truck-body-delayed {
+  animation-delay: -0.25s;
+}
+
+.road-flowers {
+  position: absolute;
+  right: clamp(8px, 2.2vw, 24px);
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.flowers-svg {
+  width: clamp(44px, 7.5vw, 84px);
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.flower-stem {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.flower-stem-lg {
+  animation: flower-sway 3.1s ease-in-out infinite;
+}
+
+.flower-stem-sm {
+  animation: flower-sway 2.6s ease-in-out -0.9s infinite;
+}
+
+@keyframes wheel-spin-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes truck-idle-bounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes flower-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .truck-wheel,
+  .truck-body,
+  .flower-stem {
+    animation: none !important;
+  }
 }
 
 /* ==================== 2단계: 대기 화면 ==================== */
@@ -1019,5 +1101,27 @@ a {
   .standby-trigger {
     top: 16px;
     right: 16px;
+  }
+
+  .intro-bottom {
+    padding-right: 60px;
+  }
+
+  .truck-fleet {
+    gap: 10px;
+  }
+
+  .truck-svg {
+    flex: 0 1 130px;
+    width: min(30vw, 130px);
+    min-width: 0;
+  }
+
+  .road-flowers {
+    right: 6px;
+  }
+
+  .flowers-svg {
+    width: 42px;
   }
 }

@@ -46,44 +46,95 @@
 
     <div class="intro-bottom" aria-hidden="true">
       <div class="truck-fleet">
-        <!-- 택배차 1 (검은 선, 내부 투명) -->
+        <!-- 택배차 1 (왼쪽 방향, 검은 선, 내부 투명, 바닥 밀착) -->
         <svg class="truck-svg" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- 화물칸 -->
-          <rect x="10" y="16" width="128" height="68" stroke="#111111" stroke-width="3.5" />
-          <!-- 화물칸 내부 세로 분할선 -->
-          <line x1="52" y1="16" x2="52" y2="84" stroke="#111111" stroke-width="2" />
-          <line x1="94" y1="16" x2="94" y2="84" stroke="#111111" stroke-width="2" />
-          <!-- 운전석 캡 -->
-          <path d="M138 34 H182 L206 58 V84 H138 V34 Z" stroke="#111111" stroke-width="3.5" stroke-linejoin="miter" />
-          <!-- 앞유리 -->
-          <path d="M150 44 H176 L193 60 H150 V44 Z" stroke="#111111" stroke-width="2.5" stroke-linejoin="miter" />
-          <!-- 하단 범퍼/프레임 -->
-          <line x1="6" y1="84" x2="212" y2="84" stroke="#111111" stroke-width="3.5" />
-          <!-- 바퀴 (내부 투명) -->
-          <circle cx="52" cy="92" r="14" stroke="#111111" stroke-width="3.5" />
-          <circle cx="52" cy="92" r="4" stroke="#111111" stroke-width="2.5" />
-          <circle cx="172" cy="92" r="14" stroke="#111111" stroke-width="3.5" />
-          <circle cx="172" cy="92" r="4" stroke="#111111" stroke-width="2.5" />
+          <g class="truck-body">
+            <!-- 운전석 캡 (좌측) -->
+            <path d="M82 34 H38 L14 58 V84 H82 V34 Z" stroke="#111111" stroke-width="3.5" stroke-linejoin="miter" />
+            <!-- 앞유리 -->
+            <path d="M70 44 H44 L27 60 H70 V44 Z" stroke="#111111" stroke-width="2.5" stroke-linejoin="miter" />
+            <!-- 화물칸 (우측) -->
+            <rect x="82" y="16" width="128" height="68" stroke="#111111" stroke-width="3.5" />
+            <!-- 화물칸 내부 세로 분할선 -->
+            <line x1="124" y1="16" x2="124" y2="84" stroke="#111111" stroke-width="2" />
+            <line x1="166" y1="16" x2="166" y2="84" stroke="#111111" stroke-width="2" />
+            <!-- 하단 범퍼/프레임 -->
+            <line x1="8" y1="84" x2="214" y2="84" stroke="#111111" stroke-width="3.5" />
+          </g>
+          <!-- 앞바퀴 (바닥 y=110 밀착, 반시계 회전) -->
+          <g class="truck-wheel">
+            <circle cx="48" cy="94.25" r="14" stroke="#111111" stroke-width="3.5" />
+            <circle cx="48" cy="94.25" r="3.5" stroke="#111111" stroke-width="2.2" />
+            <line x1="48" y1="80.75" x2="48" y2="107.75" stroke="#111111" stroke-width="2" />
+            <line x1="34.5" y1="94.25" x2="61.5" y2="94.25" stroke="#111111" stroke-width="2" />
+          </g>
+          <!-- 뒷바퀴 (바닥 y=110 밀착, 반시계 회전) -->
+          <g class="truck-wheel">
+            <circle cx="168" cy="94.25" r="14" stroke="#111111" stroke-width="3.5" />
+            <circle cx="168" cy="94.25" r="3.5" stroke="#111111" stroke-width="2.2" />
+            <line x1="168" y1="80.75" x2="168" y2="107.75" stroke="#111111" stroke-width="2" />
+            <line x1="154.5" y1="94.25" x2="181.5" y2="94.25" stroke="#111111" stroke-width="2" />
+          </g>
         </svg>
 
-        <!-- 택배차 2 (검은 선, 내부 투명) -->
+        <!-- 택배차 2 (왼쪽 방향, 검은 선, 내부 투명, 바닥 밀착) -->
         <svg class="truck-svg" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- 화물칸 -->
-          <rect x="10" y="16" width="128" height="68" stroke="#111111" stroke-width="3.5" />
-          <!-- 화물칸 내부 세로 분할선 -->
-          <line x1="52" y1="16" x2="52" y2="84" stroke="#111111" stroke-width="2" />
-          <line x1="94" y1="16" x2="94" y2="84" stroke="#111111" stroke-width="2" />
-          <!-- 운전석 캡 -->
-          <path d="M138 34 H182 L206 58 V84 H138 V34 Z" stroke="#111111" stroke-width="3.5" stroke-linejoin="miter" />
-          <!-- 앞유리 -->
-          <path d="M150 44 H176 L193 60 H150 V44 Z" stroke="#111111" stroke-width="2.5" stroke-linejoin="miter" />
-          <!-- 하단 범퍼/프레임 -->
-          <line x1="6" y1="84" x2="212" y2="84" stroke="#111111" stroke-width="3.5" />
-          <!-- 바퀴 (내부 투명) -->
-          <circle cx="52" cy="92" r="14" stroke="#111111" stroke-width="3.5" />
-          <circle cx="52" cy="92" r="4" stroke="#111111" stroke-width="2.5" />
-          <circle cx="172" cy="92" r="14" stroke="#111111" stroke-width="3.5" />
-          <circle cx="172" cy="92" r="4" stroke="#111111" stroke-width="2.5" />
+          <g class="truck-body truck-body-delayed">
+            <!-- 운전석 캡 (좌측) -->
+            <path d="M82 34 H38 L14 58 V84 H82 V34 Z" stroke="#111111" stroke-width="3.5" stroke-linejoin="miter" />
+            <!-- 앞유리 -->
+            <path d="M70 44 H44 L27 60 H70 V44 Z" stroke="#111111" stroke-width="2.5" stroke-linejoin="miter" />
+            <!-- 화물칸 (우측) -->
+            <rect x="82" y="16" width="128" height="68" stroke="#111111" stroke-width="3.5" />
+            <!-- 화물칸 내부 세로 분할선 -->
+            <line x1="124" y1="16" x2="124" y2="84" stroke="#111111" stroke-width="2" />
+            <line x1="166" y1="16" x2="166" y2="84" stroke="#111111" stroke-width="2" />
+            <!-- 하단 범퍼/프레임 -->
+            <line x1="8" y1="84" x2="214" y2="84" stroke="#111111" stroke-width="3.5" />
+          </g>
+          <!-- 앞바퀴 (바닥 y=110 밀착, 반시계 회전) -->
+          <g class="truck-wheel">
+            <circle cx="48" cy="94.25" r="14" stroke="#111111" stroke-width="3.5" />
+            <circle cx="48" cy="94.25" r="3.5" stroke="#111111" stroke-width="2.2" />
+            <line x1="48" y1="80.75" x2="48" y2="107.75" stroke="#111111" stroke-width="2" />
+            <line x1="34.5" y1="94.25" x2="61.5" y2="94.25" stroke="#111111" stroke-width="2" />
+          </g>
+          <!-- 뒷바퀴 (바닥 y=110 밀착, 반시계 회전) -->
+          <g class="truck-wheel">
+            <circle cx="168" cy="94.25" r="14" stroke="#111111" stroke-width="3.5" />
+            <circle cx="168" cy="94.25" r="3.5" stroke="#111111" stroke-width="2.2" />
+            <line x1="168" y1="80.75" x2="168" y2="107.75" stroke="#111111" stroke-width="2" />
+            <line x1="154.5" y1="94.25" x2="181.5" y2="94.25" stroke="#111111" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- 도로 오른쪽 끝 꽃 2송이 (검은 선, 내부 투명, 바닥 밀착) -->
+      <div class="road-flowers">
+        <svg class="flowers-svg" viewBox="0 0 88 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 큰 꽃 (좌측) -->
+          <g class="flower-stem flower-stem-lg">
+            <line x1="28" y1="96" x2="28" y2="34" stroke="#111111" stroke-width="2.8" />
+            <path d="M28 74 Q14 66 16 58 Q24 62 28 69" stroke="#111111" stroke-width="2.4" stroke-linejoin="miter" />
+            <path d="M28 62 Q42 54 40 46 Q32 50 28 57" stroke="#111111" stroke-width="2.4" stroke-linejoin="miter" />
+            <circle cx="28" cy="24" r="5" stroke="#111111" stroke-width="2.6" />
+            <circle cx="28" cy="13" r="5.5" stroke="#111111" stroke-width="2.6" />
+            <circle cx="38.5" cy="20.5" r="5.5" stroke="#111111" stroke-width="2.6" />
+            <circle cx="34.5" cy="32.5" r="5.5" stroke="#111111" stroke-width="2.6" />
+            <circle cx="21.5" cy="32.5" r="5.5" stroke="#111111" stroke-width="2.6" />
+            <circle cx="17.5" cy="20.5" r="5.5" stroke="#111111" stroke-width="2.6" />
+          </g>
+          <!-- 작은 꽃 (우측) -->
+          <g class="flower-stem flower-stem-sm">
+            <line x1="64" y1="96" x2="64" y2="52" stroke="#111111" stroke-width="2.6" />
+            <path d="M64 78 Q53 72 54 65 Q60 68 64 74" stroke="#111111" stroke-width="2.2" stroke-linejoin="miter" />
+            <circle cx="64" cy="44" r="4" stroke="#111111" stroke-width="2.4" />
+            <circle cx="64" cy="35" r="4.5" stroke="#111111" stroke-width="2.4" />
+            <circle cx="72.5" cy="41.2" r="4.5" stroke="#111111" stroke-width="2.4" />
+            <circle cx="69.2" cy="51.2" r="4.5" stroke="#111111" stroke-width="2.4" />
+            <circle cx="58.8" cy="51.2" r="4.5" stroke="#111111" stroke-width="2.4" />
+            <circle cx="55.5" cy="41.2" r="4.5" stroke="#111111" stroke-width="2.4" />
+          </g>
         </svg>
       </div>
     </div>
