@@ -1,10 +1,28 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2026-12-27T00:28:42+09:00",
-  "last_updated_at": "2026-12-26",
-  "count": 20,
+  "last_checked_at": "2026-12-27T07:15:33+09:00",
+  "last_updated_at": "2026-12-27",
+  "count": 23,
   "items": [
+    {
+      "id": "news-cc44172ca699",
+      "category": "C",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "전남일보|진일보",
+      "date": "2026-12-27",
+      "added_at": "2026-12-27",
+      "title": "해남읍 복평리 축산기자재 종합물류센터 준공",
+      "summary": "해남읍 복평리에 20억원을 투입하여 축산기자재 종합물류센터가 준공되었습니다. 이번 해남읍 복평리 축산기자재 종합물류센터 준공을 통해 관련 기자재의 보관 및 공급 거점이 마련되었습니다.",
+      "tags": [
+        "물류센터",
+        "축산기자재",
+        "해남읍"
+      ],
+      "job_impact": "신규 축산기자재 종합물류센터 준공에 따른 재고 관리 및 입출하 운영 프로세스 구축이 필요하며, 센터 운영 효율성 및 물류비 절감 관점의 KPI 관리가 요구됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1SZGMzMEtEdERGbU12WnJMX3VQRFBFMEtTbGw1R00wUHFZbnNKOFhHTVZkSmw1SnZ0SHc5VVQ5OURVdU9LcnRYYUtnWmNleGthS3FSRngtcXBRNlllMDhPQmRuVHJqbVFpck1RR3FSUQ?oc=5"
+    },
     {
       "id": "news-ac8e9d565f9f",
       "category": "C",
@@ -202,6 +220,42 @@
       ],
       "job_impact": "주 7일 배송에 대응하기 위해 유연 근무 스케줄링, 휴일 가동 센터의 고정비 최적화, 그리고 서비스 수준(SLA) 유지를 위한 실시간 배차 및 재고 관리 프로세스 개편이 필수적입니다.",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9XYkJVV3hLRzRiQXFMYldDV1R3TnpDYTJTVGpESXlBMm5YR0J2SjVOTV9McWhDSVJLR0VQeTNNS2pBQUZTUkdwdWt5ektsbnpDYmZramF1UHd2WkxiUE14RHB6aE5QblVxR1dFRHJqVUYzVlVGT3fSAWZBVV95cUxQTlVPMzA0RnNndEdIQVlfQTUwc2JTOC1xTUdhcl9JZldaZ1UyMC1hcnFXME9GcW8wZkFTaXd1OVJsRDNMX2Qta19kcjRObEtudkFzNHFjUnZjaGdvY2RhNDVCNWxtbUE?oc=5"
+    },
+    {
+      "id": "news-4b91e63f7ef6",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "중앙일보",
+      "date": "2026-12-21",
+      "added_at": "2026-12-27",
+      "title": "택배기사 건강 위해 새벽배송 제한 논란",
+      "summary": "택배기사 건강을 위해 새벽배송 제한에 대한 논의가 있는 가운데 정작 기사들은 이를 막지 말라고 입장을 밝힌 사안이 보도되었습니다.",
+      "tags": [
+        "새벽배송",
+        "택배기사",
+        "배송체계"
+      ],
+      "job_impact": "새벽배송 제한 논란은 배송 체계 변화 및 현장 인력 운영에 직접적인 영향을 미치며 배차 관리 및 SLA 준수 시 신중한 인력 운영 전략 수립이 요구됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8weVVyMHlvZkowcEItTmNRNFluSUZBVjRYVk4xUU8zQ2h1RmpDUHNRWTcyU2FPd3pFMF9hOS1rMFB2ZktVOUt1Q21qVDBPU1RoTmxwRFpR?oc=5"
+    },
+    {
+      "id": "news-0a557d3b2e47",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "어패럴뉴스",
+      "date": "2026-12-21",
+      "added_at": "2026-12-27",
+      "title": "네이버, 물류 인프라에 1조 투자",
+      "summary": "네이버가 물류 인프라에 1조 투자를 단행하며 유통 및 풀필먼트 부문의 운영 역량 강화와 공급망 확대를 추진하고 있다.",
+      "tags": [
+        "네이버",
+        "물류인프라",
+        "풀필먼트"
+      ],
+      "job_impact": "대규모 물류 인프라 투자는 센터 운영 효율성과 풀필먼트 프로세스 고도화에 직접적인 영향을 미치며, 투자 규모에 따른 물류비용 절감 및 처리량 관리 KPI 달성이 중요해진다.",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9TQVRuVHhnbXkyU1VLZ2xDMV9QdUUxQVNuMkdzalN2N0ZCS3VqcElDelFpaFl6ZDlIM2lSV3BOTDVmYktvY21oZnhGcURNaU1CWTR4QzdwMUtuWTRPVWJYNFhWZ3FpZ0FXN21lLUdUaGNPSHNWX2hqaA?oc=5"
     },
     {
       "id": "news-b2c98addedf4",
