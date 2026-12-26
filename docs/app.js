@@ -24,15 +24,17 @@
     { key: "naver_research", label: "증권사" },
   ];
 
+  // 기존 북마크 데이터 호환 유지
   const STORAGE_KEYS = {
-    theme: "logistics_lab_theme",
     read: "logistics_lab_read_ids",
     starred: "logistics_lab_starred_ids",
   };
 
   const state = {
     data: null,
-    view: "home", // "home" | "detail" | "search"
+    stage: 1, // 1: 인트로 | 2: 대기 | 3: 콘텐츠
+    menuOpen: false,
+    view: "detail", // "detail" | "search" (3단계 내 뷰)
     activeCategory: "A",
     sectorFilter: "전체",
     sourceFilter: "all",
@@ -44,21 +46,29 @@
 
   // DOM references
   const els = {
-    logoBtn: document.getElementById("logoBtn"),
+    stageIntro: document.getElementById("stageIntro"),
+    stageStandby: document.getElementById("stageStandby"),
+    stageContent: document.getElementById("stageContent"),
+    standbyMenuBtn: document.getElementById("standbyMenuBtn"),
+    contentMenuBtn: document.getElementById("contentMenuBtn"),
+    brandIntroBtn: document.getElementById("brandIntroBtn"),
+    menuBackdrop: document.getElementById("menuBackdrop"),
+    sideMenuPanel: document.getElementById("sideMenuPanel"),
+    menuBrandBtn: document.getElementById("menuBrandBtn"),
+    menuCloseBtn: document.getElementById("menuCloseBtn"),
+    sideMenuNav: document.getElementById("sideMenuNav"),
+    menuStandbyBtn: document.getElementById("menuStandbyBtn"),
+    menuIntroBtn: document.getElementById("menuIntroBtn"),
     searchInput: document.getElementById("searchInput"),
     searchClearBtn: document.getElementById("searchClearBtn"),
-    themeToggleBtn: document.getElementById("themeToggleBtn"),
-    themeIcon: document.getElementById("themeIcon"),
-    themeLabel: document.getElementById("themeLabel"),
     statusNotice: document.getElementById("statusNotice"),
-    homeView: document.getElementById("homeView"),
-    homeGrid: document.getElementById("homeGrid"),
     searchView: document.getElementById("searchView"),
     searchBackBtn: document.getElementById("searchBackBtn"),
     searchResultHeader: document.getElementById("searchResultHeader"),
     searchResultList: document.getElementById("searchResultList"),
     detailView: document.getElementById("detailView"),
-    backHomeBtn: document.getElementById("backHomeBtn"),
+    activeSectionCode: document.getElementById("activeSectionCode"),
+    activeSectionTitle: document.getElementById("activeSectionTitle"),
     miniTabs: document.getElementById("miniTabs"),
     sectorChips: document.getElementById("sectorChips"),
     sourceChips: document.getElementById("sourceChips"),
@@ -85,39 +95,6 @@
       localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
     } catch {
       // ignore quota/private mode errors
-    }
-  }
-
-  // ==================== Theme ====================
-  function applyTheme(theme) {
-    const isDark = theme === "dark";
-    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-    els.themeIcon.textContent = isDark ? "☀️" : "🌙";
-    els.themeLabel.textContent = isDark ? "라이트" : "다크";
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", isDark ? "#1A1B1E" : "#F5C400");
-    }
-  }
-
-  function initTheme() {
-    let saved = "light";
-    try {
-      saved = localStorage.getItem(STORAGE_KEYS.theme) || "light";
-    } catch {
-      saved = "light";
-    }
-    applyTheme(saved);
-  }
-
-  function toggleTheme() {
-    const current = document.documentElement.getAttribute("data-theme");
-    const next = current === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try {
-      localStorage.setItem(STORAGE_KEYS.theme, next);
-    } catch {
-      // ignore
     }
   }
 
@@ -205,48 +182,73 @@
     }
   }
 
+  // ==================== 3-Stage & Side Menu Control ====================
+  function setStage(stageNum) {
+    state.stage = stageNum;
+    document.body.setAttribute("data-stage", String(stageNum));
+    els.stageIntro.hidden = stageNum !== 1;
+    els.stageStandby.hidden = stageNum !== 2;
+    els.stageContent.hidden = stageNum !== 3;
+
+    if (stageNum !== 3) {
+      setMenuOpen(false);
+    }
+    if (stageNum === 3) {
+      syncContentViews();
+    }
+  }
+
+  function setMenuOpen(open) {
+    state.menuOpen = Boolean(open);
+    els.menuBackdrop.hidden = !state.menuOpen;
+    els.sideMenuPanel.hidden = !state.menuOpen;
+    els.standbyMenuBtn.setAttribute("aria-expanded", String(state.menuOpen));
+    els.contentMenuBtn.setAttribute("aria-expanded", String(state.menuOpen));
+
+    if (state.menuOpen) {
+      renderSideMenu();
+    }
+  }
+
   // ==================== Rendering ====================
-  function renderHome() {
-    if (!state.data) return;
-    const categories = state.data.categories || {};
-    const html = CATEGORY_ORDER.map((code) => {
+  function renderSideMenu() {
+    const categories = state.data?.categories || {};
+    els.sideMenuNav.innerHTML = CATEGORY_ORDER.map((code) => {
       const cat = categories[code] || {
         code,
         name: CATEGORY_LABELS[code],
-        short_desc: "",
         count: 0,
-        has_new: false,
         last_updated_at: null,
-        tags: [],
       };
-      const isNew = Boolean(cat.has_new) || isWithinDays(cat.last_updated_at, 7);
-      const tagsHtml = (cat.tags || [])
-        .slice(0, 3)
-        .map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`)
-        .join("");
+      const isActive = state.stage === 3 && state.activeCategory === code;
+      const countText = `${Number(cat.count || 0)}건`;
+      const updatedText = cat.last_updated_at
+        ? ` · ${formatMonthDay(cat.last_updated_at)}`
+        : "";
 
       return `
-        <button type="button" class="category-card" data-category="${code}">
-          <div>
-            <div class="card-badges">
-              <span class="cat-badge">${code}</span>
-              ${isNew ? '<span class="new-badge">NEW</span>' : ""}
-            </div>
-            <h2 class="card-title">${escapeHtml(code)} · ${escapeHtml(cat.name)}</h2>
-            <p class="card-desc">${escapeHtml(cat.short_desc)}</p>
-            <div class="card-tags">${tagsHtml}</div>
-          </div>
-          <div class="card-footer">
-            <span>마지막 업데이트 ${escapeHtml(formatMonthDay(cat.last_updated_at))} · ${Number(cat.count || 0)}건 →</span>
-          </div>
+        <button
+          type="button"
+          class="menu-section-btn ${isActive ? "active" : ""}"
+          data-menu-category="${code}"
+        >
+          <span class="menu-section-left">
+            <span class="menu-section-code">${code}</span>
+            <span class="menu-section-info">
+              <span class="menu-section-title">${escapeHtml(cat.name || CATEGORY_LABELS[code])}</span>
+              <span class="menu-section-meta">${escapeHtml(countText)}${escapeHtml(updatedText)}</span>
+            </span>
+          </span>
+          <span class="menu-section-arrow" aria-hidden="true">→</span>
         </button>
       `;
     }).join("");
-
-    els.homeGrid.innerHTML = html;
   }
 
   function renderMiniTabs() {
+    els.activeSectionCode.textContent = state.activeCategory;
+    els.activeSectionTitle.textContent = CATEGORY_LABELS[state.activeCategory] || "";
+
     els.miniTabs.innerHTML = CATEGORY_ORDER.map((code) => {
       const active = code === state.activeCategory ? "active" : "";
       return `
@@ -264,17 +266,16 @@
   }
 
   function renderFilterChips() {
-    // Sector chips
     els.sectorChips.innerHTML = SECTORS.map((sec) => {
       const active = state.sectorFilter === sec ? "active" : "";
       return `<button type="button" class="chip ${active}" data-sector="${escapeHtml(sec)}">${escapeHtml(sec)}</button>`;
     }).join("");
 
-    // Source chips — only show [논문] when at least 1 thesis item exists
     const thesisCount = Number(state.data?.source_counts?.thesis || 0);
-    const sources = thesisCount > 0
-      ? [...BASE_SOURCES, { key: "thesis", label: "논문" }]
-      : BASE_SOURCES;
+    const sources =
+      thesisCount > 0
+        ? [...BASE_SOURCES, { key: "thesis", label: "논문" }]
+        : BASE_SOURCES;
 
     if (state.sourceFilter === "thesis" && thesisCount === 0) {
       state.sourceFilter = "all";
@@ -396,14 +397,11 @@
       .join("");
   }
 
-  function syncViews() {
-    els.homeView.hidden = state.view !== "home";
+  function syncContentViews() {
     els.detailView.hidden = state.view !== "detail";
     els.searchView.hidden = state.view !== "search";
 
-    if (state.view === "home") {
-      renderHome();
-    } else if (state.view === "detail") {
+    if (state.view === "detail") {
       renderMiniTabs();
       renderFilterChips();
       renderDetailList();
@@ -413,26 +411,19 @@
   }
 
   // ==================== Navigation & Events ====================
-  function goHome(clearSearch = false) {
-    if (clearSearch) {
-      state.searchQuery = "";
-      els.searchInput.value = "";
-      els.searchClearBtn.hidden = true;
-    }
-    state.view = "home";
-    syncViews();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function openCategory(catCode) {
+  function openSection(catCode) {
     if (!CATEGORY_ORDER.includes(catCode)) return;
     state.activeCategory = catCode;
     state.sectorFilter = "전체";
     state.sourceFilter = "all";
     state.starredOnly = false;
+    state.searchQuery = "";
+    els.searchInput.value = "";
+    els.searchClearBtn.hidden = true;
     state.view = "detail";
-    syncViews();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setMenuOpen(false);
+    setStage(3);
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   function handleBookmarkClick(event) {
@@ -457,26 +448,53 @@
   }
 
   function bindEvents() {
-    els.logoBtn.addEventListener("click", () => goHome(true));
-    els.backHomeBtn.addEventListener("click", () => goHome(false));
-    els.searchBackBtn.addEventListener("click", () => goHome(true));
-    els.themeToggleBtn.addEventListener("click", toggleTheme);
-
-    els.homeGrid.addEventListener("click", (e) => {
-      const card = e.target.closest(".category-card");
-      if (card && card.dataset.category) {
-        openCategory(card.dataset.category);
+    // 1단계 -> 2단계
+    els.stageIntro.addEventListener("click", () => setStage(2));
+    els.stageIntro.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setStage(2);
       }
     });
 
+    // 2단계 / 3단계 ≡ 메뉴 열기 & 닫기
+    els.standbyMenuBtn.addEventListener("click", () => setMenuOpen(true));
+    els.contentMenuBtn.addEventListener("click", () => setMenuOpen(true));
+    els.menuCloseBtn.addEventListener("click", () => setMenuOpen(false));
+    els.menuBackdrop.addEventListener("click", () => setMenuOpen(false));
+
+    // 메뉴 내 A/B/C/D 섹션 선택 -> 3단계 콘텐츠
+    els.sideMenuNav.addEventListener("click", (e) => {
+      const btn = e.target.closest(".menu-section-btn[data-menu-category]");
+      if (btn) {
+        openSection(btn.dataset.menuCategory);
+      }
+    });
+
+    // 브랜드 / 대기 / 인트로 이동
+    els.brandIntroBtn.addEventListener("click", () => setStage(1));
+    els.menuBrandBtn.addEventListener("click", () => setStage(1));
+    els.menuIntroBtn.addEventListener("click", () => setStage(1));
+    els.menuStandbyBtn.addEventListener("click", () => setStage(2));
+
+    // ESC로 우측 메뉴 닫기
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.menuOpen) {
+        setMenuOpen(false);
+      }
+    });
+
+    // 3단계 내 A/B/C/D 미니 탭
     els.miniTabs.addEventListener("click", (e) => {
       const tab = e.target.closest(".mini-tab");
       if (tab && tab.dataset.tab) {
         state.activeCategory = tab.dataset.tab;
-        syncViews();
+        state.view = "detail";
+        syncContentViews();
       }
     });
 
+    // 필터 칩
     els.sectorChips.addEventListener("click", (e) => {
       const chip = e.target.closest(".chip[data-sector]");
       if (chip) {
@@ -501,40 +519,43 @@
       renderDetailList();
     });
 
+    // 북마크 / 읽음
     els.articleList.addEventListener("click", handleBookmarkClick);
     els.searchResultList.addEventListener("click", handleBookmarkClick);
 
+    // 검색
     els.searchInput.addEventListener("input", () => {
       state.searchQuery = els.searchInput.value;
       const hasQuery = state.searchQuery.trim().length > 0;
       els.searchClearBtn.hidden = !hasQuery;
-
-      if (state.view === "home" && hasQuery) {
-        state.view = "search";
-      } else if (state.view === "search" && !hasQuery) {
-        state.view = "home";
-      }
-      syncViews();
+      state.view = hasQuery ? "search" : "detail";
+      syncContentViews();
     });
 
     els.searchClearBtn.addEventListener("click", () => {
       state.searchQuery = "";
       els.searchInput.value = "";
       els.searchClearBtn.hidden = true;
-      if (state.view === "search") {
-        state.view = "home";
-      }
-      syncViews();
+      state.view = "detail";
+      syncContentViews();
       els.searchInput.focus();
+    });
+
+    els.searchBackBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      els.searchInput.value = "";
+      els.searchClearBtn.hidden = true;
+      state.view = "detail";
+      syncContentViews();
     });
   }
 
   // ==================== Bootstrap ====================
   async function init() {
-    initTheme();
     state.readIds = loadSet(STORAGE_KEYS.read);
     state.starredIds = loadSet(STORAGE_KEYS.starred);
     bindEvents();
+    setStage(1);
 
     try {
       const res = await fetch("./data/index.json", { cache: "no-cache" });
@@ -542,7 +563,10 @@
       state.data = await res.json();
       els.statusNotice.hidden = true;
       els.footerCheckedAt.textContent = formatCheckedAt(state.data.last_checked_at);
-      syncViews();
+      renderSideMenu();
+      if (state.stage === 3) {
+        syncContentViews();
+      }
     } catch (err) {
       els.statusNotice.hidden = false;
       els.statusNotice.textContent =

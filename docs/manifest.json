@@ -1,14 +1,19 @@
 {
-  "name": "물류LAB · 물류 산업분석",
-  "short_name": "물류LAB",
+  "name": "LogiScope · 물류 산업분석",
+  "short_name": "LogiScope",
   "description": "물류관리(운영) 직무 대비 순수 물류 산업·업태 분석 아카이브",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F5F6F8",
-  "theme_color": "#F5C400",
+  "background_color": "#FACC15",
+  "theme_color": "#FACC15",
   "lang": "ko",
   "icons": [
+    {
+      "src": "./favicon.ico",
+      "sizes": "16x16 32x32 48x48 256x256",
+      "type": "image/x-icon"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
