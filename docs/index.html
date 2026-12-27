@@ -255,9 +255,19 @@
             <span class="speech-meta-sep">|</span>
             <span class="speech-meta-item">예상 소요 시간 <strong id="speechDuration">약 5분</strong></span>
           </div>
-          <button type="button" id="copySpeechBtn" class="flat-btn copy-speech-btn">
-            전체 복사
-          </button>
+          <div class="speech-meta-actions">
+            <button
+              type="button"
+              id="toggleAnnotationsBtn"
+              class="flat-btn speech-toggle-btn active"
+              aria-pressed="true"
+            >
+              구간 표시 ON
+            </button>
+            <button type="button" id="copySpeechBtn" class="flat-btn copy-speech-btn">
+              전체 복사
+            </button>
+          </div>
         </div>
 
         <div id="speechBody" class="speech-body"></div>

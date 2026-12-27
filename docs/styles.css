@@ -945,6 +945,30 @@ a {
   opacity: 0.4;
 }
 
+.speech-meta-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.speech-toggle-btn {
+  height: 36px;
+  padding: 0 12px;
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.speech-toggle-btn.active {
+  background-color: var(--black);
+  color: var(--yellow);
+}
+
+.speech-toggle-btn:hover {
+  background-color: var(--black);
+  color: var(--yellow);
+}
+
 .copy-speech-btn {
   flex-shrink: 0;
   height: 36px;
@@ -959,15 +983,28 @@ a {
 .speech-body {
   border: 2px solid var(--black);
   background-color: var(--white);
-  padding: clamp(28px, 4.5vw, 48px) clamp(22px, 4.5vw, 48px);
+  padding: clamp(28px, 4vw, 48px) clamp(18px, 3vw, 32px);
 }
 
 .speech-essay {
-  max-width: 720px;
-  margin: 0 auto;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+}
+
+.speech-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 640px) minmax(140px, 1fr);
+  align-items: stretch;
+}
+
+.speech-text-col {
+  grid-column: 2;
+  padding-bottom: 24px;
+}
+
+.speech-row:last-child .speech-text-col {
+  padding-bottom: 0;
 }
 
 .speech-paragraph {
@@ -977,6 +1014,177 @@ a {
   letter-spacing: -0.01em;
   color: var(--black);
   word-break: keep-all;
+}
+
+/* 데스크톱 좌우 교차 꺾쇠 콜아웃 */
+.speech-callout {
+  display: flex;
+  align-items: center;
+  padding-top: 7px;
+  padding-bottom: 31px;
+  user-select: none;
+}
+
+.speech-row:last-child .speech-callout {
+  padding-bottom: 7px;
+}
+
+.speech-callout-left {
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: flex-end;
+  padding-right: 14px;
+}
+
+.speech-callout-right {
+  grid-column: 3;
+  grid-row: 1;
+  justify-content: flex-start;
+  padding-left: 14px;
+}
+
+.callout-bracket {
+  width: 10px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.callout-bracket-left {
+  border-top: 1.5px solid var(--black);
+  border-left: 1.5px solid var(--black);
+  border-bottom: 1.5px solid var(--black);
+}
+
+.callout-bracket-right {
+  border-top: 1.5px solid var(--black);
+  border-right: 1.5px solid var(--black);
+  border-bottom: 1.5px solid var(--black);
+}
+
+.callout-leader {
+  width: 16px;
+  height: 1.5px;
+  background-color: var(--black);
+  flex-shrink: 0;
+}
+
+.callout-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 4px 7px;
+  color: var(--black);
+  background-color: transparent;
+}
+
+.callout-tag-left {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.callout-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.callout-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* 호버 시 미세한 하이라이트 (꺾쇠 강조 + 라벨 반전) */
+.speech-row:hover .callout-bracket-left {
+  border-top-width: 2.5px;
+  border-left-width: 2.5px;
+  border-bottom-width: 2.5px;
+}
+
+.speech-row:hover .callout-bracket-right {
+  border-top-width: 2.5px;
+  border-right-width: 2.5px;
+  border-bottom-width: 2.5px;
+}
+
+.speech-row:hover .callout-leader {
+  height: 2.5px;
+}
+
+.speech-row:hover .callout-tag {
+  background-color: var(--black);
+  color: var(--yellow);
+}
+
+/* 모바일 전용 인라인 태그 (데스크톱 숨김) */
+.speech-mobile-tag {
+  display: none;
+}
+
+/* 구간 표시 OFF 모드 (실전 연습용 순수 대본) */
+.speech-body.hide-annotations .speech-callout,
+.speech-body.hide-annotations .speech-mobile-tag {
+  display: none !important;
+}
+
+.speech-body.hide-annotations .speech-text-col {
+  border-left: none !important;
+  padding-left: 0 !important;
+}
+
+@media (max-width: 899px) {
+  .speech-row {
+    display: block;
+    margin-bottom: 22px;
+  }
+
+  .speech-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .speech-callout {
+    display: none;
+  }
+
+  .speech-text-col {
+    padding-bottom: 0;
+  }
+
+  .speech-text-col.has-bracket {
+    border-left: 2px solid var(--black);
+    padding-left: 14px;
+  }
+
+  .speech-mobile-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+
+  .speech-mobile-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 5px;
+    background-color: var(--black);
+    color: var(--yellow);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .speech-paragraph {
+    font-size: 15.5px;
+    line-height: 1.88;
+  }
 }
 
 .speech-refs {

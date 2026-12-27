@@ -35,6 +35,7 @@
   const state = {
     data: null,
     speech: null,
+    showSpeechAnnotations: true,
     stage: 1, // 1: 인트로 | 2: 대기 | 3: 콘텐츠
     menuOpen: false,
     view: "detail", // "detail" | "search" | "speech" (3단계 내 뷰)
@@ -84,6 +85,7 @@
     speechDate: document.getElementById("speechDate"),
     speechNextDate: document.getElementById("speechNextDate"),
     speechDuration: document.getElementById("speechDuration"),
+    toggleAnnotationsBtn: document.getElementById("toggleAnnotationsBtn"),
     copySpeechBtn: document.getElementById("copySpeechBtn"),
     speechBody: document.getElementById("speechBody"),
     speechRefs: document.getElementById("speechRefs"),
@@ -444,31 +446,62 @@
       .join("");
   }
 
-  function getSpeechScriptText() {
+  function getSpeechSegments() {
     const sp = state.speech;
-    if (!sp) return "";
+    if (!sp) return [];
+    if (Array.isArray(sp.segments) && sp.segments.length > 0) {
+      return sp.segments
+        .map((seg) => ({
+          id: String(seg.id || "").trim(),
+          label: String(seg.label || "").trim(),
+          text: String(seg.text || "").trim(),
+        }))
+        .filter((seg) => seg.text);
+    }
     if (typeof sp.script === "string" && sp.script.trim()) {
-      return sp.script.trim();
+      return sp.script
+        .trim()
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((text, idx) => ({ id: `p${idx}`, label: "", text }));
     }
     if (Array.isArray(sp.sections) && sp.sections.length > 0) {
+      const codeMap = { industry: "A", tech: "B", issue: "C", strategy: "D" };
       return sp.sections
-        .map((sec) => String(sec.content || "").trim())
-        .filter(Boolean)
-        .join("\n\n");
+        .map((sec) => ({
+          id: codeMap[sec.key] || "",
+          label: String(sec.title || "").trim(),
+          text: String(sec.content || "").trim(),
+        }))
+        .filter((seg) => seg.text);
     }
-    return "";
+    return [];
   }
 
   function buildSpeechPlainText() {
-    return getSpeechScriptText();
+    return getSpeechSegments()
+      .map((seg) => seg.text)
+      .join("\n\n");
+  }
+
+  function syncAnnotationToggleUi() {
+    const on = state.showSpeechAnnotations;
+    els.speechBody.classList.toggle("hide-annotations", !on);
+    if (els.toggleAnnotationsBtn) {
+      els.toggleAnnotationsBtn.classList.toggle("active", on);
+      els.toggleAnnotationsBtn.setAttribute("aria-pressed", String(on));
+      els.toggleAnnotationsBtn.textContent = on ? "구간 표시 ON" : "구간 표시 OFF";
+    }
   }
 
   function renderSpeechView() {
     els.speechMiniTabs.innerHTML = buildMiniTabsHtml("E");
     const sp = state.speech;
-    const scriptText = getSpeechScriptText();
+    const segments = getSpeechSegments();
+    const plainText = segments.map((s) => s.text).join("\n\n");
 
-    if (!sp || !scriptText) {
+    if (!sp || segments.length === 0) {
       els.speechDate.textContent = "-";
       els.speechNextDate.textContent = "-";
       els.speechDuration.textContent = "약 5분";
@@ -481,20 +514,62 @@
     els.speechDate.textContent = formatDotDate(sp.generated_date);
     els.speechNextDate.textContent = formatDotDate(sp.next_update_date);
     const mins = Number(sp.estimated_minutes || 5);
-    const charLen = Number(sp.char_count || scriptText.length);
+    const charLen = Number(sp.char_count || plainText.length);
     els.speechDuration.textContent = `약 ${mins}분 (${charLen}자)`;
     els.copySpeechBtn.disabled = false;
 
-    const paragraphs = scriptText
-      .split(/\n\s*\n/)
-      .map((p) => p.trim())
-      .filter(Boolean);
+    const sideMap = { A: "right", B: "left", C: "right", D: "left" };
 
-    els.speechBody.innerHTML = `
-      <article class="speech-essay">
-        ${paragraphs.map((p) => `<p class="speech-paragraph">${escapeHtml(p)}</p>`).join("")}
-      </article>
-    `;
+    const rowsHtml = segments
+      .map((seg) => {
+        const side = sideMap[seg.id] || "";
+        const hasBracket = Boolean(side && seg.label);
+
+        const leftCallout =
+          side === "left"
+            ? `
+          <div class="speech-callout speech-callout-left" aria-hidden="true">
+            <div class="callout-tag callout-tag-left">
+              <span class="callout-code">${escapeHtml(seg.id)}</span>
+              <span class="callout-label">${escapeHtml(seg.label)}</span>
+            </div>
+            <div class="callout-leader"></div>
+            <div class="callout-bracket callout-bracket-left"></div>
+          </div>`
+            : "";
+
+        const rightCallout =
+          side === "right"
+            ? `
+          <div class="speech-callout speech-callout-right" aria-hidden="true">
+            <div class="callout-bracket callout-bracket-right"></div>
+            <div class="callout-leader"></div>
+            <div class="callout-tag">
+              <span class="callout-code">${escapeHtml(seg.id)}</span>
+              <span class="callout-label">${escapeHtml(seg.label)}</span>
+            </div>
+          </div>`
+            : "";
+
+        const mobileTag = hasBracket
+          ? `<div class="speech-mobile-tag" aria-hidden="true"><span class="speech-mobile-code">${escapeHtml(seg.id)}</span><span>${escapeHtml(seg.label)}</span></div>`
+          : "";
+
+        return `
+          <div class="speech-row" data-segment="${escapeHtml(seg.id)}">
+            ${leftCallout}
+            <div class="speech-text-col ${hasBracket ? "has-bracket" : ""}">
+              ${mobileTag}
+              <p class="speech-paragraph">${escapeHtml(seg.text)}</p>
+            </div>
+            ${rightCallout}
+          </div>
+        `;
+      })
+      .join("");
+
+    els.speechBody.innerHTML = `<article class="speech-essay">${rowsHtml}</article>`;
+    syncAnnotationToggleUi();
 
     const refs = Array.isArray(sp.sources)
       ? sp.sources
@@ -662,6 +737,12 @@
     els.miniTabs.addEventListener("click", handleMiniTabClick);
     els.speechMiniTabs.addEventListener("click", handleMiniTabClick);
     els.copySpeechBtn.addEventListener("click", handleCopySpeech);
+    if (els.toggleAnnotationsBtn) {
+      els.toggleAnnotationsBtn.addEventListener("click", () => {
+        state.showSpeechAnnotations = !state.showSpeechAnnotations;
+        syncAnnotationToggleUi();
+      });
+    }
 
     // 필터 칩
     els.sectorChips.addEventListener("click", (e) => {
