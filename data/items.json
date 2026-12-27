@@ -90,6 +90,23 @@
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSHBWUFpZem5JOTlnVWN2bmVLVWNPczJCM3NJdV9mODJQWlM3a3I2eUJtSVRaZjB3SUtDRE9oVWJyMWVoNUI3bVRsZHA0amptZTZXWS1hLWxTQkHSAWBBVV95cUxQU292YzMwdWdaeG80amprSnFLeXI4QjNWckNVSFlFT1BzMkpMVGRMZURwenpiZ2FZZ0dXdmFfNWk3MVhXa3hMd2x3N0VhN2VrR0EzRzdrN1YzTDR1YkR5UGc?oc=5"
   },
   {
+    "id": "news-3d6f505f9c5a",
+    "category": "C",
+    "sector": "택배·3PL",
+    "source_type": "news",
+    "source_name": "인민망",
+    "date": "2026-12-23",
+    "added_at": "2026-12-27",
+    "title": "中 연간 택배 사상 첫 2000억 건 돌파",
+    "summary": "중국 연간 택배 물량이 사상 처음으로 2000억 건을 돌파하며 역대 최대 기록을 세웠다. 中 연간 택배 사상 첫 2000억 건 돌파라는 기록은 택배 물량 급증에 따른 배송 체계 변화와 물류 운영 역량 강화의 필요성을 보여준다.",
+    "tags": [
+      "택배",
+      "물동량"
+    ],
+    "job_impact": "택배 물량 2000억 건 돌파에 따른 급격한 물동량 증가에 대응하여, 터미널 처리 용량 확보와 분류 센터 운영 효율화, 그리고 배송 리드타임 관리 등 전반적인 운영 KPI 관리가 핵심 과제로 대두된다.",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aNExfTVRuTDBDcDB6OVpXR0xfbEV1NHN4NDI3Yi05akRSclJlbEJFaDcteG1KZWdZQWd1dDlNNHB3OUgyNHVBQm4yS2k1WmdqSEN0VEFibVBVVWZtWE5ubGdvaUNDTExMeWc?oc=5"
+  },
+  {
     "id": "news-840dd1e4c2e6",
     "category": "B",
     "sector": "유통·풀필먼트",
@@ -196,6 +213,24 @@
     ],
     "job_impact": "센터 운영 데이터 접근성이 높아짐에 따라 실시간 재고 파악 및 병목 구간 분석 속도가 향상되며, 현장 지표(KPI) 관리의 효율성이 극대화된다.",
     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5peE1mOFk5cHgxYURWa0pvOFdaYk1UckZOSEM3QWRFdFJ0U203TjFzcGFaYkoxdWRKOWFRZ21ZTzc4U1ROaXFxNGNvdFlLQ3NCZGfSAVNBVV95cUxQcWpqbExsUlhmdnEzSkQtVUcyenZHc2JLVEJJWXRYYWNicDhTSXQ0QVZTV20wdGRDVDZ4dlo1S3dLZnV4Ry1FWTZnUFVBcGtEUFhEYw?oc=5"
+  },
+  {
+    "id": "news-4ad58a9d6e71",
+    "category": "D",
+    "sector": "유통·풀필먼트",
+    "source_type": "news",
+    "source_name": "뉴스탭",
+    "date": "2026-12-22",
+    "added_at": "2026-12-27",
+    "title": "올케이스의 당일·익일 배송 공급망",
+    "summary": "올케이스는 휴대폰 액세서리 14만여 종을 다루며 월 80만 개를 판매하는 가운데, 당일 및 익일 배송 공급망 체계를 구축하여 운영하고 있다.",
+    "tags": [
+      "당일배송",
+      "공급망",
+      "풀필먼트"
+    ],
+    "job_impact": "방대한 품목 수와 월 80만 개에 달하는 판매량을 처리하기 위해 당일 및 익일 배송 공급망 운영 역량과 재고 관리 및 출고 리드타임 단축 관점의 센터 운영 최적화가 요구된다.",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5BQVV6aTJob24tWklvMy1NMjFEMnNzY0RqQVk5bjlPalhRdHVLQWNBSmY2bEhvR2w3bE1iVFFXX0VwRFNuTlJDRHAzTHdMV1NpZ29LaGdTRlJiNGgzd1FDeGRNX1ZPTm93Q2JKZA?oc=5"
   },
   {
     "id": "news-9d22307af608",

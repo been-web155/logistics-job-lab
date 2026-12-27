@@ -1,9 +1,9 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2026-12-27T07:15:33+09:00",
+  "last_checked_at": "2026-12-27T16:04:26+09:00",
   "last_updated_at": "2026-12-27",
-  "count": 23,
+  "count": 24,
   "items": [
     {
       "id": "news-cc44172ca699",
@@ -94,6 +94,23 @@
       ],
       "job_impact": "지역 거점 센터 준공에 따른 입출고 프로세스 정립, 재고 가시성 확보 및 보관 효율화 중심의 센터 운영 전략 수립이 요구됨.",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSHBWUFpZem5JOTlnVWN2bmVLVWNPczJCM3NJdV9mODJQWlM3a3I2eUJtSVRaZjB3SUtDRE9oVWJyMWVoNUI3bVRsZHA0amptZTZXWS1hLWxTQkHSAWBBVV95cUxQU292YzMwdWdaeG80amprSnFLeXI4QjNWckNVSFlFT1BzMkpMVGRMZURwenpiZ2FZZ0dXdmFfNWk3MVhXa3hMd2x3N0VhN2VrR0EzRzdrN1YzTDR1YkR5UGc?oc=5"
+    },
+    {
+      "id": "news-3d6f505f9c5a",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "인민망",
+      "date": "2026-12-23",
+      "added_at": "2026-12-27",
+      "title": "中 연간 택배 사상 첫 2000억 건 돌파",
+      "summary": "중국 연간 택배 물량이 사상 처음으로 2000억 건을 돌파하며 역대 최대 기록을 세웠다. 中 연간 택배 사상 첫 2000억 건 돌파라는 기록은 택배 물량 급증에 따른 배송 체계 변화와 물류 운영 역량 강화의 필요성을 보여준다.",
+      "tags": [
+        "택배",
+        "물동량"
+      ],
+      "job_impact": "택배 물량 2000억 건 돌파에 따른 급격한 물동량 증가에 대응하여, 터미널 처리 용량 확보와 분류 센터 운영 효율화, 그리고 배송 리드타임 관리 등 전반적인 운영 KPI 관리가 핵심 과제로 대두된다.",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aNExfTVRuTDBDcDB6OVpXR0xfbEV1NHN4NDI3Yi05akRSclJlbEJFaDcteG1KZWdZQWd1dDlNNHB3OUgyNHVBQm4yS2k1WmdqSEN0VEFibVBVVWZtWE5ubGdvaUNDTExMeWc?oc=5"
     },
     {
       "id": "news-b49501adfd3c",
