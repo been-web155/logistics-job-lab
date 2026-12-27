@@ -1,10 +1,10 @@
 {
   "app_name": "LogiScope",
-  "last_checked_at": "2026-12-27T16:28:48+09:00",
-  "last_updated_at": "2026-12-27T16:28:48+09:00",
-  "total_count": 50,
+  "last_checked_at": "2026-12-28T07:16:39+09:00",
+  "last_updated_at": "2026-12-28T07:16:39+09:00",
+  "total_count": 55,
   "source_counts": {
-    "news": 36,
+    "news": 41,
     "kiet": 12,
     "naver_research": 2,
     "thesis": 0
@@ -14,13 +14,13 @@
       "code": "A",
       "name": "산업특성",
       "short_desc": "물류 업태별 구조·비용·운영 원리와 산업 동향",
-      "count": 6,
+      "count": 7,
       "has_new": true,
-      "last_updated_at": "2026-12-25",
-      "latest_summary": "AI 에이전트의 확산이 전자상거래와 결제 산업에 미치는 구조적 변화를 다룬 연구로, 수요 예측과 주문 처리 방식의 자동화가 유통 및 풀필먼트 업태 전반에 미칠 장기적 영향을 검토합니다. 메타데이터 기반으로 향후 공급망 전반의 디지털 전환 방향성을 점검할 수 있습니다.",
+      "last_updated_at": "2026-12-28",
+      "latest_summary": "네이버가 2030년까지 대형 물류센터 10여곳을 구축하며 대형 물류센터 확보에 나선다. 이는 원문에 명시된 네이버의 대형 물류센터 10여곳 구축 계획을 반영한 내용이다.",
       "tags": [
-        "AI에이전트",
-        "전자상거래",
+        "네이버",
+        "물류센터",
         "풀필먼트"
       ],
       "data_file": "data/A.json"
@@ -44,14 +44,14 @@
       "code": "C",
       "name": "최근 이슈",
       "short_desc": "배송 체계·규제·운임·인력 등 현업 핵심 현안",
-      "count": 25,
+      "count": 28,
       "has_new": true,
-      "last_updated_at": "2026-12-27",
-      "latest_summary": "해남읍 복평리에 20억원을 투입하여 축산기자재 종합물류센터가 준공되었습니다. 이번 해남읍 복평리 축산기자재 종합물류센터 준공을 통해 관련 기자재의 보관 및 공급 거점이 마련되었습니다.",
+      "last_updated_at": "2026-12-28",
+      "latest_summary": "인제군이 산간지역의 택배 배송 사각지대를 없애기 위한 방안을 추진하며 택배 서비스 개선에 나섰다. 이번 인제군의 산간지역 택배 배송 사각지대 해소 노력은 지역 물류 접근성을 높이는 현안으로 다뤄진다.",
       "tags": [
-        "물류센터",
-        "축산기자재",
-        "해남읍"
+        "인제군",
+        "택배",
+        "배송사각지대"
       ],
       "data_file": "data/C.json"
     },
@@ -59,19 +59,37 @@
       "code": "D",
       "name": "신제품 전략",
       "short_desc": "신규 풀필먼트·콜드체인·구독형 운영모델 전략",
-      "count": 2,
+      "count": 3,
       "has_new": true,
-      "last_updated_at": "2026-12-27",
-      "latest_summary": "올케이스는 휴대폰 액세서리 14만여 종을 다루며 월 80만 개를 판매하는 가운데, 당일 및 익일 배송 공급망 체계를 구축하여 운영하고 있다.",
+      "last_updated_at": "2026-12-28",
+      "latest_summary": "인터지스가 반도체·이차전지 맞춤 물류센터를 개소하며 중부권 첨단 산업 수요 공략에 나섰다. 이번에 개소한 맞춤 물류센터는 반도체 및 이차전지 관련 물류 운영을 수행한다.",
       "tags": [
-        "당일배송",
-        "공급망",
-        "풀필먼트"
+        "인터지스",
+        "물류센터",
+        "중부권"
       ],
       "data_file": "data/D.json"
     }
   },
   "items": [
+    {
+      "id": "news-de98db5a172a",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "강원일보",
+      "date": "2026-12-28",
+      "added_at": "2026-12-28",
+      "title": "인제군 산간지역 택배 배송 사각지대 해소 추진",
+      "summary": "인제군이 산간지역의 택배 배송 사각지대를 없애기 위한 방안을 추진하며 택배 서비스 개선에 나섰다. 이번 인제군의 산간지역 택배 배송 사각지대 해소 노력은 지역 물류 접근성을 높이는 현안으로 다뤄진다.",
+      "tags": [
+        "인제군",
+        "택배",
+        "배송사각지대"
+      ],
+      "job_impact": "산간지역 등 배송 취약 지역의 물류 서비스 수준 향상과 라스트마일 배차 효율성 검토가 요구되며, 배송 거점 및 운송비용 구조를 재점검하는 실무적 관점이 필요합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfeXpuazRucW1Kb1hNQ0JvVFdzYjRmNlNDOVlCeEFWQ0lYVDZ4Xy14MGhKd08tR2pwS1NlenBTeEJqSmJvMlAyQUxSdEFIYUlXMFBRNUlMLVJaYzg?oc=5"
+    },
     {
       "id": "news-cc44172ca699",
       "category": "C",
@@ -89,6 +107,24 @@
       ],
       "job_impact": "신규 축산기자재 종합물류센터 준공에 따른 재고 관리 및 입출하 운영 프로세스 구축이 필요하며, 센터 운영 효율성 및 물류비 절감 관점의 KPI 관리가 요구됩니다.",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1SZGMzMEtEdERGbU12WnJMX3VQRFBFMEtTbGw1R00wUHFZbnNKOFhHTVZkSmw1SnZ0SHc5VVQ5OURVdU9LcnRYYUtnWmNleGthS3FSRngtcXBRNlllMDhPQmRuVHJqbVFpck1RR3FSUQ?oc=5"
+    },
+    {
+      "id": "news-d89bc560235d",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "서울파이낸스",
+      "date": "2026-12-24",
+      "added_at": "2026-12-28",
+      "title": "이커머스 배송 경쟁 격화 물류 투자 제휴로 빠른배송 강화",
+      "summary": "이커머스 배송 경쟁이 격화되면서 물류 투자와 제휴를 통해 빠른배송을 강화하는 움직임이 나타나고 있습니다. 원문에 언급된 배송 경쟁 격화와 물류 투자 및 제휴, 빠른배송 강화 전략을 중심으로 관련 업태의 변화를 확인할 수 있습니다.",
+      "tags": [
+        "이커머스",
+        "배송경쟁",
+        "물류투자"
+      ],
+      "job_impact": "이커머스 배송 경쟁과 물류 투자 확대에 따라 센터 운영 효율화, 제휴망 연계 배차, 빠른배송 SLA 준수를 위한 운영 전략 고도화가 필수적입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1zQzdHVVJTQy11SlIxa1pZX3FoOTBXVFNNU3N3MWZ0OFA3NTZIUHdMZkJjXzdJenNUd0tvZjF6dWdWTlhCOVI4WUljU0xQaTgwNFVGZk4zeTg0WnJacnZjVVp1dUdWNkJaVEE?oc=5"
     },
     {
       "id": "news-ac8e9d565f9f",
@@ -306,6 +342,24 @@
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5peE1mOFk5cHgxYURWa0pvOFdaYk1UckZOSEM3QWRFdFJ0U203TjFzcGFaYkoxdWRKOWFRZ21ZTzc4U1ROaXFxNGNvdFlLQ3NCZGfSAVNBVV95cUxQcWpqbExsUlhmdnEzSkQtVUcyenZHc2JLVEJJWXRYYWNicDhTSXQ0QVZTV20wdGRDVDZ4dlo1S3dLZnV4Ry1FWTZnUFVBcGtEUFhEYw?oc=5"
     },
     {
+      "id": "news-8aaa64ec3a92",
+      "category": "D",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "Chosunbiz",
+      "date": "2026-12-22",
+      "added_at": "2026-12-28",
+      "title": "인터지스, 반도체·이차전지 맞춤 물류센터 개소",
+      "summary": "인터지스가 반도체·이차전지 맞춤 물류센터를 개소하며 중부권 첨단 산업 수요 공략에 나섰다. 이번에 개소한 맞춤 물류센터는 반도체 및 이차전지 관련 물류 운영을 수행한다.",
+      "tags": [
+        "인터지스",
+        "물류센터",
+        "중부권"
+      ],
+      "job_impact": "중부권 첨단 산업 물류센터 운영에 따른 반도체 및 이차전지 품목별 맞춤 재고 관리와 센터 운영 효율화 전략 수립이 요구됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU3BJc05WVWdXWkE2ay1ZYVk2TzdLTmJhaDl4U2lpMWxhNU9YSDJMUmVCakp0ZnlVVDNTZzZ0Z3VrSGQyWk9uY1owQXFzbGFDVlRXZ19jZ0M5dFNhRi1JbGRPTFJOZEl4SGptUFNvN0JOczZ3NElNRFZMZTBuWHNkb1ZFQ0TSAZgBQVVfeXFMUFotZDltUmtCOVBTODRrNUxTQ2l3eTdDS2FkcVpTZUpxYXlhbFFnQ0NzM1NUTXVQQUFaOVMzUWNXOWh3SUs1b1BucDFGRmdjVnZodWdpeGh2S1ZUMFFqY3ViTjRRbE1hWTUzWERBcnJDTklqbDhRWFNkWVUxU2JNZ1hxMGNkNkVSRVd3NnFTS3FFYnlpR0tMUkU?oc=5"
+    },
+    {
       "id": "news-4ad58a9d6e71",
       "category": "D",
       "sector": "유통·풀필먼트",
@@ -412,6 +466,42 @@
       ],
       "job_impact": "주 7일 배송에 대응하기 위해 유연 근무 스케줄링, 휴일 가동 센터의 고정비 최적화, 그리고 서비스 수준(SLA) 유지를 위한 실시간 배차 및 재고 관리 프로세스 개편이 필수적입니다.",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9XYkJVV3hLRzRiQXFMYldDV1R3TnpDYTJTVGpESXlBMm5YR0J2SjVOTV9McWhDSVJLR0VQeTNNS2pBQUZTUkdwdWt5ektsbnpDYmZramF1UHd2WkxiUE14RHB6aE5QblVxR1dFRHJqVUYzVlVGT3fSAWZBVV95cUxQTlVPMzA0RnNndEdIQVlfQTUwc2JTOC1xTUdhcl9JZldaZ1UyMC1hcnFXME9GcW8wZkFTaXd1OVJsRDNMX2Qta19kcjRObEtudkFzNHFjUnZjaGdvY2RhNDVCNWxtbUE?oc=5"
+    },
+    {
+      "id": "news-8fb103f53671",
+      "category": "C",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-21",
+      "added_at": "2026-12-28",
+      "title": "기아, CES서 새 로봇 첫선…아틀라스 물류산업 진출 전략 공개",
+      "summary": "기아는 CES에서 새 로봇을 처음으로 선이고 아틀라스 물류산업 진출 전략을 공개했습니다. 이번 행사를 통해 공개된 아틀라스 물류산업 진출 전략과 새 로봇은 물류 현장의 변화를 예고하고 있습니다.",
+      "tags": [
+        "기아",
+        "물류산업",
+        "아틀라스"
+      ],
+      "job_impact": "제조SCM 및 센터 운영 현장에서 신규 로봇 도입과 아틀라스 물류산업 진출 전략에 따른 공정 효율화와 장비 운영 관점의 대응 전략 수립이 필요합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1BdGhKeFJhV2VYSFd6Vm1OQUZLd043NEpIWkN1aEN1bXNEWFByRVlISEs0ZG90X1QyMDZwa1lNS1lNWlI3NEJudXFuVUdJNzA5c0FmYnZSTGZ3aTjSAWBBVV95cUxOdWwwNlBBLUJYVW1DdUs3Z2NxS2gzN2FFdm1vdUdKZGw3X3ROSEdKTnZjalkwVFJ1S2pYaGlqYmhrWWxmS3B2d0dWV3A1dVQ4NGZNYlJWalpKdXRUajUwejM?oc=5"
+    },
+    {
+      "id": "news-5daa8d90797e",
+      "category": "A",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "생생비즈플러스",
+      "date": "2026-12-21",
+      "added_at": "2026-12-28",
+      "title": "네이버, 2030년까지 대형 물류센터 10여곳 구축",
+      "summary": "네이버가 2030년까지 대형 물류센터 10여곳을 구축하며 대형 물류센터 확보에 나선다. 이는 원문에 명시된 네이버의 대형 물류센터 10여곳 구축 계획을 반영한 내용이다.",
+      "tags": [
+        "네이버",
+        "물류센터",
+        "풀필먼트"
+      ],
+      "job_impact": "대형 물류센터 확충에 따라 센터 운영 효율화, 재고 관리 및 풀필먼트 네트워크 구축 역량이 핵심 KPI로 작용하며 운영 전략의 변화가 요구된다.",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8yNmdGYnFINGNUdHFncDYtMnQySmtmeFp6ZC1RSnQzNGFKbUd4SURDOVF6S0JYM2RZTVNWTTZZQ0o2bzhLektTNHVkVndXWlFzMFA0ZkhVUlNKLWxmWFRHaURTMkVjWEZHU0lkdg?oc=5"
     },
     {
       "id": "news-4b91e63f7ef6",

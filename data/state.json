@@ -1,22 +1,22 @@
 {
-  "last_checked_at": "2026-12-27T16:28:48+09:00",
-  "last_updated_at": "2026-12-27T16:28:48+09:00",
+  "last_checked_at": "2026-12-28T07:16:39+09:00",
+  "last_updated_at": "2026-12-28T07:16:39+09:00",
   "categories": {
     "A": {
-      "last_updated_at": "2026-12-25",
-      "count": 6
+      "last_updated_at": "2026-12-28",
+      "count": 7
     },
     "B": {
       "last_updated_at": "2026-12-26",
       "count": 17
     },
     "C": {
-      "last_updated_at": "2026-12-27",
-      "count": 25
+      "last_updated_at": "2026-12-28",
+      "count": 28
     },
     "D": {
-      "last_updated_at": "2026-12-27",
-      "count": 2
+      "last_updated_at": "2026-12-28",
+      "count": 3
     }
   }
 }

@@ -1,10 +1,28 @@
 {
   "category": "A",
   "name": "산업특성",
-  "last_checked_at": "2026-12-27T16:28:48+09:00",
-  "last_updated_at": "2026-12-25",
-  "count": 6,
+  "last_checked_at": "2026-12-28T07:16:39+09:00",
+  "last_updated_at": "2026-12-28",
+  "count": 7,
   "items": [
+    {
+      "id": "news-5daa8d90797e",
+      "category": "A",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "생생비즈플러스",
+      "date": "2026-12-21",
+      "added_at": "2026-12-28",
+      "title": "네이버, 2030년까지 대형 물류센터 10여곳 구축",
+      "summary": "네이버가 2030년까지 대형 물류센터 10여곳을 구축하며 대형 물류센터 확보에 나선다. 이는 원문에 명시된 네이버의 대형 물류센터 10여곳 구축 계획을 반영한 내용이다.",
+      "tags": [
+        "네이버",
+        "물류센터",
+        "풀필먼트"
+      ],
+      "job_impact": "대형 물류센터 확충에 따라 센터 운영 효율화, 재고 관리 및 풀필먼트 네트워크 구축 역량이 핵심 KPI로 작용하며 운영 전략의 변화가 요구된다.",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8yNmdGYnFINGNUdHFncDYtMnQySmtmeFp6ZC1RSnQzNGFKbUd4SURDOVF6S0JYM2RZTVNWTTZZQ0o2bzhLektTNHVkVndXWlFzMFA0ZkhVUlNKLWxmWFRHaURTMkVjWEZHU0lkdg?oc=5"
+    },
     {
       "id": "kiet-906871357fbd",
       "category": "A",

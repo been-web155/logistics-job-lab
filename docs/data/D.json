@@ -1,10 +1,28 @@
 {
   "category": "D",
   "name": "신제품 전략",
-  "last_checked_at": "2026-12-27T16:28:48+09:00",
-  "last_updated_at": "2026-12-27",
-  "count": 2,
+  "last_checked_at": "2026-12-28T07:16:39+09:00",
+  "last_updated_at": "2026-12-28",
+  "count": 3,
   "items": [
+    {
+      "id": "news-8aaa64ec3a92",
+      "category": "D",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "Chosunbiz",
+      "date": "2026-12-22",
+      "added_at": "2026-12-28",
+      "title": "인터지스, 반도체·이차전지 맞춤 물류센터 개소",
+      "summary": "인터지스가 반도체·이차전지 맞춤 물류센터를 개소하며 중부권 첨단 산업 수요 공략에 나섰다. 이번에 개소한 맞춤 물류센터는 반도체 및 이차전지 관련 물류 운영을 수행한다.",
+      "tags": [
+        "인터지스",
+        "물류센터",
+        "중부권"
+      ],
+      "job_impact": "중부권 첨단 산업 물류센터 운영에 따른 반도체 및 이차전지 품목별 맞춤 재고 관리와 센터 운영 효율화 전략 수립이 요구됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU3BJc05WVWdXWkE2ay1ZYVk2TzdLTmJhaDl4U2lpMWxhNU9YSDJMUmVCakp0ZnlVVDNTZzZ0Z3VrSGQyWk9uY1owQXFzbGFDVlRXZ19jZ0M5dFNhRi1JbGRPTFJOZEl4SGptUFNvN0JOczZ3NElNRFZMZTBuWHNkb1ZFQ0TSAZgBQVVfeXFMUFotZDltUmtCOVBTODRrNUxTQ2l3eTdDS2FkcVpTZUpxYXlhbFFnQ0NzM1NUTXVQQUFaOVMzUWNXOWh3SUs1b1BucDFGRmdjVnZodWdpeGh2S1ZUMFFqY3ViTjRRbE1hWTUzWERBcnJDTklqbDhRWFNkWVUxU2JNZ1hxMGNkNkVSRVd3NnFTS3FFYnlpR0tMUkU?oc=5"
+    },
     {
       "id": "news-4ad58a9d6e71",
       "category": "D",

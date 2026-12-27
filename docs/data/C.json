@@ -1,10 +1,28 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2026-12-27T16:28:48+09:00",
-  "last_updated_at": "2026-12-27",
-  "count": 25,
+  "last_checked_at": "2026-12-28T07:16:39+09:00",
+  "last_updated_at": "2026-12-28",
+  "count": 28,
   "items": [
+    {
+      "id": "news-de98db5a172a",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "강원일보",
+      "date": "2026-12-28",
+      "added_at": "2026-12-28",
+      "title": "인제군 산간지역 택배 배송 사각지대 해소 추진",
+      "summary": "인제군이 산간지역의 택배 배송 사각지대를 없애기 위한 방안을 추진하며 택배 서비스 개선에 나섰다. 이번 인제군의 산간지역 택배 배송 사각지대 해소 노력은 지역 물류 접근성을 높이는 현안으로 다뤄진다.",
+      "tags": [
+        "인제군",
+        "택배",
+        "배송사각지대"
+      ],
+      "job_impact": "산간지역 등 배송 취약 지역의 물류 서비스 수준 향상과 라스트마일 배차 효율성 검토가 요구되며, 배송 거점 및 운송비용 구조를 재점검하는 실무적 관점이 필요합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfeXpuazRucW1Kb1hNQ0JvVFdzYjRmNlNDOVlCeEFWQ0lYVDZ4Xy14MGhKd08tR2pwS1NlenBTeEJqSmJvMlAyQUxSdEFIYUlXMFBRNUlMLVJaYzg?oc=5"
+    },
     {
       "id": "news-cc44172ca699",
       "category": "C",
@@ -22,6 +40,24 @@
       ],
       "job_impact": "신규 축산기자재 종합물류센터 준공에 따른 재고 관리 및 입출하 운영 프로세스 구축이 필요하며, 센터 운영 효율성 및 물류비 절감 관점의 KPI 관리가 요구됩니다.",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1SZGMzMEtEdERGbU12WnJMX3VQRFBFMEtTbGw1R00wUHFZbnNKOFhHTVZkSmw1SnZ0SHc5VVQ5OURVdU9LcnRYYUtnWmNleGthS3FSRngtcXBRNlllMDhPQmRuVHJqbVFpck1RR3FSUQ?oc=5"
+    },
+    {
+      "id": "news-d89bc560235d",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "서울파이낸스",
+      "date": "2026-12-24",
+      "added_at": "2026-12-28",
+      "title": "이커머스 배송 경쟁 격화 물류 투자 제휴로 빠른배송 강화",
+      "summary": "이커머스 배송 경쟁이 격화되면서 물류 투자와 제휴를 통해 빠른배송을 강화하는 움직임이 나타나고 있습니다. 원문에 언급된 배송 경쟁 격화와 물류 투자 및 제휴, 빠른배송 강화 전략을 중심으로 관련 업태의 변화를 확인할 수 있습니다.",
+      "tags": [
+        "이커머스",
+        "배송경쟁",
+        "물류투자"
+      ],
+      "job_impact": "이커머스 배송 경쟁과 물류 투자 확대에 따라 센터 운영 효율화, 제휴망 연계 배차, 빠른배송 SLA 준수를 위한 운영 전략 고도화가 필수적입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1zQzdHVVJTQy11SlIxa1pZX3FoOTBXVFNNU3N3MWZ0OFA3NTZIUHdMZkJjXzdJenNUd0tvZjF6dWdWTlhCOVI4WUljU0xQaTgwNFVGZk4zeTg0WnJacnZjVVp1dUdWNkJaVEE?oc=5"
     },
     {
       "id": "news-ac8e9d565f9f",
@@ -255,6 +291,24 @@
       ],
       "job_impact": "주 7일 배송에 대응하기 위해 유연 근무 스케줄링, 휴일 가동 센터의 고정비 최적화, 그리고 서비스 수준(SLA) 유지를 위한 실시간 배차 및 재고 관리 프로세스 개편이 필수적입니다.",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9XYkJVV3hLRzRiQXFMYldDV1R3TnpDYTJTVGpESXlBMm5YR0J2SjVOTV9McWhDSVJLR0VQeTNNS2pBQUZTUkdwdWt5ektsbnpDYmZramF1UHd2WkxiUE14RHB6aE5QblVxR1dFRHJqVUYzVlVGT3fSAWZBVV95cUxQTlVPMzA0RnNndEdIQVlfQTUwc2JTOC1xTUdhcl9JZldaZ1UyMC1hcnFXME9GcW8wZkFTaXd1OVJsRDNMX2Qta19kcjRObEtudkFzNHFjUnZjaGdvY2RhNDVCNWxtbUE?oc=5"
+    },
+    {
+      "id": "news-8fb103f53671",
+      "category": "C",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-21",
+      "added_at": "2026-12-28",
+      "title": "기아, CES서 새 로봇 첫선…아틀라스 물류산업 진출 전략 공개",
+      "summary": "기아는 CES에서 새 로봇을 처음으로 선이고 아틀라스 물류산업 진출 전략을 공개했습니다. 이번 행사를 통해 공개된 아틀라스 물류산업 진출 전략과 새 로봇은 물류 현장의 변화를 예고하고 있습니다.",
+      "tags": [
+        "기아",
+        "물류산업",
+        "아틀라스"
+      ],
+      "job_impact": "제조SCM 및 센터 운영 현장에서 신규 로봇 도입과 아틀라스 물류산업 진출 전략에 따른 공정 효율화와 장비 운영 관점의 대응 전략 수립이 필요합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1BdGhKeFJhV2VYSFd6Vm1OQUZLd043NEpIWkN1aEN1bXNEWFByRVlISEs0ZG90X1QyMDZwa1lNS1lNWlI3NEJudXFuVUdJNzA5c0FmYnZSTGZ3aTjSAWBBVV95cUxOdWwwNlBBLUJYVW1DdUs3Z2NxS2gzN2FFdm1vdUdKZGw3X3ROSEdKTnZjalkwVFJ1S2pYaGlqYmhrWWxmS3B2d0dWV3A1dVQ4NGZNYlJWalpKdXRUajUwejM?oc=5"
     },
     {
       "id": "news-4b91e63f7ef6",
