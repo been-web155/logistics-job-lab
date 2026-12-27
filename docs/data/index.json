@@ -1,10 +1,10 @@
 {
   "app_name": "LogiScope",
-  "last_checked_at": "2026-12-27T16:04:26+09:00",
-  "last_updated_at": "2026-12-27T16:04:26+09:00",
-  "total_count": 49,
+  "last_checked_at": "2026-12-27T16:28:48+09:00",
+  "last_updated_at": "2026-12-27T16:28:48+09:00",
+  "total_count": 50,
   "source_counts": {
-    "news": 35,
+    "news": 36,
     "kiet": 12,
     "naver_research": 2,
     "thesis": 0
@@ -44,7 +44,7 @@
       "code": "C",
       "name": "최근 이슈",
       "short_desc": "배송 체계·규제·운임·인력 등 현업 핵심 현안",
-      "count": 24,
+      "count": 25,
       "has_new": true,
       "last_updated_at": "2026-12-27",
       "latest_summary": "해남읍 복평리에 20억원을 투입하여 축산기자재 종합물류센터가 준공되었습니다. 이번 해남읍 복평리 축산기자재 종합물류센터 준공을 통해 관련 기자재의 보관 및 공급 거점이 마련되었습니다.",
@@ -178,6 +178,24 @@
       ],
       "job_impact": "택배 물량 2000억 건 돌파에 따른 급격한 물동량 증가에 대응하여, 터미널 처리 용량 확보와 분류 센터 운영 효율화, 그리고 배송 리드타임 관리 등 전반적인 운영 KPI 관리가 핵심 과제로 대두된다.",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aNExfTVRuTDBDcDB6OVpXR0xfbEV1NHN4NDI3Yi05akRSclJlbEJFaDcteG1KZWdZQWd1dDlNNHB3OUgyNHVBQm4yS2k1WmdqSEN0VEFibVBVVWZtWE5ubGdvaUNDTExMeWc?oc=5"
+    },
+    {
+      "id": "news-2b5f26cd9498",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "동아일보",
+      "date": "2026-12-23",
+      "added_at": "2026-12-27",
+      "title": "쿠팡의 자체망과 네이버의 연대, 배송 및 물류판 두 가지 해법",
+      "summary": "쿠팡이 자체망을 키우고 네이버가 연대를 넓히는 등 배송 및 물류판에서 두 가지 해법을 모색하고 있는 상황이 다뤄지고 있으며 쿠팡의 자체망과 네이버의 연대를 통한 배송·물류 전략이 핵심입니다.",
+      "tags": [
+        "배송",
+        "물류",
+        "쿠팡"
+      ],
+      "job_impact": "자체 물류망 구축과 제휴 기반의 연대 전략에 따른 배송·물류 운영 모델 차이를 분석하고, 센터 운영 및 네트워크 효율화 전략을 수립하는 데 시사점이 있습니다.",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vZkZiNEJHbl80TnkxRWhxS3BlaVBMRzkzLTN1Vl9NY0ZYWVJsX1RIV0k4dHAzN053V1llVzdUQWdzT3psSF91eUFuM0dmbmxib29uejhsOERpbnN2ZDM2QjRXTFI3RUFlNlhDMGFJSWpxZVB2cWfSAWZBVV95cUxQQXF6SjFLZUdsLVF1dHdPZFl2UGhVR0NtUEFSd2JTZGo5Q0R0TFJaQ0ZIXzF6MHJoM3Q1Q2Fub1NTZGMxZHloWEtBRW14RldwWFluSVFhMi1nS3B2U29rNHRRSjZvMkE?oc=5"
     },
     {
       "id": "news-840dd1e4c2e6",
