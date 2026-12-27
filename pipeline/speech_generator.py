@@ -1,8 +1,8 @@
 """Weekly 5-minute interview speech generator for LogiScope (7-day cycle).
 
-Generates docs/data/speech.json grounded strictly in real items collected
-over the last 7 days. Never fabricates dummy/sample data when API key or
-real source items are unavailable.
+Generates docs/data/speech.json as a single continuous spoken interview script
+(`script`) grounded strictly in real items collected over the last 7 days.
+Never fabricates dummy/sample data when API key or real source items are unavailable.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import time
 from datetime import date, timedelta
 from pathlib import Path
@@ -24,7 +25,7 @@ from collectors.base import now_kst, today_kst_str
 logger = logging.getLogger(__name__)
 
 
-class SpeechReference(BaseModel):
+class SpeechSource(BaseModel):
     title: str = Field(description="근거가 된 실제 수집 기사의 원제목")
     source: str = Field(description="출처명 (예: 언론사명, KIET, 증권사명)")
     date: str = Field(description="발행일 (YYYY-MM-DD)")
@@ -32,19 +33,15 @@ class SpeechReference(BaseModel):
 
 
 class WeeklySpeechOutput(BaseModel):
-    industry: str = Field(
-        description="1. 산업 특성 (현재 물류 산업의 핵심 구조·흐름, 구어체 면접 발표 톤, 공백 포함 280~380자)"
+    script: str = Field(
+        description=(
+            "면접에서 처음부터 끝까지 자연스럽게 이어 말할 수 있는 하나의 완성된 구어체 원고 "
+            "(공백 포함 1,200~1,500자 내외). 소제목·번호·글머리 기호(1., -, ** 등)를 절대 쓰지 말고, "
+            "호흡을 위한 문단 구분(\\n\\n)만 사용해 도입 인사 → 산업 특성 → 제품·기술 트렌드 → "
+            "최근 이슈 → 신제품·서비스 전략 → 마무리 멘트가 자연스럽게 이어지도록 작성."
+        )
     )
-    tech: str = Field(
-        description="2. 제품·기술 트렌드 (자동화, AI, 플랫폼, 친환경 등 실제 기사 기반, 공백 포함 280~380자)"
-    )
-    issue: str = Field(
-        description="3. 최근 이슈 (이번 주 주목할 만한 주요 사건·동향, 공백 포함 280~380자)"
-    )
-    strategy: str = Field(
-        description="4. 신제품·서비스 전략 (기업들의 대응 전략 및 지원자 관점 시사점, 공백 포함 280~380자)"
-    )
-    references: list[SpeechReference] = Field(
+    sources: list[SpeechSource] = Field(
         description="스피치 작성에 실제 근거로 활용한 최근 7일 수집 자료 2~3건"
     )
 
@@ -52,19 +49,18 @@ class WeeklySpeechOutput(BaseModel):
 SPEECH_SYSTEM_PROMPT = """너는 'LogiScope'의 물류관리(운영) 직무 면접 대비 5분 스피치 작성 코치다.
 반드시 아래 규칙을 지켜 JSON으로만 응답하라.
 
-1. 엄격한 사실 기반 (환각 절대 금지):
-   - 오직 입력으로 제공된 최근 7일간의 실제 수집 자료(제목, 요약, 시사점, 출처)에 등장하는 사실·사건·키워드만 사용하라.
-   - 제공된 자료에 없는 수치, 기업명, 사건, 개념을 절대 지어내거나 추론해 넣지 마라.
+1. 하나의 완성된 단일 원고(소제목·번호·글머리 금지):
+   - 4가지 영역(산업 특성, 제품·기술 트렌드, 최근 이슈, 신제품·서비스 전략)의 내용을 모두 빠짐없이 녹여내되, 소제목·번호·글머리 기호(`1.`, `01.`, `-`, `*`, `**산업 특성**`, `[산업 특성]` 등)로 절대 끊지 마라.
+   - 반드시 **도입 인사 → 산업 특성 → 제품·기술 트렌드 → 최근 이슈 → 신제품·서비스 전략 → 마무리 멘트** 순서로, 문단과 문단 사이가 자연스러운 접속어와 전환 문장으로 매끄럽게 이어지는 **하나의 구어체(면접 발표 톤) 원고**로 작성하라.
+   - 문단 구분은 호흡을 위한 빈 줄(`\n\n`)만 사용하고, 마크다운 강조(`**`, `#` 등)를 쓰지 마라.
 2. 분량 및 어조:
-   - 전체 4개 섹션 합계가 한국어 공백 포함 **1,200~1,500자 내외**(약 5분 구두 발표 분량)가 되도록 균형 있게 작성하라.
-   - 자연스러운 구어체·면접 발표 톤("~입니다", "~라고 볼 수 있습니다")으로 작성하라.
-3. 4개 섹션 구성:
-   - industry (산업 특성): 최근 자료에서 드러나는 물류 산업의 구조와 흐름
-   - tech (제품·기술 트렌드): 자동화, AI, 플랫폼, 시뮬레이션, 친환경 등 실제 자료 기반 기술 변화
-   - issue (최근 이슈): 이번 주 주목할 만한 주요 사건·현안
-   - strategy (신제품·서비스 전략): 업계의 대응 전략과 물류관리(운영) 지원자 관점의 실무 시사점
-4. 근거 출처:
-   - references에는 입력 자료 중 실제로 스피치에 인용한 2~3건의 title, source, date, url을 정확히 그대로 기재하라.
+   - 전체 원고가 한국어 공백 포함 **1,200~1,500자 내외**(천천히 말했을 때 약 5분 분량)가 되도록 작성하라.
+   - 면접관 앞에서 바로 발표할 수 있는 자연스러운 구어체("~입니다", "~라고 생각합니다")로 작성하라.
+3. 엄격한 사실 기반 규칙 (환각 절대 금지):
+   - 오직 입력으로 제공된 최근 7일간의 실제 수집 자료(제목, 요약, 시사점, 출처)에 실제로 등장하는 사실·수치·키워드만 사용하라.
+   - 제공된 자료에 없는 수치, 기업명, 사건, 개념을 절대 지어내거나 추론해 넣지 마라.
+4. 참고 출처:
+   - `sources`에는 입력 자료 중 실제로 스피치에 인용한 2~3건의 `title`, `source`, `date`, `url`을 정확히 그대로 기재하라.
 """
 
 
@@ -85,6 +81,22 @@ def _parse_iso_date(val: str | None) -> date | None:
         return None
 
 
+def _clean_script_text(raw_script: str) -> str:
+    """Normalize line breaks and strip accidental markdown headings/bullets."""
+    text = str(raw_script or "").replace("\r\n", "\n").strip()
+    paragraphs = []
+    for block in re.split(r"\n\s*\n", text):
+        cleaned_lines = []
+        for line in block.split("\n"):
+            line = re.sub(r"^\s*(?:#{1,6}\s*|\d+[.)]\s*|[-*•]\s*)", "", line).strip()
+            line = line.replace("**", "")
+            if line:
+                cleaned_lines.append(line)
+        if cleaned_lines:
+            paragraphs.append(" ".join(cleaned_lines))
+    return "\n\n".join(paragraphs)
+
+
 def should_regenerate_speech(speech_path: Path, today: date, force: bool = False) -> bool:
     """Return True if speech.json should be generated or refreshed (7-day cycle or Monday)."""
     if force:
@@ -98,6 +110,10 @@ def should_regenerate_speech(speech_path: Path, today: date, force: bool = False
         existing = json.loads(speech_path.read_text(encoding="utf-8"))
     except Exception:
         logger.warning("Existing speech.json is unreadable; regenerating.")
+        return True
+
+    if not existing.get("script"):
+        logger.info("Existing speech.json uses legacy format without 'script'; regenerating.")
         return True
 
     gen_date = _parse_iso_date(existing.get("generated_date"))
@@ -162,7 +178,6 @@ def generate_weekly_speech_if_needed(
         )
         return False
 
-    # Prepare compact factual context (up to 30 most recent items)
     context_items = [
         {
             "category": it.get("category"),
@@ -194,7 +209,8 @@ def generate_weekly_speech_if_needed(
 
     user_prompt = (
         f"기준일: {today.isoformat()} (최근 7일간 수집된 실제 자료 {len(context_items)}건)\n"
-        "아래 실제 자료만을 근거로 5분 면접 스피치(공백 포함 1,200~1,500자)를 작성하라.\n"
+        "아래 실제 자료만을 근거로 소제목·번호 없이 자연스럽게 이어지는 5분 면접 스피치 원고"
+        "(공백 포함 1,200~1,500자)를 작성하라.\n"
         + json.dumps(context_items, ensure_ascii=False, indent=2)
     )
 
@@ -239,13 +255,11 @@ def generate_weekly_speech_if_needed(
     if parsed is None:
         return False
 
-    sections = [
-        {"key": "industry", "number": "01", "title": "산업 특성", "content": parsed.industry.strip()},
-        {"key": "tech", "number": "02", "title": "제품·기술 트렌드", "content": parsed.tech.strip()},
-        {"key": "issue", "number": "03", "title": "최근 이슈", "content": parsed.issue.strip()},
-        {"key": "strategy", "number": "04", "title": "신제품·서비스 전략", "content": parsed.strategy.strip()},
-    ]
-    total_chars = sum(len(s["content"]) for s in sections)
+    script_text = _clean_script_text(parsed.script)
+    if not script_text:
+        return False
+
+    total_chars = len(script_text)
     period_start = (today - timedelta(days=7)).isoformat()
     next_update = (today + timedelta(days=7)).isoformat()
 
@@ -257,8 +271,8 @@ def generate_weekly_speech_if_needed(
         "estimated_minutes": 5,
         "char_count": total_chars,
         "source_count": len(recent_items),
-        "sections": sections,
-        "references": [ref.model_dump() for ref in (parsed.references or [])[:3]],
+        "script": script_text,
+        "sources": [src.model_dump() for src in (parsed.sources or [])[:3]],
     }
 
     speech_path.parent.mkdir(parents=True, exist_ok=True)

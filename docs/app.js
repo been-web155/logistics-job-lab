@@ -444,21 +444,31 @@
       .join("");
   }
 
-  function buildSpeechPlainText() {
+  function getSpeechScriptText() {
     const sp = state.speech;
-    if (!sp || !Array.isArray(sp.sections) || sp.sections.length === 0) return "";
-    const header = `[LogiScope 주간 5분 면접 스피치 | 기준일 ${formatDotDate(sp.generated_date)}]`;
-    const body = sp.sections
-      .map((sec) => `${sec.number}. ${sec.title}\n${sec.content}`)
-      .join("\n\n");
-    return `${header}\n\n${body}`;
+    if (!sp) return "";
+    if (typeof sp.script === "string" && sp.script.trim()) {
+      return sp.script.trim();
+    }
+    if (Array.isArray(sp.sections) && sp.sections.length > 0) {
+      return sp.sections
+        .map((sec) => String(sec.content || "").trim())
+        .filter(Boolean)
+        .join("\n\n");
+    }
+    return "";
+  }
+
+  function buildSpeechPlainText() {
+    return getSpeechScriptText();
   }
 
   function renderSpeechView() {
     els.speechMiniTabs.innerHTML = buildMiniTabsHtml("E");
     const sp = state.speech;
+    const scriptText = getSpeechScriptText();
 
-    if (!sp || !Array.isArray(sp.sections) || sp.sections.length === 0) {
+    if (!sp || !scriptText) {
       els.speechDate.textContent = "-";
       els.speechNextDate.textContent = "-";
       els.speechDuration.textContent = "약 5분";
@@ -471,29 +481,30 @@
     els.speechDate.textContent = formatDotDate(sp.generated_date);
     els.speechNextDate.textContent = formatDotDate(sp.next_update_date);
     const mins = Number(sp.estimated_minutes || 5);
-    const charInfo = sp.char_count ? ` (${sp.char_count}자)` : "";
-    els.speechDuration.textContent = `약 ${mins}분${charInfo}`;
+    const charLen = Number(sp.char_count || scriptText.length);
+    els.speechDuration.textContent = `약 ${mins}분 (${charLen}자)`;
     els.copySpeechBtn.disabled = false;
 
-    els.speechBody.innerHTML = sp.sections
-      .map(
-        (sec) => `
-        <article class="speech-section">
-          <div class="speech-section-head">
-            <span class="speech-section-num">${escapeHtml(sec.number || "")}</span>
-            <h3 class="speech-section-title">${escapeHtml(sec.title || "")}</h3>
-          </div>
-          <p class="speech-section-text">${escapeHtml(sec.content || "")}</p>
-        </article>
-      `
-      )
-      .join("");
+    const paragraphs = scriptText
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .filter(Boolean);
 
-    const refs = Array.isArray(sp.references) ? sp.references : [];
+    els.speechBody.innerHTML = `
+      <article class="speech-essay">
+        ${paragraphs.map((p) => `<p class="speech-paragraph">${escapeHtml(p)}</p>`).join("")}
+      </article>
+    `;
+
+    const refs = Array.isArray(sp.sources)
+      ? sp.sources
+      : Array.isArray(sp.references)
+        ? sp.references
+        : [];
     if (refs.length > 0) {
       els.speechRefs.hidden = false;
       els.speechRefs.innerHTML = `
-        <h4 class="speech-refs-title">근거 자료 (최근 7일 실제 수집)</h4>
+        <h4 class="speech-refs-title">참고 출처 (최근 7일 실제 수집)</h4>
         <ul class="speech-refs-list">
           ${refs
             .map((ref) => {
