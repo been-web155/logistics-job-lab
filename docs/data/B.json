@@ -1,10 +1,28 @@
 {
   "category": "B",
   "name": "제품·기술 트렌드",
-  "last_checked_at": "2026-12-28T07:16:39+09:00",
-  "last_updated_at": "2026-12-26",
-  "count": 17,
+  "last_checked_at": "2026-12-29T07:23:55+09:00",
+  "last_updated_at": "2026-12-29",
+  "count": 18,
   "items": [
+    {
+      "id": "naver_research-fe7e26d2dade",
+      "category": "B",
+      "sector": "택배·3PL",
+      "source_type": "naver_research",
+      "source_name": "신한투자증권 (산업리포트)",
+      "date": "2026-12-28",
+      "added_at": "2026-12-29",
+      "title": "신한 운송 Weekly T.M.I; 물류 자동화의 경제성에 주목",
+      "summary": "신한투자증권 리포트에 따르면 신한 운송 Weekly T.M.I에서 CJ대한통운 CID 후기와 함께 물류 자동화의 경제성에 주목하였다. 물류 현장의 자동화 도입에 따른 경제성 분석과 관련 동향을 다루고 있다.",
+      "tags": [
+        "물류자동화",
+        "경제성",
+        "택배3PL"
+      ],
+      "job_impact": "물류 자동화 도입에 따른 투자 비용과 운영 효율성 개선 효과를 분석하여 센터 운영 생산성을 높이고 중장기 원가 구조를 최적화하는 데 기여해야 한다.",
+      "url": "https://m.stock.naver.com/research/industry/47678"
+    },
     {
       "id": "news-840dd1e4c2e6",
       "category": "B",
