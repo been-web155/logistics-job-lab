@@ -1,10 +1,136 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2026-12-29T07:23:55+09:00",
-  "last_updated_at": "2026-12-29",
-  "count": 35,
+  "last_checked_at": "2026-12-30T07:17:47+09:00",
+  "last_updated_at": "2026-12-30",
+  "count": 44,
   "items": [
+    {
+      "id": "news-f0f8748622e5",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "전자신문",
+      "date": "2026-12-29",
+      "added_at": "2026-12-30",
+      "title": "올해 택배 물량 역대 최대 초읽기 새해 70억개 고지 도전",
+      "summary": "올해 택배 물량 역대 최대 초읽기 및 새해 70억개 고지 도전을 앞두고 있다. 올해 택배 물량이 역대 최대 기록을 앞두고 있으며 새해에는 70억개 고지 도전에 나설 예정이다.",
+      "tags": [
+        "택배물량",
+        "택배",
+        "운영관리"
+      ],
+      "job_impact": "택배 물량이 역대 최대 및 새해 70억개 고지에 도전함에 따라 터미널 처리 용량 확보, 간선 배차 효율화 및 센터 운영 인력 관리가 핵심 KPI로 작용한다.",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBlSmRHa2JXeEt4UFU2cUg2R2w0dkJBbVdQVnJfTWh4OWxxMkprZEx4N1hDUHJFV2tVUFFLMWMxSEJqQ053RjFqTHY5dmx6UQ?oc=5"
+    },
+    {
+      "id": "news-cffc302eea31",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "경북매일",
+      "date": "2026-12-29",
+      "added_at": "2026-12-30",
+      "title": "영남이공대 쿠팡풀필먼트서비스 실무형 인재 양성 맞손",
+      "summary": "영남이공대와 쿠팡풀필먼트서비스가 실무형 인재 양성을 위해 맞손을 잡았다. 원문에 언급된 영남이공대와 쿠팡풀필먼트서비스는 현장 중심의 실무형 인재 양성 협력을 추진하며 물류 현장 운영을 위한 교육 및 인력 공급 방안을 모색한다.",
+      "tags": [
+        "쿠팡풀필먼트서비스",
+        "실무형인재",
+        "영남이공대"
+      ],
+      "job_impact": "풀필먼트 현장의 인력 수급과 직무 역량 강화에 직접적인 영향을 미치며, 센터 운영 효율성 제고 및 현장 맞춤형 인재 배치 전략과 연계됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5lcmI4anA5VmF0VjNuV0c5MmVzbjhJdm9Tc0c5TU10aFlEVEE5RWFSd3Nkd3VCT0ZMeWRMak5fSGh3UlhqcWVhZzVVZFRZMjlGNFFuUUJXeWZhQQ?oc=5"
+    },
+    {
+      "id": "news-80ad90050e13",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "한국경제",
+      "date": "2026-12-29",
+      "added_at": "2026-12-30",
+      "title": "JLL, 수도권 물류센터 4곳 통합 자산관리 수주 25만7000㎡ 규모",
+      "summary": "JLL이 수도권 물류센터 4곳에 대한 통합 자산관리를 수주하였으며, 대상 자산은 25만7000㎡ 규모에 이르는 것으로 나타났다. 이번 수도권 물류센터 4곳의 통합 자산관리 수주를 통해 대규모 센터 운영 구조와 관리 동향을 확인할 수 있다.",
+      "tags": [
+        "물류센터",
+        "자산관리",
+        "수도권"
+      ],
+      "job_impact": "대규모 수도권 물류센터 4곳의 25만7000㎡ 통합 자산관리 수주는 거점 운영 효율화 및 센터 관리 전략 수립에 중요한 시사점을 제공한다. 향후 다중 센터 통합 관리에 따른 운영 표준화와 자산 관리 지표(KPI) 관리가 핵심 실무 과제가 될 것이다.",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAxTHJLM01hWVdRMTRNT0xJdUh5VFhWMjZCbndDaGZuVFVHa2lEV3VJNlk5V01UVkVGLWRiUHRjejNSdkpHY3dBRElXNkpHcmFIS3NhOXRqZkE5QQ?oc=5"
+    },
+    {
+      "id": "news-4cbdc617798d",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "프라임경제",
+      "date": "2026-12-29",
+      "added_at": "2026-12-30",
+      "title": "영남이공대, 쿠팡풀필먼트서비스와 취업 연계 교육 내실화",
+      "summary": "영남이공대와 쿠팡풀필먼트서비스는 취업 연계 교육 내실화를 추진하고 있습니다. 이번 협력을 통해 쿠팡풀필먼트서비스 현장 실무와 연계된 인재 양성 및 교육 프로그램 운영이 강화될 것으로 보입니다.",
+      "tags": [
+        "쿠팡풀필먼트서비스",
+        "취업연계",
+        "물류인력"
+      ],
+      "job_impact": "풀필먼트 센터 운영 현장에 즉시 투입 가능한 전문 인력 확보와 직무 교육 연계 프로세스를 점검하는 데 시사점이 있습니다.",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBWNDhlNXVvS0JqZlgwSFNWRHhLZ0JZWXJYY19uTWc5MnIyNHZaX3RuSVpJVHRlZEhPLVd2dWJ4bUhzWERlWVItNEFZWUlzd3ZMYUNkUldxMklKYXFVd0xLNHVDeHZwQXdjVXprUllhQzF2dw?oc=5"
+    },
+    {
+      "id": "news-2464a0318be8",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "한국일보",
+      "date": "2026-12-29",
+      "added_at": "2026-12-30",
+      "title": "영남이공대·쿠팡풀필먼트서비스, 물류 전문인력 양성 확대",
+      "summary": "영남이공대와 쿠팡풀필먼트서비스가 물류 전문인력 양성 확대를 추진한다. 양 기관의 협력을 통해 현장 맞춤형 전문 인력 공급 체계를 강화하고 관련 교육 프로그램을 확대할 예정이다.",
+      "tags": [
+        "물류인력",
+        "풀필먼트",
+        "산학협력"
+      ],
+      "job_impact": "현장 운영 인력의 전문성 확보를 통해 센터 내 작업 생산성을 높이고, 숙련도 향상에 따른 SLA 관리 및 안정적인 인력 운영 계획 수립에 기여할 것입니다.",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBXWHZBSmh6Qk5HVEFOOThoYnRmVHVid2NrVE5BcTlPVVF1ZGQtMUhRMmtLS3d5R0QwQTFCbmJFNzZ2SDd6TXNEQkVuSGphc25uX3BIMklUOEpGMlZXNnF6Z19rZ2NRa3pqOFVOVEhR0gFzQVVfeXFMUEV0cUIzNkVyWjdLQmdfY1BPcEVkdVpzY2FqeTJtMkdtZDllNUN5TkdlcE1zQy01TUpzbE94cktWU1UzSXZzX19DOEQ3QlZ2OU1iMTBuMDBWWXc4eTFPcjZHTmJ4TVVOSU9zYjhraVA0WVAtSQ?oc=5"
+    },
+    {
+      "id": "news-069561a5c6ff",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "연합뉴스",
+      "date": "2026-12-29",
+      "added_at": "2026-12-30",
+      "title": "택배·앱 구독 소비자 상담 3년 새 최다 및 비대면 거래 분쟁 증가",
+      "summary": "택배 및 앱 구독 관련 소비자 상담이 3년 새 최다를 기록하며 비대면 거래와 관련된 분쟁이 증가하고 있다. 원문에 따르면 택배 서비스와 앱 구독 분야에서 소비자 불만과 분쟁이 늘어난 것으로 나타났다.",
+      "tags": [
+        "택배",
+        "소비자상담",
+        "비대면거래"
+      ],
+      "job_impact": "택배 및 비대면 거래 관련 소비자 분쟁 증가는 배송 지연, 파손, 구독 서비스 운영 과정에서의 민원 대응과 SLA 관리 등 현장 운영 역량의 중요성을 시사합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Ubk15ZGpZREthWnlaYTA0dmpkRXUwNEtwdWxSVUxLSWtQYy1WaGNic1MtcWtEUTIyZVEtUFVvS2RuMHE1ZnJpVnk1X2lDQllPX0dzRW5mejh3VjDSAWBBVV95cUxNeXA1eDVkWEtIeW13ckx3dVpZNkNrTlcyNHRyczE2b2tHZDZRMEt6bnN0b3k2NFFhOTlYamF3c1RVbFFTNFBUNGVOSWJ5NHBtWUJRazRSbzNQOXp2b1M4NG0?oc=5"
+    },
+    {
+      "id": "news-7b5384b16afa",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "연합뉴스TV",
+      "date": "2026-12-28",
+      "added_at": "2026-12-30",
+      "title": "충주 물류센터서 60대 운전자 끼임 사고 발생",
+      "summary": "충주 물류센터에서 60대 운전자가 끼임 사고로 심정지 상태에 빠지는 안전사고가 발생했다. 물류센터 운영 현장에서 발생한 이번 끼임 사고는 작업자 안전 관리의 중요성을 시사한다.",
+      "tags": [
+        "물류센터",
+        "안전사고",
+        "끼임사고"
+      ],
+      "job_impact": "현장 센터 운영 시 작업자 안전 관리 체계 점검과 하역·상차 구역 내 끼임 사고 예방을 위한 안전 수칙 준수 및 시설물 점검 KPI 관리가 필수적이다.",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9OUzZnd1hsaS02S0w0SEx5amZiVGtNeGw1cjBuZ3FqbWNEcWNYNEUzbHpMOENLaXBpc3dHbHpDMXJ4ODFVVGtsUGM2U2FuNF9iZ2lLZFF6bHpwcngyRTA0dGpLT1hzV00?oc=5"
+    },
     {
       "id": "news-c986d6e87203",
       "category": "C",
@@ -150,6 +276,24 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1SZGMzMEtEdERGbU12WnJMX3VQRFBFMEtTbGw1R00wUHFZbnNKOFhHTVZkSmw1SnZ0SHc5VVQ5OURVdU9LcnRYYUtnWmNleGthS3FSRngtcXBRNlllMDhPQmRuVHJqbVFpck1RR3FSUQ?oc=5"
     },
     {
+      "id": "news-0d51b2f92679",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "물류신문",
+      "date": "2026-12-24",
+      "added_at": "2026-12-30",
+      "title": "저가 택배업체 몰락 위기…싼 가격 물량 늘렸지만 배송 마비",
+      "summary": "저가 택배업체가 싼 가격으로 물량을 늘렸으나 배송 마비 상태를 맞이하며 몰락 위기에 처했다. 저가 택배업체와 싼 가격 물량 증가로 인한 배송 마비 상황이 주요 원인이다.",
+      "tags": [
+        "저가택배",
+        "배송마비",
+        "택배업체"
+      ],
+      "job_impact": "단가 경쟁 중심의 영업 전략이 물류 센터 운영과 배송 마비 등 서비스 품질 저하로 이어질 수 있음을 보여주며, 적정 운임 산정과 인프라 운영 관리의 중요성을 시사한다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9kX2RPRzIybGxfOFR6TTg1QzdEUzZJQTd0Y3hMdG84V0lwRGNJRDZ5MUREOUtNQThPaTgyOUIzTElrM1Buck1YOFZiOWFlZWtPZk1LdzEwQWpfTjI5S09lUlhGR0JoQl82QzJN?oc=5"
+    },
+    {
       "id": "news-d89bc560235d",
       "category": "C",
       "sector": "유통·풀필먼트",
@@ -238,6 +382,24 @@
       ],
       "job_impact": "지역 거점 센터 준공에 따른 입출고 프로세스 정립, 재고 가시성 확보 및 보관 효율화 중심의 센터 운영 전략 수립이 요구됨.",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSHBWUFpZem5JOTlnVWN2bmVLVWNPczJCM3NJdV9mODJQWlM3a3I2eUJtSVRaZjB3SUtDRE9oVWJyMWVoNUI3bVRsZHA0amptZTZXWS1hLWxTQkHSAWBBVV95cUxQU292YzMwdWdaeG80amprSnFLeXI4QjNWckNVSFlFT1BzMkpMVGRMZURwenpiZ2FZZ0dXdmFfNWk3MVhXa3hMd2x3N0VhN2VrR0EzRzdrN1YzTDR1YkR5UGc?oc=5"
+    },
+    {
+      "id": "news-d59ba1639e6d",
+      "category": "C",
+      "sector": "전체",
+      "source_type": "news",
+      "source_name": "이투데이",
+      "date": "2026-12-23",
+      "added_at": "2026-12-30",
+      "title": "물류산업 AI 활용률 70%⋯정부 물류 10위권 도약 추진",
+      "summary": "물류산업 AI 활용률 70%로 확대 및 정부의 2035년 세계 물류 10위권 도약 추진 계획이 발표되었습니다. 본 뉴스에서는 물류산업 AI 활용률 70% 목표와 정부의 2035년 세계 물류 10위권 도약 추진 전략을 다룹니다.",
+      "tags": [
+        "물류산업",
+        "AI활용률",
+        "물류10위권"
+      ],
+      "job_impact": "물류 운영 현장에서 AI 기술 도입 확대에 따른 프로세스 최적화와 센터 운영 효율성 제고 전략 수립이 요구됩니다.",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMaHVUWWtINVZrbGZ2WEFidlkyd2dvWDZJMlJtQ0JLY3RtcGpvNTRaNWp6cTVnZGdWVDhNb3ROX3U5LXh1WjAzaF9NLW9ac2g1T1hxbg?oc=5"
     },
     {
       "id": "news-3d6f505f9c5a",
