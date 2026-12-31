@@ -47,8 +47,27 @@ from collectors.base import (
 TARGET_COMPANIES: list[str] = [
     "롯데글로벌로지스",
     "CJ대한통운",
-    "GS리테일",
+    "BGF로지스",
 ]
+
+BGF_LOGISTICS_KEYWORDS: tuple[str, ...] = (
+    "물류",
+    "센터",
+    "택배",
+    "배송",
+    "콜드체인",
+    "scm",
+    "자동화",
+    "풀필먼트",
+    "허브",
+    "창고",
+    "운송",
+    "배차",
+    "로지스",
+    "공급망",
+    "저온",
+    "상온",
+)
 
 CATEGORIES: list[str] = [
     "실적·재무",
@@ -186,7 +205,6 @@ CATEGORY_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
             "매장",
             "점포",
             "편의점",
-            "gs25",
             "슈퍼",
             "신상품",
             "pb",
@@ -304,10 +322,24 @@ def _parse_rss_date(entry) -> date | None:
 
 
 def _matches_company(company: str, title: str, snippet: str) -> bool:
-    """Verify the company name actually appears in title or snippet."""
+    """Verify the company name actually appears in title or snippet.
+
+    For BGF로지스, require either exact 'BGF로지스' mention or BGF + logistics keyword
+    so general BGF리테일/CU product or promotion articles are excluded.
+    """
     needle = re.sub(r"\s+", "", company).lower()
-    haystack = re.sub(r"\s+", "", f"{title} {snippet}").lower()
-    return needle in haystack
+    raw_text = f"{title} {snippet}".lower()
+    compact_text = re.sub(r"\s+", "", raw_text)
+
+    if needle in compact_text:
+        return True
+
+    if needle == "bgf로지스":
+        if "bgf" in compact_text and any(kw in raw_text for kw in BGF_LOGISTICS_KEYWORDS):
+            return True
+        return False
+
+    return False
 
 
 def classify_category(title: str, snippet: str = "") -> str:
