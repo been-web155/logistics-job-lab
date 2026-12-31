@@ -1,10 +1,10 @@
 {
   "app_name": "LogiScope",
-  "last_checked_at": "2027-01-01T00:24:35+09:00",
-  "last_updated_at": "2027-01-01T00:24:35+09:00",
-  "total_count": 84,
+  "last_checked_at": "2027-01-01T00:35:10+09:00",
+  "last_updated_at": "2027-01-01T00:35:10+09:00",
+  "total_count": 85,
   "source_counts": {
-    "news": 69,
+    "news": 70,
     "kiet": 12,
     "naver_research": 3,
     "thesis": 0
@@ -44,14 +44,14 @@
       "code": "C",
       "name": "최근 이슈",
       "short_desc": "배송 체계·규제·운임·인력 등 현업 핵심 현안",
-      "count": 55,
+      "count": 56,
       "has_new": true,
       "last_updated_at": "2027-01-01",
-      "latest_summary": "쿠팡풀필먼트서비스가 영남이공대와 연계하여 입사 예정자를 대상으로 합숙을 진행하며 청년 물류인재 육성에 나섰다. 쿠팡풀필먼트서비스와 영남이공대의 협력은 청년 물류인재 육성을 목적으로 한다.",
+      "latest_summary": "국내 최초 자율주행 트럭이 택배 유상운송 첫 허가를 받으며 물류 산업 변화 신호탄을 쏘아 올렸다. 이번 국내 최초 자율주행 트럭의 택배 유상운송 허가는 택배 및 운송 부문의 새로운 운영 환경 변화를 보여준다.",
       "tags": [
-        "쿠팡풀필먼트서비스",
-        "물류인재",
-        "합숙"
+        "자율주행",
+        "택배유상운송",
+        "물류산업"
       ],
       "data_file": "data/C.json"
     },
@@ -72,6 +72,24 @@
     }
   },
   "items": [
+    {
+      "id": "news-da81a2878b29",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "다나와 자동차",
+      "date": "2026-12-31",
+      "added_at": "2027-01-01",
+      "title": "국내 최초 자율주행 트럭, 택배 유상운송 첫 허가",
+      "summary": "국내 최초 자율주행 트럭이 택배 유상운송 첫 허가를 받으며 물류 산업 변화 신호탄을 쏘아 올렸다. 이번 국내 최초 자율주행 트럭의 택배 유상운송 허가는 택배 및 운송 부문의 새로운 운영 환경 변화를 보여준다.",
+      "tags": [
+        "자율주행",
+        "택배유상운송",
+        "물류산업"
+      ],
+      "job_impact": "자율주행 트럭의 택배 유상운송 도입에 따라 향후 간선 수송 및 배차 운영 프로세스의 효율성 제고와 운송 원가 구조 변화에 대한 실무적 대응이 필요합니다.",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5KNkRaRFBpcm9EZ04tZWc5Y19KQmFydHdQRXY2WEx1RkQ3REFJV2N4cTBaWllmbWtCSjcwVDhFenVoUDVLcmFDdl9QUmR3bmQySFc4d2hSOXJaM0hHZlE?oc=5"
+    },
     {
       "id": "news-ff78f148a13d",
       "category": "A",
