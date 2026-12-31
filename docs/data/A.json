@@ -1,10 +1,28 @@
 {
   "category": "A",
   "name": "산업특성",
-  "last_checked_at": "2026-12-31T09:05:39+09:00",
-  "last_updated_at": "2026-12-28",
-  "count": 7,
+  "last_checked_at": "2026-12-31T18:26:04+09:00",
+  "last_updated_at": "2026-12-31",
+  "count": 8,
   "items": [
+    {
+      "id": "news-ff78f148a13d",
+      "category": "A",
+      "sector": "제조SCM",
+      "source_type": "news",
+      "source_name": "부산일보",
+      "date": "2026-12-31",
+      "added_at": "2026-12-31",
+      "title": "부산 항만·공항과 경남 제조업 결합",
+      "summary": "부산 항만·공항과 경남 제조업 결합 땐 독보적 물류 거점 [낙동강 시대 열자] 원문에 근거하여 부산 항만·공항과 경남 제조업이 결합할 경우 독보적인 물류 거점이 될 수 있음을 시사한다.",
+      "tags": [
+        "항만공항",
+        "경남제조업",
+        "물류거점"
+      ],
+      "job_impact": "제조업 생산 거점과 항만·공항 인프라 연계를 통한 SCM 최적화 및 복합 물류 거점 운영 전략 수립에 시사점을 제공한다.",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBLOXVzYXVTeUxwTHNLcmFuT0hGTVNjV3B6cWhEOG5kT3hfSmpfdjFvVXliZ3E2QkhmcEExVEFMSzFjRl9RbzJzSGtGNW5za3U3VmE1Q3djdTc5MkFqdkI4ZWF4SXVmV0NJMmc0Q0VmWHdzSzJxZlctbg?oc=5"
+    },
     {
       "id": "news-5daa8d90797e",
       "category": "A",

@@ -1,9 +1,9 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2026-12-31T09:05:39+09:00",
+  "last_checked_at": "2026-12-31T18:26:04+09:00",
   "last_updated_at": "2026-12-31",
-  "count": 49,
+  "count": 51,
   "items": [
     {
       "id": "news-f669524fcfe0",
@@ -39,6 +39,42 @@
       ],
       "job_impact": "택배 분실 등의 배송 사고는 고객 서비스 품질과 직결되므로 센터 운영 시 분류 정확도와 배송 추적 프로세스를 강화해야 한다.",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBmNUl5Z2lyb1RnUlFKaFV4S3hFTElMZW9qcEJ4YmJ1RVJzcEU4Y3hGc3M4Rmd6TldsQW1TLWFmOVZfcUJFT3pYUVA4R2dHOEozamwzcDN6dDRhN0U?oc=5"
+    },
+    {
+      "id": "news-a23b6b3658c9",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "헬로티",
+      "date": "2026-12-30",
+      "added_at": "2026-12-31",
+      "title": "쿠팡풀필먼트서비스 산학협력 지역 청년 물류 전문가",
+      "summary": "쿠팡풀필먼트서비스에서 산학협력을 통해 지역 청년 물류 전문가로 키운다는 소식이 전해졌다. 쿠팡풀필먼트서비스와 산학협력을 통해 지역 청년 물류 전문가를 양성하는 프로그램이 추진된다.",
+      "tags": [
+        "쿠팡풀필먼트서비스",
+        "산학협력",
+        "물류전문가"
+      ],
+      "job_impact": "지역 산학협력을 통한 청년 인재 유입은 풀필먼트 센터 현장의 운영 인력 수급 안정화 및 장기적인 현장 전문성 확보에 기여할 수 있다.",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5Xb1JEVmktY2gtanJPRjdJWWlLS2NxSHBxOURkME1VZXpTQlZvWEJKclNZT2pMeDFzbG53eTVhaEFmaV9WeWViSG9lbURjZWJ5WW8tVXlsT0g2OEhscmM0?oc=5"
+    },
+    {
+      "id": "news-723716ddc4be",
+      "category": "C",
+      "sector": "편의점·콜드체인",
+      "source_type": "news",
+      "source_name": "팜뉴스",
+      "date": "2026-12-30",
+      "added_at": "2026-12-31",
+      "title": "양산부산대병원 스마트물류센터 의약품 유통이력 완결을 위한 시작",
+      "summary": "양산부산대병원 스마트물류센터가 의약품 유통이력의 완결을 위한 시작을 알리는 행보를 보였다. 의약품 유통이력 관리와 스마트물류센터 구축이 병원 물류 운영에 미치는 영향이 주목받고 있다.",
+      "tags": [
+        "양산부산대병원",
+        "스마트물류센터",
+        "의약품유통이력"
+      ],
+      "job_impact": "의약품 콜드체인과 유통이력 관리는 병원 물류 운영에서 재고 추적성과 규제 준수를 위한 핵심 지표다. 센터 운영 시 정확한 이력 추적과 온도·재고 관리가 필수적이다.",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1MVFpOOWdUU05pNFQwMk5BMDZreVBxVFhSeVZnSjFTSi1ENFhVZURYd0tNRGhQZFBpbF9NSUE5Yk11N0Q4SVVQY0t0T3RnUXEtYTQ4b0lZVkUxMFBTOHJXZFlQX2ozTFBwR1RRLQ?oc=5"
     },
     {
       "id": "news-6798f8be0a48",

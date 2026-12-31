@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 18:21 KST",
+  "updated_at": "2026-12-31 18:26 KST",
   "retention_days": 365,
   "target_companies": [
     "롯데글로벌로지스",
@@ -1836,6 +1836,15 @@
         "category": "ESG·채용·기타",
         "collected_at": "2026-12-31",
         "is_new": false
+      },
+      {
+        "title": "장애인 선수 지원한 CJ대한통운 ‘서울시장 표창’",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1MUm1oR2piQy1KY3RvRm95azV5Y0c3S00xU3ViWkJmMVhUVkVNSWllZVRheW5NM1R3VnNMT3pOelpUWHFHWXBKVTNnRUFNSGxqamfSAVNBVV95cUxPTWF5QktYdGRCRmt2YXYwZDVsMm9HQ2JrRnkyemdmRGIwaFU2UE9JOERzS1FBakU4STBLa0d3WEpKS1ExdHpsMDZFRkQ2OGxhM3NKVQ?oc=5",
+        "source": "서울경제",
+        "published_at": "2026-12-27",
+        "category": "ESG·채용·기타",
+        "collected_at": "2026-12-31",
+        "is_new": true
       },
       {
         "title": "[게시판] CJ대한통운, 장애인체육 발전 공로 서울시장 표창",

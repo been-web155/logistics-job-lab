@@ -1,10 +1,10 @@
 {
-  "last_checked_at": "2026-12-31T09:05:39+09:00",
-  "last_updated_at": "2026-12-31T09:05:39+09:00",
+  "last_checked_at": "2026-12-31T18:26:04+09:00",
+  "last_updated_at": "2026-12-31T18:26:04+09:00",
   "categories": {
     "A": {
-      "last_updated_at": "2026-12-28",
-      "count": 7
+      "last_updated_at": "2026-12-31",
+      "count": 8
     },
     "B": {
       "last_updated_at": "2026-12-29",
@@ -12,7 +12,7 @@
     },
     "C": {
       "last_updated_at": "2026-12-31",
-      "count": 49
+      "count": 51
     },
     "D": {
       "last_updated_at": "2026-12-28",
