@@ -25,7 +25,7 @@
     crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
   />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body data-stage="1">
 
@@ -44,10 +44,25 @@
       </h1>
     </div>
 
-    <div id="highwayWrapper" class="highway-wrapper" aria-hidden="true">
-      <svg id="highway-svg" class="highway-svg" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div id="vehicleLayer" class="vehicle-layer"></div>
-    </div>
+    <svg
+      id="scene-svg"
+      class="scene-svg"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs id="scene-defs"></defs>
+      <g id="layer-celestial"></g>
+      <g id="layer-clouds"></g>
+      <g id="layer-road"></g>
+      <g id="layer-beams" class="dark-only"></g>
+      <g id="layer-shadows"></g>
+      <g id="layer-far"></g>
+      <g id="layer-gantry"></g>
+      <g id="layer-near"></g>
+      <g id="layer-hub"></g>
+      <g id="layer-lightning"></g>
+      <g id="layer-precip"></g>
+    </svg>
   </section>
 
   <!-- ==================== 2단계: 대기 화면 (#FACC15 + 우측 상단 ≡ 버튼만) ==================== -->
@@ -261,9 +276,24 @@
 
         <div class="settings-grid">
           <div class="settings-card">
+            <h3 class="settings-card-title">실시간 날씨 · 천체 연동</h3>
+            <p class="settings-card-desc">
+              내 위치 기준 Open-Meteo 무료 날씨(비·눈·흐림·기온)와 오늘의 실제 달 위상을 색깔 추가 없이 인트로에 반영합니다. (30분 캐시)
+            </p>
+            <div class="settings-btn-group settings-btn-group-2" id="settingsWeatherGroup" role="group" aria-label="실시간 날씨 연동 선택">
+              <button type="button" class="settings-opt-btn" data-weather-enabled="true">켜기</button>
+              <button type="button" class="settings-opt-btn" data-weather-enabled="false">끄기</button>
+            </div>
+            <div id="settingsWeatherStatus" class="settings-status-line">실시간 날씨 확인 중...</div>
+            <button type="button" id="settingsWeatherRefreshBtn" class="flat-btn settings-refresh-btn">
+              내 위치 날씨 다시 조회
+            </button>
+          </div>
+
+          <div class="settings-card">
             <h3 class="settings-card-title">화면 채도 · 라이트 모드</h3>
             <p class="settings-card-desc">
-              자동 모드는 18:00 ~ 다음날 05:59 동안 다크 모드(채도 낮은 노란색 #D4AD37 + 차량 라이트 점등)를 유지하며, 모든 다음 화면에도 같은 채도가 적용됩니다.
+              자동 모드는 18:00 ~ 다음날 05:59 동안 다크 모드(채도 낮은 노란색 #D4AD37 + 차량 라이트·가로등·물류센터 조명 점등)를 유지하며, 난시 눈부심 방지를 위해 검은 글씨를 유지합니다. 모든 다음 화면에도 같은 채도가 적용됩니다.
             </p>
             <div class="settings-btn-group settings-btn-group-3" id="settingsThemeGroup" role="group" aria-label="화면 채도 및 라이트 모드 선택">
               <button type="button" class="settings-opt-btn" data-theme-mode="auto">자동</button>
@@ -276,7 +306,7 @@
           <div class="settings-card">
             <h3 class="settings-card-title">인트로 차량 주행</h3>
             <p class="settings-card-desc">
-              인트로 화면 세로 2차선 도로의 차량 주행 애니메이션을 재생하거나 일시정지합니다.
+              인트로 화면 1점 투시 고속도로의 차량 주행 애니메이션을 재생하거나 일시정지합니다.
             </p>
             <div class="settings-btn-group settings-btn-group-2" id="settingsMotionGroup" role="group" aria-label="인트로 차량 주행 선택">
               <button type="button" class="settings-opt-btn" data-motion-paused="false">재생</button>
@@ -290,9 +320,9 @@
               인트로 화면 양방향 차량 주행 속도를 조절합니다.
             </p>
             <div class="settings-btn-group settings-btn-group-3" id="settingsSpeedGroup" role="group" aria-label="인트로 차량 속도 선택">
-              <button type="button" class="settings-opt-btn" data-speed-mult="0.45">느림 (0.45x)</button>
+              <button type="button" class="settings-opt-btn" data-speed-mult="0.5">느림 (0.5x)</button>
               <button type="button" class="settings-opt-btn" data-speed-mult="1">보통 (1x)</button>
-              <button type="button" class="settings-opt-btn" data-speed-mult="1.9">빠름 (1.9x)</button>
+              <button type="button" class="settings-opt-btn" data-speed-mult="1.75">빠름 (1.75x)</button>
             </div>
           </div>
         </div>
@@ -335,6 +365,6 @@
     </div>
   </aside>
 
-  <script src="./app.js?v=3" defer></script>
+  <script src="./app.js?v=4" defer></script>
 </body>
 </html>

@@ -48,6 +48,7 @@
     read: "logistics_lab_read_ids",
     starred: "logistics_lab_starred_ids",
     settings: "logiscope_settings_v1",
+    weatherCache: "logiscope_weather_cache_v1",
   };
 
   const THEME_COLORS = {
@@ -55,7 +56,16 @@
     dark: "#D4AD37",
   };
 
-  const VALID_SPEEDS = [0.45, 1, 1.9];
+  const VALID_SPEEDS = [0.5, 1, 1.75];
+  const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
+  const WEATHER_LABELS = {
+    clear: "맑음",
+    partly: "구름 조금",
+    cloudy: "흐림",
+    rain: "비",
+    snow: "눈",
+    thunder: "천둥번개",
+  };
 
   const state = {
     data: null,
@@ -77,9 +87,17 @@
     companyCategoryFilter: "전체",
     companyVisibleCount: COMPANY_PAGE_SIZE,
     settings: {
+      weatherEnabled: true,
       themeMode: "auto", // "auto" | "day" | "dark"
       isPaused: false,
       speedMult: 1,
+    },
+    weather: {
+      condition: "clear",
+      temp: 16,
+      source: "fallback",
+      statusText: "기본 맑음 16°C",
+      updatedAt: 0,
     },
     isEvening: false,
     readIds: new Set(),
@@ -90,9 +108,19 @@
   const els = {
     themeColorMeta: document.getElementById("themeColorMeta"),
     stageIntro: document.getElementById("stageIntro"),
-    highwayWrapper: document.getElementById("highwayWrapper"),
-    highwaySvg: document.getElementById("highway-svg"),
-    vehicleLayer: document.getElementById("vehicleLayer"),
+    sceneSvg: document.getElementById("scene-svg"),
+    sceneDefs: document.getElementById("scene-defs"),
+    layerCelestial: document.getElementById("layer-celestial"),
+    layerClouds: document.getElementById("layer-clouds"),
+    layerRoad: document.getElementById("layer-road"),
+    layerBeams: document.getElementById("layer-beams"),
+    layerShadows: document.getElementById("layer-shadows"),
+    layerFar: document.getElementById("layer-far"),
+    layerGantry: document.getElementById("layer-gantry"),
+    layerNear: document.getElementById("layer-near"),
+    layerHub: document.getElementById("layer-hub"),
+    layerLightning: document.getElementById("layer-lightning"),
+    layerPrecip: document.getElementById("layer-precip"),
     stageStandby: document.getElementById("stageStandby"),
     stageContent: document.getElementById("stageContent"),
     standbyMenuBtn: document.getElementById("standbyMenuBtn"),
@@ -106,6 +134,9 @@
     menuIntroBtn: document.getElementById("menuIntroBtn"),
     menuSettingsBtn: document.getElementById("menuSettingsBtn"),
     settingsView: document.getElementById("settingsView"),
+    settingsWeatherGroup: document.getElementById("settingsWeatherGroup"),
+    settingsWeatherStatus: document.getElementById("settingsWeatherStatus"),
+    settingsWeatherRefreshBtn: document.getElementById("settingsWeatherRefreshBtn"),
     settingsThemeGroup: document.getElementById("settingsThemeGroup"),
     settingsThemeStatus: document.getElementById("settingsThemeStatus"),
     settingsMotionGroup: document.getElementById("settingsMotionGroup"),
@@ -185,6 +216,7 @@
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const defaults = {
+      weatherEnabled: true,
       themeMode: "auto",
       isPaused: prefersReduced,
       speedMult: 1,
@@ -194,6 +226,8 @@
       if (!raw) return defaults;
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return defaults;
+      const weatherEnabled =
+        typeof parsed.weatherEnabled === "boolean" ? parsed.weatherEnabled : true;
       const themeMode = ["auto", "day", "dark"].includes(parsed.themeMode)
         ? parsed.themeMode
         : "auto";
@@ -201,7 +235,7 @@
         typeof parsed.isPaused === "boolean" ? parsed.isPaused : defaults.isPaused;
       const speedNum = Number(parsed.speedMult);
       const speedMult = VALID_SPEEDS.includes(speedNum) ? speedNum : 1;
-      return { themeMode, isPaused, speedMult };
+      return { weatherEnabled, themeMode, isPaused, speedMult };
     } catch {
       return defaults;
     }
@@ -213,6 +247,182 @@
     } catch {
       // ignore quota/private mode errors
     }
+  }
+
+  // ==================== Moon Phase & Open-Meteo Weather ====================
+  function getMoonPhaseInfo(dateObj = new Date()) {
+    const synodicMonth = 29.530588853;
+    const refNewMoonUtc = Date.UTC(2000, 0, 6, 18, 14, 0);
+    const diffDays = (dateObj.getTime() - refNewMoonUtc) / 86400000;
+    let phase = (diffDays % synodicMonth) / synodicMonth;
+    if (phase < 0) phase += 1;
+    const illum = (1 - Math.cos(2 * Math.PI * phase)) / 2;
+    const illumPct = Math.round(illum * 100);
+
+    let name = "보름달";
+    if (illum < 0.04) name = "삭";
+    else if (phase < 0.22) name = "초승달";
+    else if (phase < 0.28) name = "상현달";
+    else if (phase < 0.47) name = "차오르는 달";
+    else if (phase < 0.53) name = "보름달";
+    else if (phase < 0.72) name = "기우는 달";
+    else if (phase < 0.78) name = "하현달";
+    else name = "그믐달";
+
+    return { phase, illum, illumPct, name };
+  }
+
+  function mapWmoToCondition(code) {
+    const c = Number(code);
+    if (c === 0 || c === 1) return "clear";
+    if (c === 2) return "partly";
+    if (c === 3 || c === 45 || c === 48) return "cloudy";
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return "rain";
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return "snow";
+    if (c >= 95) return "thunder";
+    return "clear";
+  }
+
+  function normalizeCondition(cond) {
+    if (cond === "fog") return "cloudy";
+    return WEATHER_LABELS[cond] ? cond : "clear";
+  }
+
+  function updateWeatherStatusUi() {
+    if (!els.settingsWeatherStatus) return;
+    const moon = getMoonPhaseInfo(new Date());
+    const moonText = `오늘 달 위상: ${moon.name} (${moon.illumPct}%)`;
+    if (!state.settings.weatherEnabled) {
+      els.settingsWeatherStatus.textContent = `날씨 연동 꺼짐 · 기본 맑음 16°C · ${moonText}`;
+      return;
+    }
+    els.settingsWeatherStatus.textContent = `${state.weather.statusText} · ${moonText}`;
+  }
+
+  function readCachedWeather() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.weatherCache);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      if (Date.now() - Number(parsed.updatedAt || 0) >= WEATHER_CACHE_TTL_MS) {
+        return null;
+      }
+      const condition = normalizeCondition(parsed.condition);
+      const temp = Number.isFinite(Number(parsed.temp)) ? Math.round(Number(parsed.temp)) : 16;
+      return {
+        condition,
+        temp,
+        source: "live",
+        statusText: `실시간 · ${WEATHER_LABELS[condition]} ${temp}°C`,
+        updatedAt: Number(parsed.updatedAt),
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCachedWeather(condition, temp) {
+    try {
+      localStorage.setItem(
+        STORAGE_KEYS.weatherCache,
+        JSON.stringify({
+          condition: normalizeCondition(condition),
+          temp: Math.round(Number(temp)),
+          updatedAt: Date.now(),
+        })
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function setFallbackWeather(reasonLabel) {
+    state.weather = {
+      condition: "clear",
+      temp: 16,
+      source: "fallback",
+      statusText: `${reasonLabel} · 기본 맑음 16°C`,
+      updatedAt: Date.now(),
+    };
+    updateWeatherStatusUi();
+    if (state.stage === 1) {
+      rebuildWeatherLayers();
+    }
+  }
+
+  function fetchOpenMeteoWeather(forceRefresh = false) {
+    if (!state.settings.weatherEnabled) {
+      setFallbackWeather("연동 꺼짐");
+      return;
+    }
+
+    if (!forceRefresh) {
+      const cached = readCachedWeather();
+      if (cached) {
+        state.weather = cached;
+        updateWeatherStatusUi();
+        if (state.stage === 1) rebuildWeatherLayers();
+        return;
+      }
+    }
+
+    if (!navigator.geolocation) {
+      setFallbackWeather("위치 미지원");
+      return;
+    }
+
+    if (els.settingsWeatherStatus && forceRefresh) {
+      const moon = getMoonPhaseInfo(new Date());
+      els.settingsWeatherStatus.textContent = `내 위치 날씨 조회 중... · 오늘 달 위상: ${moon.name} (${moon.illumPct}%)`;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const lat = pos.coords.latitude.toFixed(4);
+          const lon = pos.coords.longitude.toFixed(4);
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`;
+          const controller = typeof AbortController === "function" ? new AbortController() : null;
+          const timer = controller ? setTimeout(() => controller.abort(), 6500) : null;
+          const res = await fetch(url, {
+            cache: "no-store",
+            signal: controller ? controller.signal : undefined,
+          });
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const cur = data?.current || {};
+          const condition = mapWmoToCondition(cur.weather_code);
+          const temp = Number.isFinite(Number(cur.temperature_2m))
+            ? Math.round(Number(cur.temperature_2m))
+            : 16;
+
+          writeCachedWeather(condition, temp);
+          state.weather = {
+            condition,
+            temp,
+            source: "live",
+            statusText: `실시간 · ${WEATHER_LABELS[condition]} ${temp}°C`,
+            updatedAt: Date.now(),
+          };
+          updateWeatherStatusUi();
+          if (state.stage === 1) rebuildWeatherLayers();
+        } catch {
+          setFallbackWeather("날씨 조회 실패");
+        }
+      },
+      (err) => {
+        const reason =
+          err && err.code === 1
+            ? "위치 권한 차단됨"
+            : err && err.code === 3
+              ? "위치 조회 시간 초과"
+              : "위치 확인 불가";
+        setFallbackWeather(reason);
+      },
+      { enableHighAccuracy: false, timeout: 6500, maximumAge: 600000 }
+    );
   }
 
   // ==================== Global Day / Dark Mode ====================
@@ -252,379 +462,1447 @@
         els.settingsThemeStatus.textContent = `다크 · ${modeLabel} 고정 / 기준 시각 ${hh}:${mm}`;
       }
     }
+
+    updateWeatherStatusUi();
   }
 
-  // ==================== Intro Vertical 2-Lane Highway ====================
-  const VEHICLE_TEMPLATES = {
-    boxTruck: {
-      aspect: 2.25,
-      svg: `
-        <svg class="vehicle-svg" viewBox="0 0 100 225" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon class="v-beam" points="16,12 2,-56 42,-56 32,12" />
-          <polygon class="v-beam" points="68,12 58,-56 98,-56 84,12" />
-          <!-- 사이드미러 및 지지대 -->
-          <path d="M16 32 H6 V42 H12" stroke="#111111" stroke-width="2.2" stroke-linejoin="miter" />
-          <path d="M84 32 H94 V42 H88" stroke="#111111" stroke-width="2.2" stroke-linejoin="miter" />
-          <!-- 운전석 캡 (곡선 범퍼 + 랩어라운드 앞유리) -->
-          <path class="v-body" d="M22 10 C32 4 68 4 78 10 C84 14 85 22 85 32 V56 H15 V32 C15 22 16 14 22 10 Z" stroke="#111111" stroke-width="2.6" />
-          <!-- 곡선 헤드라이트 하우징 + 내부 렌즈 -->
-          <path class="v-headlight-lens" d="M18 14 C21 10 28 8 33 9 L31 15 C26 15 21 16 18 19 Z" stroke="#111111" stroke-width="1.8" />
-          <path class="v-headlight-lens" d="M82 14 C79 10 72 8 67 9 L69 15 C74 15 79 16 82 19 Z" stroke="#111111" stroke-width="1.8" />
-          <!-- 보닛 주름선 -->
-          <path d="M34 12 C35 19 36 22 36 25" stroke="#111111" stroke-width="1.5" />
-          <path d="M66 12 C65 19 64 22 64 25" stroke="#111111" stroke-width="1.5" />
-          <!-- 랩어라운드 앞유리 + 와이퍼 -->
-          <path d="M20 26 C34 21 66 21 80 26 L77 39 C64 36 36 36 23 39 Z" stroke="#111111" stroke-width="2.1" />
-          <line x1="34" y1="25" x2="46" y2="31" stroke="#111111" stroke-width="1.5" />
-          <line x1="56" y1="25" x2="68" y2="31" stroke="#111111" stroke-width="1.5" />
-          <!-- 캡 루프 윤곽 -->
-          <path d="M24 44 C38 42 62 42 76 44 V53 H24 Z" stroke="#111111" stroke-width="1.5" />
-          <!-- 캡-적재함 연결부 -->
-          <rect x="34" y="56" width="32" height="7" fill="#111111" />
-          <!-- 박스 적재함 + 지붕 주름(리브) -->
-          <path class="v-body" d="M12 63 H88 V214 C88 218 85 220 80 220 H20 C15 220 12 218 12 214 Z" stroke="#111111" stroke-width="2.8" />
-          <line x1="20" y1="74" x2="80" y2="74" stroke="#111111" stroke-width="1.6" />
-          <line x1="20" y1="96" x2="80" y2="96" stroke="#111111" stroke-width="1.4" />
-          <line x1="20" y1="118" x2="80" y2="118" stroke="#111111" stroke-width="1.4" />
-          <line x1="20" y1="140" x2="80" y2="140" stroke="#111111" stroke-width="1.4" />
-          <line x1="20" y1="162" x2="80" y2="162" stroke="#111111" stroke-width="1.4" />
-          <line x1="20" y1="184" x2="80" y2="184" stroke="#111111" stroke-width="1.4" />
-          <line x1="20" y1="206" x2="80" y2="206" stroke="#111111" stroke-width="1.6" />
-          <line x1="17" y1="68" x2="17" y2="214" stroke="#111111" stroke-width="1.3" />
-          <line x1="83" y1="68" x2="83" y2="214" stroke="#111111" stroke-width="1.3" />
-          <!-- 후미등 -->
-          <rect class="v-taillight" x="16" y="215" width="16" height="5" stroke="#111111" stroke-width="1.6" />
-          <rect class="v-taillight" x="68" y="215" width="16" height="5" stroke="#111111" stroke-width="1.6" />
-        </svg>
-      `,
-    },
-    heavyCargoTruck: {
-      aspect: 2.85,
-      svg: `
-        <svg class="vehicle-svg" viewBox="0 0 100 285" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon class="v-beam" points="16,12 0,-64 42,-64 33,12" />
-          <polygon class="v-beam" points="67,12 58,-64 100,-64 84,12" />
-          <!-- 대형 트랙터 와이드 미러 -->
-          <path d="M15 30 H4 V44 H11" stroke="#111111" stroke-width="2.4" />
-          <path d="M85 30 H96 V44 H89" stroke="#111111" stroke-width="2.4" />
-          <!-- 트랙터 캡 -->
-          <path class="v-body" d="M21 10 C32 4 68 4 79 10 C85 15 86 24 86 35 V66 H14 V35 C14 24 15 15 21 10 Z" stroke="#111111" stroke-width="2.8" />
-          <path class="v-headlight-lens" d="M17 14 C21 10 27 8 33 9 L31 16 C25 16 20 17 17 20 Z" stroke="#111111" stroke-width="1.8" />
-          <path class="v-headlight-lens" d="M83 14 C79 10 73 8 67 9 L69 16 C75 16 80 17 83 20 Z" stroke="#111111" stroke-width="1.8" />
-          <!-- 그릴/보닛 주름선 -->
-          <path d="M35 10 V22 M50 9 V21 M65 10 V22" stroke="#111111" stroke-width="1.5" />
-          <!-- 랩어라운드 앞유리 + 와이퍼 -->
-          <path d="M19 25 C34 20 66 20 81 25 L78 40 C65 36 35 36 22 40 Z" stroke="#111111" stroke-width="2.2" />
-          <line x1="32" y1="24" x2="45" y2="32" stroke="#111111" stroke-width="1.6" />
-          <line x1="56" y1="24" x2="69" y2="32" stroke="#111111" stroke-width="1.6" />
-          <!-- 슬리퍼 캡 루프 에어디플렉터 -->
-          <path d="M24 46 C38 43 62 43 76 46 V61 H24 Z" stroke="#111111" stroke-width="1.7" />
-          <line x1="30" y1="53" x2="70" y2="53" stroke="#111111" stroke-width="1.3" />
-          <!-- 커플러 연결부 -->
-          <rect x="28" y="66" width="44" height="10" fill="#111111" />
-          <!-- 대형 컨테이너/트레일러 -->
-          <path class="v-body" d="M10 76 H90 V274 C90 278 87 280 82 280 H18 C13 280 10 278 10 274 Z" stroke="#111111" stroke-width="2.8" />
-          <rect x="16" y="83" width="68" height="189" stroke="#111111" stroke-width="1.6" />
-          <!-- 컨테이너 세로 패널 및 가로 리브 -->
-          <line x1="38" y1="83" x2="38" y2="272" stroke="#111111" stroke-width="1.3" />
-          <line x1="62" y1="83" x2="62" y2="272" stroke="#111111" stroke-width="1.3" />
-          <line x1="16" y1="115" x2="84" y2="115" stroke="#111111" stroke-width="1.4" />
-          <line x1="16" y1="147" x2="84" y2="147" stroke="#111111" stroke-width="1.4" />
-          <line x1="16" y1="179" x2="84" y2="179" stroke="#111111" stroke-width="1.4" />
-          <line x1="16" y1="211" x2="84" y2="211" stroke="#111111" stroke-width="1.4" />
-          <line x1="16" y1="243" x2="84" y2="243" stroke="#111111" stroke-width="1.4" />
-          <!-- 후미등 -->
-          <rect class="v-taillight" x="15" y="275" width="18" height="5" stroke="#111111" stroke-width="1.6" />
-          <rect class="v-taillight" x="67" y="275" width="18" height="5" stroke="#111111" stroke-width="1.6" />
-        </svg>
-      `,
-    },
-    deliveryTruck: {
-      aspect: 1.9,
-      svg: `
-        <svg class="vehicle-svg" viewBox="0 0 100 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon class="v-beam" points="18,12 4,-50 42,-50 34,12" />
-          <polygon class="v-beam" points="66,12 58,-50 96,-50 82,12" />
-          <!-- 사이드미러 -->
-          <path d="M18 34 H8 V43 H14" stroke="#111111" stroke-width="2.1" />
-          <path d="M82 34 H92 V43 H86" stroke="#111111" stroke-width="2.1" />
-          <!-- 컴팩트 배송 탑차 캡 -->
-          <path class="v-body" d="M24 10 C35 5 65 5 76 10 C82 14 83 22 83 32 V56 H17 V32 C17 22 18 14 24 10 Z" stroke="#111111" stroke-width="2.5" />
-          <path class="v-headlight-lens" d="M20 14 C23 11 29 9 34 10 L32 16 C27 16 23 17 20 20 Z" stroke="#111111" stroke-width="1.7" />
-          <path class="v-headlight-lens" d="M80 14 C77 11 71 9 66 10 L68 16 C73 16 77 17 80 20 Z" stroke="#111111" stroke-width="1.7" />
-          <!-- 랩어라운드 앞유리 + 와이퍼 -->
-          <path d="M22 26 C35 21 65 21 78 26 L75 39 C63 36 37 36 25 39 Z" stroke="#111111" stroke-width="2" />
-          <line x1="34" y1="25" x2="45" y2="31" stroke="#111111" stroke-width="1.4" />
-          <line x1="56" y1="25" x2="67" y2="31" stroke="#111111" stroke-width="1.4" />
-          <!-- 탑차 적재함 -->
-          <path class="v-body" d="M14 58 H86 V180 C86 184 83 186 78 186 H22 C17 186 14 184 14 180 Z" stroke="#111111" stroke-width="2.6" />
-          <path d="M21 65 H79 V179 H21 Z" stroke="#111111" stroke-width="1.5" />
-          <line x1="21" y1="90" x2="79" y2="90" stroke="#111111" stroke-width="1.4" />
-          <line x1="21" y1="116" x2="79" y2="116" stroke="#111111" stroke-width="1.4" />
-          <line x1="21" y1="142" x2="79" y2="142" stroke="#111111" stroke-width="1.4" />
-          <line x1="21" y1="168" x2="79" y2="168" stroke="#111111" stroke-width="1.4" />
-          <line x1="50" y1="65" x2="50" y2="179" stroke="#111111" stroke-width="1.2" />
-          <!-- 후미등 -->
-          <rect class="v-taillight" x="18" y="181" width="15" height="5" stroke="#111111" stroke-width="1.5" />
-          <rect class="v-taillight" x="67" y="181" width="15" height="5" stroke="#111111" stroke-width="1.5" />
-        </svg>
-      `,
-    },
-    sedan: {
-      aspect: 1.72,
-      svg: `
-        <svg class="vehicle-svg" viewBox="0 0 100 172" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon class="v-beam" points="19,14 5,-48 41,-48 34,14" />
-          <polygon class="v-beam" points="66,14 59,-48 95,-48 81,14" />
-          <!-- 사이드미러 및 지지대 -->
-          <path d="M16 56 L7 59 L9 65 L16 62" stroke="#111111" stroke-width="2" />
-          <path d="M84 56 L93 59 L91 65 L84 62" stroke="#111111" stroke-width="2" />
-          <!-- 유선형 승용차 차체 (베지어 곡선) -->
-          <path class="v-body" d="M26 10 C38 4 62 4 74 10 C83 15 86 30 85 52 L84 128 C84 148 80 160 72 165 C60 169 40 169 28 165 C20 160 16 148 16 128 L15 52 C14 30 17 15 26 10 Z" stroke="#111111" stroke-width="2.5" />
-          <!-- 곡선 헤드라이트 + 내부 렌즈 -->
-          <path class="v-headlight-lens" d="M20 17 C24 11 30 9 36 10 L33 17 C28 18 23 20 19 24 Z" stroke="#111111" stroke-width="1.7" />
-          <path class="v-headlight-lens" d="M80 17 C76 11 70 9 64 10 L67 17 C72 18 77 20 81 24 Z" stroke="#111111" stroke-width="1.7" />
-          <!-- 보닛 주름선 -->
-          <path d="M31 19 C33 32 34 42 32 50" stroke="#111111" stroke-width="1.4" />
-          <path d="M69 19 C67 32 66 42 68 50" stroke="#111111" stroke-width="1.4" />
-          <!-- 랩어라운드 앞유리 -->
-          <path d="M22 52 C35 45 65 45 78 52 L73 72 C61 68 39 68 27 72 Z" stroke="#111111" stroke-width="2.1" />
-          <!-- 루프 + B/C 필러 -->
-          <path d="M27 72 L26 116 L74 116 L73 72" stroke="#111111" stroke-width="1.8" />
-          <line x1="17" y1="90" x2="26" y2="90" stroke="#111111" stroke-width="1.7" />
-          <line x1="74" y1="90" x2="83" y2="90" stroke="#111111" stroke-width="1.7" />
-          <line x1="18" y1="116" x2="26" y2="112" stroke="#111111" stroke-width="1.7" />
-          <line x1="82" y1="116" x2="74" y2="112" stroke="#111111" stroke-width="1.7" />
-          <!-- 뒷유리 -->
-          <path d="M26 116 C39 120 61 120 74 116 L77 137 C64 142 36 142 23 137 Z" stroke="#111111" stroke-width="2" />
-          <!-- 트렁크 라인 & 후미등 -->
-          <path d="M24 152 C38 156 62 156 76 152" stroke="#111111" stroke-width="1.4" />
-          <path class="v-taillight" d="M21 158 C26 162 32 164 38 164 L36 159 C30 159 25 157 21 154 Z" stroke="#111111" stroke-width="1.6" />
-          <path class="v-taillight" d="M79 158 C74 162 68 164 62 164 L64 159 C70 159 75 157 79 154 Z" stroke="#111111" stroke-width="1.6" />
-        </svg>
-      `,
-    },
-    suvVan: {
-      aspect: 1.88,
-      svg: `
-        <svg class="vehicle-svg" viewBox="0 0 100 188" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon class="v-beam" points="17,13 3,-52 41,-52 33,13" />
-          <polygon class="v-beam" points="67,13 59,-52 97,-52 83,13" />
-          <!-- 사이드미러 및 지지대 -->
-          <path d="M15 48 L6 51 L8 58 L15 55" stroke="#111111" stroke-width="2.1" />
-          <path d="M85 48 L94 51 L92 58 L85 55" stroke="#111111" stroke-width="2.1" />
-          <!-- SUV/밴 차체 -->
-          <path class="v-body" d="M22 10 C34 4 66 4 78 10 C85 15 86 28 86 48 V168 C86 177 82 182 74 183 H26 C18 182 14 177 14 168 V48 C14 28 15 15 22 10 Z" stroke="#111111" stroke-width="2.6" />
-          <!-- 곡선 헤드라이트 + 내부 렌즈 -->
-          <path class="v-headlight-lens" d="M18 16 C22 11 28 9 34 10 L32 16 C26 17 22 19 18 22 Z" stroke="#111111" stroke-width="1.7" />
-          <path class="v-headlight-lens" d="M82 16 C78 11 72 9 66 10 L68 16 C74 17 78 19 82 22 Z" stroke="#111111" stroke-width="1.7" />
-          <!-- 보닛 주름선 -->
-          <path d="M30 16 C31 28 32 36 31 44" stroke="#111111" stroke-width="1.5" />
-          <path d="M70 16 C69 28 68 36 69 44" stroke="#111111" stroke-width="1.5" />
-          <!-- 랩어라운드 앞유리 -->
-          <path d="M20 46 C35 40 65 40 80 46 L76 66 C63 62 37 62 24 66 Z" stroke="#111111" stroke-width="2.1" />
-          <!-- 루프 랙 레일 + B/C 필러 -->
-          <path d="M24 66 V154 H76 V66" stroke="#111111" stroke-width="1.7" />
-          <line x1="30" y1="74" x2="30" y2="148" stroke="#111111" stroke-width="2" />
-          <line x1="70" y1="74" x2="70" y2="148" stroke="#111111" stroke-width="2" />
-          <line x1="30" y1="96" x2="70" y2="96" stroke="#111111" stroke-width="1.3" />
-          <line x1="30" y1="126" x2="70" y2="126" stroke="#111111" stroke-width="1.3" />
-          <line x1="15" y1="92" x2="24" y2="92" stroke="#111111" stroke-width="1.7" />
-          <line x1="76" y1="92" x2="85" y2="92" stroke="#111111" stroke-width="1.7" />
-          <line x1="15" y1="132" x2="24" y2="132" stroke="#111111" stroke-width="1.7" />
-          <line x1="76" y1="132" x2="85" y2="132" stroke="#111111" stroke-width="1.7" />
-          <!-- 뒷유리 -->
-          <path d="M23 154 H77 L80 171 C66 174 34 174 20 171 Z" stroke="#111111" stroke-width="2" />
-          <!-- 후미등 -->
-          <rect class="v-taillight" x="17" y="177" width="16" height="5" stroke="#111111" stroke-width="1.6" />
-          <rect class="v-taillight" x="67" y="177" width="16" height="5" stroke="#111111" stroke-width="1.6" />
-        </svg>
-      `,
-    },
-  };
+  // ==================== 1-Point Perspective Intro Scene ====================
+  const SVG_NS = "http://www.w3.org/2000/svg";
 
-  const LANE_CONFIGS = [
-    {
-      // 왼쪽 차선: 위 -> 아래 (+Y, 180deg)
-      dir: 1,
-      rotateDeg: 180,
-      baseSpeed: 54,
-      types: ["heavyCargoTruck", "sedan", "boxTruck", "suvVan", "deliveryTruck", "boxTruck"],
-    },
-    {
-      // 오른쪽 차선: 아래 -> 위 (-Y, 0deg)
-      dir: -1,
-      rotateDeg: 0,
-      baseSpeed: 64,
-      types: ["boxTruck", "suvVan", "heavyCargoTruck", "deliveryTruck", "sedan", "heavyCargoTruck"],
-    },
-  ];
+  function svgEl(tag, attrs = {}, textContent = "") {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, String(v));
+    }
+    if (textContent) node.textContent = textContent;
+    return node;
+  }
 
-  const highwayState = {
+  function pts(arr) {
+    return arr.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  }
+
+  const sceneState = {
     rafId: null,
-    lastTs: 0,
-    width: 0,
-    height: 0,
-    vehicles: [],
     resizeRafId: null,
+    lastTs: 0,
+    W: 0,
+    H: 0,
+    isMobile: false,
+    cx: 0,
+    vpY: 0,
+    focal: 1,
+    camH: 2.3,
+    zNear: 1.0,
+    zFar: 13.5,
+    gantryZ: 3.35,
+    roadHalfW: 2.25,
+    apronZNear: 2.35,
+    apronZFar: 5.55,
+    vehicles: [],
+    clouds: [],
+    precip: [],
+    sunGroup: null,
+    sunRaysEl: null,
+    sunAngle: 0,
+    sunSpinSpeed: 6,
+    lightningTimer: 2.4,
+    lightningFlash: 0,
   };
 
-  function drawHighwayLines(width, height) {
-    if (!els.highwaySvg || width <= 0 || height <= 0) return;
-    const svgNs = "http://www.w3.org/2000/svg";
-    els.highwaySvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    els.highwaySvg.innerHTML = "";
-
-    const addLine = (x1, y1, x2, y2, strokeWidth, dashArray = "") => {
-      const line = document.createElementNS(svgNs, "line");
-      line.setAttribute("x1", String(x1));
-      line.setAttribute("y1", String(y1));
-      line.setAttribute("x2", String(x2));
-      line.setAttribute("y2", String(y2));
-      line.setAttribute("stroke", "#111111");
-      line.setAttribute("stroke-width", String(strokeWidth));
-      if (dashArray) {
-        line.setAttribute("stroke-dasharray", dashArray);
-      }
-      els.highwaySvg.appendChild(line);
+  function projectWorld(wx, wy, wz) {
+    const z = Math.max(0.25, wz);
+    const s = sceneState.focal / z;
+    return {
+      x: sceneState.cx + wx * s,
+      y: sceneState.vpY + (sceneState.camH - wy) * s,
+      s,
     };
-
-    // 좌측 갓길 이중 실선
-    addLine(6, 0, 6, height, 2.4);
-    addLine(13, 0, 13, height, 2.4);
-    // 우측 갓길 이중 실선
-    addLine(width - 13, 0, width - 13, height, 2.4);
-    addLine(width - 6, 0, width - 6, height, 2.4);
-    // 중앙 단일 점선
-    addLine(width / 2, 0, width / 2, height, 2.8, "22 18");
   }
 
-  function applyVehicleTransforms() {
-    for (const v of highwayState.vehicles) {
-      v.el.style.transform = `translate3d(${v.x}px, ${v.y.toFixed(2)}px, 0) rotate(${v.rotateDeg}deg)`;
+  // 5종 4톤 평면 차량 SVG (로컬 좌표계: 원점 (0,0) = 차량 바닥 중심, 기준 폭 ~100)
+  function buildVehicleInnerSvg(type) {
+    switch (type) {
+      case "frontTruck":
+        return `
+          <!-- 타이어 -->
+          <rect x="-41" y="-14" width="13" height="14" fill="#111111" />
+          <rect x="28" y="-14" width="13" height="14" fill="#111111" />
+          <!-- 화물 박스 (상단) -->
+          <rect class="tone-surface" x="-44" y="-114" width="88" height="62" stroke="#111111" stroke-width="2.6" />
+          <rect class="tone-shade" x="-38" y="-108" width="76" height="50" stroke="#111111" stroke-width="1.5" />
+          <!-- 상단 냉동기 유닛 -->
+          <rect class="tone-deep" x="-22" y="-128" width="44" height="14" stroke="#111111" stroke-width="2.2" />
+          <line x1="-12" y1="-128" x2="-12" y2="-114" stroke="#111111" stroke-width="1.5" />
+          <line x1="0" y1="-128" x2="0" y2="-114" stroke="#111111" stroke-width="1.5" />
+          <line x1="12" y1="-128" x2="12" y2="-114" stroke="#111111" stroke-width="1.5" />
+          <!-- 사이드미러 -->
+          <path d="M-40 -52 H-52 V-36 H-44" stroke="#111111" stroke-width="2.4" fill="none" />
+          <path d="M40 -52 H52 V-36 H44" stroke="#111111" stroke-width="2.4" fill="none" />
+          <rect class="tone-deep" x="-54" y="-50" width="7" height="15" stroke="#111111" stroke-width="1.8" />
+          <rect class="tone-deep" x="47" y="-50" width="7" height="15" stroke="#111111" stroke-width="1.8" />
+          <!-- 운전석 캡 -->
+          <rect class="tone-surface" x="-40" y="-64" width="80" height="52" stroke="#111111" stroke-width="2.6" />
+          <!-- 앞유리 + 와이퍼 -->
+          <rect class="tone-window" x="-33" y="-58" width="66" height="23" stroke="#111111" stroke-width="2.1" />
+          <line x1="-22" y1="-35" x2="-8" y2="-45" stroke="#111111" stroke-width="1.8" />
+          <line x1="4" y1="-35" x2="18" y2="-45" stroke="#111111" stroke-width="1.8" />
+          <!-- 라디에이터 그릴 -->
+          <rect class="tone-shade" x="-24" y="-31" width="48" height="13" stroke="#111111" stroke-width="1.8" />
+          <line x1="-24" y1="-26" x2="24" y2="-26" stroke="#111111" stroke-width="1.4" />
+          <line x1="-24" y1="-22" x2="24" y2="-22" stroke="#111111" stroke-width="1.4" />
+          <!-- 범퍼 -->
+          <rect class="tone-deep" x="-43" y="-16" width="86" height="7" stroke="#111111" stroke-width="2.2" />
+          <!-- 헤드라이트 -->
+          <rect class="tone-window" x="-37" y="-29" width="10" height="9" stroke="#111111" stroke-width="1.8" />
+          <rect class="tone-window" x="27" y="-29" width="10" height="9" stroke="#111111" stroke-width="1.8" />
+          <rect class="dark-only" x="-36" y="-28" width="8" height="7" fill="#FFFBEB" />
+          <rect class="dark-only" x="28" y="-28" width="8" height="7" fill="#FFFBEB" />
+        `;
+      case "frontSedan":
+        return `
+          <!-- 타이어 -->
+          <rect x="-34" y="-12" width="11" height="12" fill="#111111" />
+          <rect x="23" y="-12" width="11" height="12" fill="#111111" />
+          <!-- 사이드미러 -->
+          <rect class="tone-deep" x="-42" y="-36" width="8" height="6" stroke="#111111" stroke-width="1.8" />
+          <rect class="tone-deep" x="34" y="-36" width="8" height="6" stroke="#111111" stroke-width="1.8" />
+          <!-- 캐빈 루프 -->
+          <polygon class="tone-shade" points="-26,-56 26,-56 34,-34 -34,-34" stroke="#111111" stroke-width="2.4" />
+          <!-- 앞유리 + 와이퍼 -->
+          <polygon class="tone-window" points="-22,-52 22,-52 28,-36 -28,-36" stroke="#111111" stroke-width="1.8" />
+          <line x1="-15" y1="-36" x2="-4" y2="-43" stroke="#111111" stroke-width="1.5" />
+          <line x1="3" y1="-36" x2="14" y2="-43" stroke="#111111" stroke-width="1.5" />
+          <!-- 본체 / 보닛 -->
+          <rect class="tone-surface" x="-37" y="-34" width="74" height="24" stroke="#111111" stroke-width="2.4" />
+          <!-- 그릴 -->
+          <rect class="tone-deep" x="-16" y="-24" width="32" height="9" stroke="#111111" stroke-width="1.6" />
+          <line x1="-16" y1="-19.5" x2="16" y2="-19.5" stroke="#111111" stroke-width="1.3" />
+          <!-- 헤드라이트 -->
+          <rect class="tone-window" x="-34" y="-26" width="13" height="7" stroke="#111111" stroke-width="1.7" />
+          <rect class="tone-window" x="21" y="-26" width="13" height="7" stroke="#111111" stroke-width="1.7" />
+          <rect class="dark-only" x="-33" y="-25" width="11" height="5" fill="#FFFBEB" />
+          <rect class="dark-only" x="22" y="-25" width="11" height="5" fill="#FFFBEB" />
+        `;
+      case "rearTruck":
+        return `
+          <!-- 타이어 -->
+          <rect x="-41" y="-14" width="13" height="14" fill="#111111" />
+          <rect x="28" y="-14" width="13" height="14" fill="#111111" />
+          <!-- 사이드미러 실루엣 -->
+          <rect class="tone-deep" x="-51" y="-88" width="7" height="14" stroke="#111111" stroke-width="1.8" />
+          <rect class="tone-deep" x="44" y="-88" width="7" height="14" stroke="#111111" stroke-width="1.8" />
+          <!-- 컨테이너 후면 -->
+          <rect class="tone-surface" x="-44" y="-114" width="88" height="98" stroke="#111111" stroke-width="2.6" />
+          <rect class="tone-shade" x="-39" y="-109" width="38" height="88" stroke="#111111" stroke-width="1.6" />
+          <rect class="tone-shade" x="1" y="-109" width="38" height="88" stroke="#111111" stroke-width="1.6" />
+          <!-- 컨테이너 잠금봉 (4개) -->
+          <line x1="-22" y1="-109" x2="-22" y2="-21" stroke="#111111" stroke-width="2" />
+          <line x1="-9" y1="-109" x2="-9" y2="-21" stroke="#111111" stroke-width="2" />
+          <line x1="9" y1="-109" x2="9" y2="-21" stroke="#111111" stroke-width="2" />
+          <line x1="22" y1="-109" x2="22" y2="-21" stroke="#111111" stroke-width="2" />
+          <!-- 하단 범퍼 / 언더런 바 -->
+          <rect class="tone-deep" x="-42" y="-18" width="84" height="8" stroke="#111111" stroke-width="2.2" />
+          <!-- 후미등 -->
+          <rect class="tone-deep" x="-39" y="-17" width="14" height="6" stroke="#111111" stroke-width="1.6" />
+          <rect class="tone-deep" x="25" y="-17" width="14" height="6" stroke="#111111" stroke-width="1.6" />
+          <rect class="dark-only" x="-38" y="-16" width="12" height="4" fill="#FB7185" />
+          <rect class="dark-only" x="26" y="-16" width="12" height="4" fill="#FB7185" />
+        `;
+      case "rearVan":
+        return `
+          <!-- 타이어 -->
+          <rect x="-36" y="-13" width="12" height="13" fill="#111111" />
+          <rect x="24" y="-13" width="12" height="13" fill="#111111" />
+          <!-- 사이드미러 -->
+          <rect class="tone-deep" x="-44" y="-58" width="7" height="9" stroke="#111111" stroke-width="1.8" />
+          <rect class="tone-deep" x="37" y="-58" width="7" height="9" stroke="#111111" stroke-width="1.8" />
+          <!-- 밴 후면 본체 -->
+          <rect class="tone-surface" x="-38" y="-76" width="76" height="65" stroke="#111111" stroke-width="2.5" />
+          <!-- 루프 랙 -->
+          <line x1="-28" y1="-76" x2="-28" y2="-82" stroke="#111111" stroke-width="2.2" />
+          <line x1="28" y1="-76" x2="28" y2="-82" stroke="#111111" stroke-width="2.2" />
+          <line x1="-30" y1="-82" x2="30" y2="-82" stroke="#111111" stroke-width="2.2" />
+          <!-- 뒷유리 -->
+          <rect class="tone-window" x="-31" y="-69" width="62" height="23" stroke="#111111" stroke-width="2" />
+          <!-- 번호판 & 도어 라인 -->
+          <rect class="tone-shade" x="-14" y="-36" width="28" height="11" stroke="#111111" stroke-width="1.6" />
+          <rect class="tone-deep" x="-38" y="-18" width="76" height="7" stroke="#111111" stroke-width="2" />
+          <!-- 후미등 -->
+          <rect class="tone-deep" x="-35" y="-41" width="9" height="18" stroke="#111111" stroke-width="1.6" />
+          <rect class="tone-deep" x="26" y="-41" width="9" height="18" stroke="#111111" stroke-width="1.6" />
+          <rect class="dark-only" x="-34" y="-40" width="7" height="16" fill="#FB7185" />
+          <rect class="dark-only" x="27" y="-40" width="7" height="16" fill="#FB7185" />
+        `;
+      case "rearSedan":
+      default:
+        return `
+          <!-- 타이어 -->
+          <rect x="-34" y="-12" width="11" height="12" fill="#111111" />
+          <rect x="23" y="-12" width="11" height="12" fill="#111111" />
+          <!-- 사이드미러 -->
+          <rect class="tone-deep" x="-42" y="-36" width="8" height="6" stroke="#111111" stroke-width="1.8" />
+          <rect class="tone-deep" x="34" y="-36" width="8" height="6" stroke="#111111" stroke-width="1.8" />
+          <!-- 루프 & 뒷유리 -->
+          <polygon class="tone-shade" points="-26,-55 26,-55 34,-34 -34,-34" stroke="#111111" stroke-width="2.4" />
+          <polygon class="tone-window" points="-22,-51 22,-51 28,-36 -28,-36" stroke="#111111" stroke-width="1.8" />
+          <!-- 트렁크 본체 -->
+          <rect class="tone-surface" x="-37" y="-34" width="74" height="24" stroke="#111111" stroke-width="2.4" />
+          <rect class="tone-shade" x="-12" y="-24" width="24" height="8" stroke="#111111" stroke-width="1.5" />
+          <!-- 후미등 -->
+          <rect class="tone-deep" x="-34" y="-28" width="14" height="7" stroke="#111111" stroke-width="1.6" />
+          <rect class="tone-deep" x="20" y="-28" width="14" height="7" stroke="#111111" stroke-width="1.6" />
+          <rect class="dark-only" x="-33" y="-27" width="12" height="5" fill="#FB7185" />
+          <rect class="dark-only" x="21" y="-27" width="12" height="5" fill="#FB7185" />
+        `;
     }
   }
 
-  function buildHighwayScene() {
-    if (!els.highwayWrapper || !els.highwaySvg || !els.vehicleLayer) return;
-    const width = els.highwayWrapper.clientWidth;
-    const height = els.highwayWrapper.clientHeight;
-    if (width <= 0 || height <= 0) return;
+  function renderCelestialLayer() {
+    if (!els.layerCelestial || !els.sceneDefs) return;
+    els.layerCelestial.innerHTML = "";
+    els.sceneDefs.innerHTML = "";
+    sceneState.sunGroup = null;
+    sceneState.sunRaysEl = null;
 
-    highwayState.width = width;
-    highwayState.height = height;
-    drawHighwayLines(width, height);
+    const { W, H, isMobile } = sceneState;
+    if (W <= 0 || H <= 0) return;
 
-    els.vehicleLayer.innerHTML = "";
-    highwayState.vehicles = [];
+    const cond = state.settings.weatherEnabled ? state.weather.condition : "clear";
+    const temp = state.settings.weatherEnabled ? state.weather.temp : 16;
+    const showBody = cond === "clear" || cond === "partly";
 
-    const innerLeft = 15;
-    const innerWidth = Math.max(80, width - 30);
-    const laneWidth = innerWidth / 2;
-    const vehWidth = Math.max(34, Math.min(82, Math.round(laneWidth * 0.56)));
-    const gap = Math.max(78, Math.round(vehWidth * 1.5));
+    const celestialX = isMobile ? W * 0.80 : W * 0.82;
+    const celestialY = isMobile ? H * 0.14 : H * 0.16;
 
-    LANE_CONFIGS.forEach((laneCfg, laneIdx) => {
-      const laneCenterX = innerLeft + laneWidth * (laneIdx + 0.5);
-      const x = Math.round(laneCenterX - vehWidth / 2);
-      let cursorY = laneIdx === 0 ? -40 : 30;
+    // --- 낮 천체: 기온 연동 4톤 해 (점선 없음) ---
+    if (showBody) {
+      const clampedTemp = Math.max(-5, Math.min(35, temp));
+      const tNorm = (clampedTemp + 5) / 40; // 0 (-5°C) ~ 1 (35°C)
+      const baseR = isMobile ? 16 : 22;
+      const sunR = baseR + tNorm * (isMobile ? 14 : 20);
+      const rayCount =
+        clampedTemp < 5 ? 8 : clampedTemp < 15 ? 10 : clampedTemp < 25 ? 12 : 16;
+      const rayLen = (isMobile ? 8 : 11) + tNorm * (isMobile ? 10 : 15);
+      sceneState.sunSpinSpeed = 4 + tNorm * 14;
 
-      laneCfg.types.forEach((typeKey) => {
-        const tpl = VEHICLE_TEMPLATES[typeKey];
-        if (!tpl) return;
-        const vehHeight = Math.round(vehWidth * tpl.aspect);
-        const div = document.createElement("div");
-        div.className = "vehicle-item";
-        div.style.width = `${vehWidth}px`;
-        div.style.height = `${vehHeight}px`;
-        div.innerHTML = tpl.svg;
-        els.vehicleLayer.appendChild(div);
-
-        highwayState.vehicles.push({
-          el: div,
-          laneIdx,
-          dir: laneCfg.dir,
-          rotateDeg: laneCfg.rotateDeg,
-          baseSpeed: laneCfg.baseSpeed,
-          x,
-          y: cursorY,
-          width: vehWidth,
-          height: vehHeight,
-          gap,
-        });
-        cursorY += vehHeight + gap;
+      const dayGroup = svgEl("g", { class: "day-only" });
+      const raysGroup = svgEl("g", {
+        transform: `translate(${celestialX.toFixed(1)}, ${celestialY.toFixed(1)})`,
       });
-    });
 
-    applyVehicleTransforms();
+      for (let i = 0; i < rayCount; i++) {
+        const ang = (i / rayCount) * Math.PI * 2;
+        const r1 = sunR + 5;
+        const r2 = sunR + 5 + rayLen;
+        raysGroup.appendChild(
+          svgEl("line", {
+            x1: (Math.cos(ang) * r1).toFixed(1),
+            y1: (Math.sin(ang) * r1).toFixed(1),
+            x2: (Math.cos(ang) * r2).toFixed(1),
+            y2: (Math.sin(ang) * r2).toFixed(1),
+            stroke: "#111111",
+            "stroke-width": i % 2 === 0 ? "2.4" : "1.7",
+          })
+        );
+      }
+      dayGroup.appendChild(raysGroup);
+
+      // 태양 디스크 (실선, 점선 없음)
+      dayGroup.appendChild(
+        svgEl("circle", {
+          cx: celestialX.toFixed(1),
+          cy: celestialY.toFixed(1),
+          r: sunR.toFixed(1),
+          class: "tone-surface",
+          stroke: "#111111",
+          "stroke-width": "2.4",
+        })
+      );
+      dayGroup.appendChild(
+        svgEl("circle", {
+          cx: celestialX.toFixed(1),
+          cy: celestialY.toFixed(1),
+          r: (sunR * 0.68).toFixed(1),
+          class: "tone-shade",
+          stroke: "#111111",
+          "stroke-width": "1.3",
+        })
+      );
+
+      els.layerCelestial.appendChild(dayGroup);
+      sceneState.sunGroup = dayGroup;
+      sceneState.sunRaysEl = raysGroup;
+    }
+
+    // --- 다크 천체: 실제 달 위상 + 4각 별 5개 (점선 없음) ---
+    const darkGroup = svgEl("g", { class: "dark-only" });
+
+    if (cond === "clear") {
+      const starCoords = isMobile
+        ? [
+            [0.52, 0.08, 5, "star-twinkle"],
+            [0.64, 0.19, 4, "star-twinkle-2"],
+            [0.88, 0.07, 4.5, "star-twinkle-3"],
+            [0.72, 0.09, 3.5, "star-twinkle"],
+            [0.91, 0.22, 4, "star-twinkle-2"],
+          ]
+        : [
+            [0.44, 0.10, 5.5, "star-twinkle"],
+            [0.57, 0.18, 4.5, "star-twinkle-2"],
+            [0.70, 0.09, 5, "star-twinkle-3"],
+            [0.90, 0.11, 4.5, "star-twinkle"],
+            [0.93, 0.24, 5, "star-twinkle-2"],
+          ];
+      for (const [fx, fy, sz, cls] of starCoords) {
+        const sx = W * fx;
+        const sy = H * fy;
+        const inner = sz * 0.28;
+        const d = `M ${sx} ${sy - sz} L ${sx + inner} ${sy - inner} L ${sx + sz} ${sy} L ${sx + inner} ${sy + inner} L ${sx} ${sy + sz} L ${sx - inner} ${sy + inner} L ${sx - sz} ${sy} L ${sx - inner} ${sy - inner} Z`;
+        darkGroup.appendChild(
+          svgEl("path", {
+            d,
+            fill: "#FFFBEB",
+            stroke: "#111111",
+            "stroke-width": "1.1",
+            class: cls,
+          })
+        );
+      }
+    }
+
+    if (showBody) {
+      const moon = getMoonPhaseInfo(new Date());
+      const moonR = isMobile ? 22 : 28;
+      const mx = celestialX;
+      const my = celestialY;
+
+      if (moon.illum < 0.04) {
+        // 삭: 점선 없는 얇은 실선 원만 은은하게 표시
+        darkGroup.appendChild(
+          svgEl("circle", {
+            cx: mx.toFixed(1),
+            cy: my.toFixed(1),
+            r: moonR.toFixed(1),
+            fill: "none",
+            stroke: "#111111",
+            "stroke-width": "1.5",
+            "stroke-opacity": "0.28",
+          })
+        );
+      } else {
+        const clipId = "moon-lit-clip";
+        const clipPath = svgEl("clipPath", { id: clipId });
+
+        // 달 위상 경로 생성 (waxing: 오른쪽 점등, waning: 왼쪽 점등)
+        const waxing = moon.phase <= 0.5;
+        const rx = Math.abs(Math.cos(2 * Math.PI * moon.phase)) * moonR;
+        const outerSweep = waxing ? 1 : 0;
+        let innerSweep;
+        if (waxing) {
+          innerSweep = moon.phase < 0.25 ? 0 : 1;
+        } else {
+          innerSweep = moon.phase < 0.75 ? 1 : 0;
+        }
+        const litPathD = [
+          `M ${mx.toFixed(1)} ${(my - moonR).toFixed(1)}`,
+          `A ${moonR} ${moonR} 0 0 ${outerSweep} ${mx.toFixed(1)} ${(my + moonR).toFixed(1)}`,
+          `A ${Math.max(0.5, rx).toFixed(2)} ${moonR} 0 0 ${innerSweep} ${mx.toFixed(1)} ${(my - moonR).toFixed(1)}`,
+          "Z",
+        ].join(" ");
+
+        clipPath.appendChild(svgEl("path", { d: litPathD }));
+        els.sceneDefs.appendChild(clipPath);
+
+        // 은은한 어두운 면 실선 윤곽 (점선 없음)
+        darkGroup.appendChild(
+          svgEl("circle", {
+            cx: mx.toFixed(1),
+            cy: my.toFixed(1),
+            r: moonR.toFixed(1),
+            fill: "none",
+            stroke: "#111111",
+            "stroke-width": "1.2",
+            "stroke-opacity": "0.22",
+          })
+        );
+
+        // 밝은 면 + 크레이터 음영 클리핑
+        const litGroup = svgEl("g", { "clip-path": `url(#${clipId})` });
+        litGroup.appendChild(
+          svgEl("circle", {
+            cx: mx.toFixed(1),
+            cy: my.toFixed(1),
+            r: moonR.toFixed(1),
+            class: "tone-surface",
+          })
+        );
+        // 크레이터 음영
+        litGroup.appendChild(
+          svgEl("circle", {
+            cx: (mx + moonR * 0.28).toFixed(1),
+            cy: (my - moonR * 0.22).toFixed(1),
+            r: (moonR * 0.19).toFixed(1),
+            class: "tone-shade",
+          })
+        );
+        litGroup.appendChild(
+          svgEl("circle", {
+            cx: (mx - moonR * 0.22).toFixed(1),
+            cy: (my + moonR * 0.25).toFixed(1),
+            r: (moonR * 0.15).toFixed(1),
+            class: "tone-shade",
+          })
+        );
+        litGroup.appendChild(
+          svgEl("circle", {
+            cx: (mx + moonR * 0.12).toFixed(1),
+            cy: (my + moonR * 0.34).toFixed(1),
+            r: (moonR * 0.10).toFixed(1),
+            class: "tone-shade",
+          })
+        );
+        darkGroup.appendChild(litGroup);
+
+        // 밝은 면 테두리 실선
+        darkGroup.appendChild(
+          svgEl("path", {
+            d: litPathD,
+            fill: "none",
+            stroke: "#111111",
+            "stroke-width": "2.2",
+          })
+        );
+      }
+    }
+
+    els.layerCelestial.appendChild(darkGroup);
+  }
+
+  function renderCloudsAndPrecip() {
+    if (!els.layerClouds || !els.layerPrecip || !els.layerLightning) return;
+    els.layerClouds.innerHTML = "";
+    els.layerPrecip.innerHTML = "";
+    els.layerLightning.innerHTML = "";
+    sceneState.clouds = [];
+    sceneState.precip = [];
+
+    const { W, H, isMobile } = sceneState;
+    if (W <= 0 || H <= 0) return;
+
+    const cond = state.settings.weatherEnabled ? state.weather.condition : "clear";
+
+    // 구름: partly / cloudy / rain / snow / thunder
+    if (cond !== "clear") {
+      const cloudCount = cond === "partly" ? 2 : cond === "cloudy" ? 4 : 5;
+      for (let i = 0; i < cloudCount; i++) {
+        const cw = (isMobile ? 96 : 145) + (i % 3) * 26;
+        const ch = Math.round(cw * 0.34);
+        const cx = ((i + 0.3) / cloudCount) * W;
+        const cy = H * (0.07 + (i % 3) * 0.065);
+        const speed = 7 + (i % 3) * 4;
+
+        const g = svgEl("g", { transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})` });
+        const d = `M 0 ${ch} H ${cw} V ${ch * 0.52} H ${cw * 0.82} V ${ch * 0.22} H ${cw * 0.56} V 0 H ${cw * 0.28} V ${ch * 0.32} H ${cw * 0.12} V ${ch * 0.55} H 0 Z`;
+        g.appendChild(
+          svgEl("path", {
+            d,
+            class: cond === "thunder" || cond === "rain" ? "tone-shade" : "tone-surface",
+            stroke: "#111111",
+            "stroke-width": "2",
+          })
+        );
+        g.appendChild(
+          svgEl("rect", {
+            x: "2",
+            y: (ch * 0.74).toFixed(1),
+            width: (cw - 4).toFixed(1),
+            height: (ch * 0.24).toFixed(1),
+            class: cond === "thunder" ? "tone-deep" : "tone-shade",
+          })
+        );
+        els.layerClouds.appendChild(g);
+        sceneState.clouds.push({ el: g, x: cx, y: cy, w: cw, speed });
+      }
+    }
+
+    // 비 / 천둥번개: 얇은 사선 빗줄기
+    if (cond === "rain" || cond === "thunder") {
+      const count = isMobile ? 24 : 34;
+      for (let i = 0; i < count; i++) {
+        const x = Math.random() * W;
+        const y = Math.random() * H;
+        const len = 14 + Math.random() * 14;
+        const speed = 360 + Math.random() * 160;
+        const line = svgEl("line", {
+          x1: x.toFixed(1),
+          y1: y.toFixed(1),
+          x2: (x - len * 0.22).toFixed(1),
+          y2: (y + len).toFixed(1),
+          stroke: "#111111",
+          "stroke-width": "1.3",
+          "stroke-opacity": "0.58",
+        });
+        els.layerPrecip.appendChild(line);
+        sceneState.precip.push({ type: "rain", el: line, x, y, len, speed });
+      }
+    }
+
+    // 눈: 천천히 흔들리는 4톤 원형 눈송이
+    if (cond === "snow") {
+      const count = isMobile ? 22 : 30;
+      for (let i = 0; i < count; i++) {
+        const x = Math.random() * W;
+        const y = Math.random() * H;
+        const r = 2.6 + Math.random() * 2.6;
+        const speed = 38 + Math.random() * 32;
+        const phase = Math.random() * Math.PI * 2;
+        const c = svgEl("circle", {
+          cx: x.toFixed(1),
+          cy: y.toFixed(1),
+          r: r.toFixed(1),
+          class: "tone-surface",
+          stroke: "#111111",
+          "stroke-width": "1.2",
+        });
+        els.layerPrecip.appendChild(c);
+        sceneState.precip.push({ type: "snow", el: c, x, y, r, speed, phase });
+      }
+    }
+  }
+
+  function rebuildWeatherLayers() {
+    renderCelestialLayer();
+    renderCloudsAndPrecip();
+  }
+
+  function renderRoadAndApron() {
+    if (!els.layerRoad) return;
+    els.layerRoad.innerHTML = "";
+    const { zNear, zFar, roadHalfW, apronZNear, apronZFar } = sceneState;
+
+    // 1. HUB 01 콘크리트 진입로(에이프런) — 도로 좌측 갓길과 연결 (차량 레이어 아래)
+    const hubRightX = -roadHalfW - 2.35;
+    const ap1 = projectWorld(hubRightX - 0.15, 0, apronZNear);
+    const ap2 = projectWorld(-roadHalfW - 0.18, 0, apronZNear);
+    const ap3 = projectWorld(-roadHalfW - 0.18, 0, apronZFar);
+    const ap4 = projectWorld(hubRightX - 0.15, 0, apronZFar);
+    els.layerRoad.appendChild(
+      svgEl("polygon", {
+        points: pts([ap1, ap2, ap3, ap4]),
+        class: "tone-shade",
+        stroke: "#111111",
+        "stroke-width": "2",
+      })
+    );
+
+    // 에이프런 점선 주차/베이 안내선
+    for (let i = 0; i < 3; i++) {
+      const zBay = apronZNear + 0.55 + i * 0.92;
+      const b1 = projectWorld(hubRightX + 0.12, 0, zBay);
+      const b2 = projectWorld(-roadHalfW - 0.42, 0, zBay);
+      els.layerRoad.appendChild(
+        svgEl("line", {
+          x1: b1.x.toFixed(1),
+          y1: b1.y.toFixed(1),
+          x2: b2.x.toFixed(1),
+          y2: b2.y.toFixed(1),
+          stroke: "#111111",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "7 6",
+          "stroke-opacity": "0.65",
+        })
+      );
+    }
+
+    // 2. 1점 투시 2차선 도로 사다리꼴 (지평선 가로선 없음!)
+    const shoulderW = roadHalfW + 0.24;
+    const rBL = projectWorld(-shoulderW, 0, zNear);
+    const rBR = projectWorld(shoulderW, 0, zNear);
+    const rTR = projectWorld(shoulderW, 0, zFar);
+    const rTL = projectWorld(-shoulderW, 0, zFar);
+
+    els.layerRoad.appendChild(
+      svgEl("polygon", {
+        points: pts([rBL, rBR, rTR, rTL]),
+        class: "tone-bg",
+        stroke: "#111111",
+        "stroke-width": "2.4",
+      })
+    );
+
+    // 안쪽 이중 실선 (좌/우)
+    const innerOffsets = [-roadHalfW, -roadHalfW + 0.13, roadHalfW - 0.13, roadHalfW];
+    for (const ox of innerOffsets) {
+      const p1 = projectWorld(ox, 0, zNear);
+      const p2 = projectWorld(ox, 0, zFar);
+      els.layerRoad.appendChild(
+        svgEl("line", {
+          x1: p1.x.toFixed(1),
+          y1: p1.y.toFixed(1),
+          x2: p2.x.toFixed(1),
+          y2: p2.y.toFixed(1),
+          stroke: "#111111",
+          "stroke-width": "1.8",
+        })
+      );
+    }
+
+    // 하단 진입 바
+    const barL = projectWorld(-shoulderW, 0, zNear);
+    const barR = projectWorld(shoulderW, 0, zNear);
+    els.layerRoad.appendChild(
+      svgEl("line", {
+        x1: barL.x.toFixed(1),
+        y1: barL.y.toFixed(1),
+        x2: barR.x.toFixed(1),
+        y2: barR.y.toFixed(1),
+        stroke: "#111111",
+        "stroke-width": "3",
+      })
+    );
+
+    // 중앙 4톤 점선 막대 8개
+    const dashCount = 8;
+    for (let i = 0; i < dashCount; i++) {
+      const t0 = i / dashCount;
+      const z0 = zNear * Math.pow(zFar / zNear, t0 + 0.02);
+      const z1 = zNear * Math.pow(zFar / zNear, t0 + 0.075);
+      const halfDash = 0.065;
+      const d1 = projectWorld(-halfDash, 0, z0);
+      const d2 = projectWorld(halfDash, 0, z0);
+      const d3 = projectWorld(halfDash, 0, z1);
+      const d4 = projectWorld(-halfDash, 0, z1);
+      els.layerRoad.appendChild(
+        svgEl("polygon", {
+          points: pts([d1, d2, d3, d4]),
+          class: "tone-surface",
+          stroke: "#111111",
+          "stroke-width": "1.5",
+        })
+      );
+    }
+  }
+
+  function renderHubCenter() {
+    if (!els.layerHub) return;
+    els.layerHub.innerHTML = "";
+
+    const { roadHalfW, apronZNear, apronZFar } = sceneState;
+    const xRight = -roadHalfW - 2.35;
+    const xLeft = xRight - 4.2;
+    const zNearH = apronZNear + 0.15;
+    const zFarH = apronZFar - 0.15;
+    const wallH = 2.05;
+    const parapetH = 2.25;
+
+    // 1. 바닥 그림자
+    const sh1 = projectWorld(xLeft - 0.5, 0, zNearH);
+    const sh2 = projectWorld(xRight + 0.55, 0, zNearH);
+    const sh3 = projectWorld(xRight + 0.55, 0, zFarH);
+    const sh4 = projectWorld(xLeft - 0.5, 0, zFarH);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([sh1, sh2, sh3, sh4]),
+        fill: "#111111",
+        "fill-opacity": "var(--shadow-opacity)",
+      })
+    );
+
+    // 2. 우측 도크 면 (도로 방향, 1점 투시로 소실점 수렴)
+    const rf1 = projectWorld(xRight, 0, zNearH);
+    const rf2 = projectWorld(xRight, 0, zFarH);
+    const rf3 = projectWorld(xRight, wallH, zFarH);
+    const rf4 = projectWorld(xRight, wallH, zNearH);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([rf1, rf2, rf3, rf4]),
+        class: "tone-shade",
+        stroke: "#111111",
+        "stroke-width": "2.4",
+      })
+    );
+
+    // 우측 3개 로딩 도크 셔터 + 다크 모드 에이프런 빛 번짐 (fill-opacity: 0.22)
+    const dockSpan = (zFarH - zNearH) / 3;
+    for (let i = 0; i < 3; i++) {
+      const dz1 = zNearH + i * dockSpan + 0.16;
+      const dz2 = zNearH + (i + 1) * dockSpan - 0.16;
+      const dH = 1.08;
+      const dp1 = projectWorld(xRight, 0, dz1);
+      const dp2 = projectWorld(xRight, 0, dz2);
+      const dp3 = projectWorld(xRight, dH, dz2);
+      const dp4 = projectWorld(xRight, dH, dz1);
+
+      // 다크 모드 빛 번짐 (fill-opacity="0.22"로 .dark-only opacity:1과 분리)
+      const lightGroup = svgEl("g", { class: "dark-only" });
+      const sp1 = projectWorld(xRight, 0, dz1);
+      const sp2 = projectWorld(xRight + 1.35, 0, dz1 - 0.08);
+      const sp3 = projectWorld(xRight + 1.35, 0, dz2 + 0.08);
+      const sp4 = projectWorld(xRight, 0, dz2);
+      lightGroup.appendChild(
+        svgEl("polygon", {
+          points: pts([sp1, sp2, sp3, sp4]),
+          fill: "#FFFBEB",
+          "fill-opacity": "0.22",
+        })
+      );
+      els.layerHub.appendChild(lightGroup);
+
+      // 셔터 본체
+      els.layerHub.appendChild(
+        svgEl("polygon", {
+          points: pts([dp1, dp2, dp3, dp4]),
+          class: "tone-deep",
+          stroke: "#111111",
+          "stroke-width": "1.8",
+        })
+      );
+      // 셔터 가로 슬랫
+      for (let s = 1; s <= 3; s++) {
+        const sy = (dH * s) / 4;
+        const sl1 = projectWorld(xRight, sy, dz1);
+        const sl2 = projectWorld(xRight, sy, dz2);
+        els.layerHub.appendChild(
+          svgEl("line", {
+            x1: sl1.x.toFixed(1),
+            y1: sl1.y.toFixed(1),
+            x2: sl2.x.toFixed(1),
+            y2: sl2.y.toFixed(1),
+            stroke: "#111111",
+            "stroke-width": "1.1",
+          })
+        );
+      }
+      // 다크 모드 도크 상단 조명 바
+      const lampL = projectWorld(xRight, dH + 0.06, dz1 + 0.08);
+      const lampR = projectWorld(xRight, dH + 0.06, dz2 - 0.08);
+      els.layerHub.appendChild(
+        svgEl("line", {
+          x1: lampL.x.toFixed(1),
+          y1: lampL.y.toFixed(1),
+          x2: lampR.x.toFixed(1),
+          y2: lampR.y.toFixed(1),
+          stroke: "#FFFBEB",
+          "stroke-width": "3",
+          class: "dark-only",
+        })
+      );
+    }
+
+    // 경사 캐노피 (로딩 도크 상부)
+    const cn1 = projectWorld(xRight, 1.38, zNearH + 0.06);
+    const cn2 = projectWorld(xRight, 1.38, zFarH - 0.06);
+    const cn3 = projectWorld(xRight + 0.62, 1.20, zFarH - 0.06);
+    const cn4 = projectWorld(xRight + 0.62, 1.20, zNearH + 0.06);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([cn1, cn2, cn3, cn4]),
+        class: "tone-surface",
+        stroke: "#111111",
+        "stroke-width": "2",
+      })
+    );
+
+    // 3. 지붕 + 파라펫 + 채광창 + 태양광 패널
+    const roof1 = projectWorld(xLeft, wallH, zNearH);
+    const roof2 = projectWorld(xRight, wallH, zNearH);
+    const roof3 = projectWorld(xRight, wallH, zFarH);
+    const roof4 = projectWorld(xLeft, wallH, zFarH);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([roof1, roof2, roof3, roof4]),
+        class: "tone-surface",
+        stroke: "#111111",
+        "stroke-width": "2.2",
+      })
+    );
+
+    // 지붕 채광창 2개
+    for (let i = 0; i < 2; i++) {
+      const sz1 = zNearH + 0.45 + i * 1.15;
+      const sz2 = sz1 + 0.72;
+      const sk1 = projectWorld(xRight - 1.55, wallH, sz1);
+      const sk2 = projectWorld(xRight - 0.45, wallH, sz1);
+      const sk3 = projectWorld(xRight - 0.45, wallH, sz2);
+      const sk4 = projectWorld(xRight - 1.55, wallH, sz2);
+      els.layerHub.appendChild(
+        svgEl("polygon", {
+          points: pts([sk1, sk2, sk3, sk4]),
+          class: "tone-window",
+          stroke: "#111111",
+          "stroke-width": "1.5",
+        })
+      );
+    }
+
+    // 태양광 패널 (좌측 지붕)
+    const sol1 = projectWorld(xLeft + 0.45, wallH, zNearH + 0.65);
+    const sol2 = projectWorld(xRight - 1.85, wallH, zNearH + 0.65);
+    const sol3 = projectWorld(xRight - 1.85, wallH, zFarH - 0.45);
+    const sol4 = projectWorld(xLeft + 0.45, wallH, zFarH - 0.45);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([sol1, sol2, sol3, sol4]),
+        class: "tone-deep",
+        stroke: "#111111",
+        "stroke-width": "1.5",
+      })
+    );
+
+    // 4. 정면 벽 (뷰어 정면)
+    const fw1 = projectWorld(xLeft, 0, zNearH);
+    const fw2 = projectWorld(xRight, 0, zNearH);
+    const fw3 = projectWorld(xRight, parapetH, zNearH);
+    const fw4 = projectWorld(xLeft, parapetH, zNearH);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([fw1, fw2, fw3, fw4]),
+        class: "tone-surface",
+        stroke: "#111111",
+        "stroke-width": "2.6",
+      })
+    );
+
+    // 파라펫 상단 띠
+    const pp1 = projectWorld(xLeft, wallH, zNearH);
+    const pp2 = projectWorld(xRight, wallH, zNearH);
+    els.layerHub.appendChild(
+      svgEl("line", {
+        x1: pp1.x.toFixed(1),
+        y1: pp1.y.toFixed(1),
+        x2: pp2.x.toFixed(1),
+        y2: pp2.y.toFixed(1),
+        stroke: "#111111",
+        "stroke-width": "1.8",
+      })
+    );
+
+    // 수평 사무실 창문 스트립
+    const win1 = projectWorld(xLeft + 0.45, 1.05, zNearH);
+    const win2 = projectWorld(xRight - 0.35, 1.05, zNearH);
+    const win3 = projectWorld(xRight - 0.35, 1.48, zNearH);
+    const win4 = projectWorld(xLeft + 0.45, 1.48, zNearH);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([win1, win2, win3, win4]),
+        class: "tone-window",
+        stroke: "#111111",
+        "stroke-width": "1.8",
+      })
+    );
+    // 창문 멀리언
+    for (let m = 1; m <= 3; m++) {
+      const mx = xLeft + 0.45 + ((xRight - 0.35 - (xLeft + 0.45)) * m) / 4;
+      const m1 = projectWorld(mx, 1.05, zNearH);
+      const m2 = projectWorld(mx, 1.48, zNearH);
+      els.layerHub.appendChild(
+        svgEl("line", {
+          x1: m1.x.toFixed(1),
+          y1: m1.y.toFixed(1),
+          x2: m2.x.toFixed(1),
+          y2: m2.y.toFixed(1),
+          stroke: "#111111",
+          "stroke-width": "1.4",
+        })
+      );
+    }
+
+    // 정면 출입문
+    const dr1 = projectWorld(xRight - 1.05, 0, zNearH);
+    const dr2 = projectWorld(xRight - 0.45, 0, zNearH);
+    const dr3 = projectWorld(xRight - 0.45, 0.72, zNearH);
+    const dr4 = projectWorld(xRight - 1.05, 0.72, zNearH);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([dr1, dr2, dr3, dr4]),
+        class: "tone-deep",
+        stroke: "#111111",
+        "stroke-width": "1.8",
+      })
+    );
+
+    // HUB 01 스텐실 텍스트
+    const hubTextPos = projectWorld(xRight - 1.35, 1.72, zNearH);
+    const hubFontSize = Math.max(11, Math.min(20, Math.round((fw2.x - fw1.x) * 0.11)));
+    els.layerHub.appendChild(
+      svgEl(
+        "text",
+        {
+          x: hubTextPos.x.toFixed(1),
+          y: hubTextPos.y.toFixed(1),
+          fill: "#111111",
+          "font-family": "ui-monospace, Consolas, monospace",
+          "font-size": hubFontSize,
+          "font-weight": "900",
+          "text-anchor": "middle",
+          "letter-spacing": "0.06em",
+        },
+        "HUB 01"
+      )
+    );
+
+    // 5. 옥상 코너 관제실 + 안테나 + 점멸 안전등 (#FB7185, 다크 모드)
+    const cxL = xRight - 1.55;
+    const cxR = xRight - 0.25;
+    const czN = zNearH + 0.12;
+    const czF = zNearH + 0.95;
+    const ctrlH = parapetH + 0.72;
+
+    // 관제실 우측 면
+    const cs1 = projectWorld(cxR, parapetH, czN);
+    const cs2 = projectWorld(cxR, parapetH, czF);
+    const cs3 = projectWorld(cxR, ctrlH, czF);
+    const cs4 = projectWorld(cxR, ctrlH, czN);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([cs1, cs2, cs3, cs4]),
+        class: "tone-shade",
+        stroke: "#111111",
+        "stroke-width": "2",
+      })
+    );
+
+    // 관제실 정면
+    const cf1 = projectWorld(cxL, parapetH, czN);
+    const cf2 = projectWorld(cxR, parapetH, czN);
+    const cf3 = projectWorld(cxR, ctrlH, czN);
+    const cf4 = projectWorld(cxL, ctrlH, czN);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([cf1, cf2, cf3, cf4]),
+        class: "tone-surface",
+        stroke: "#111111",
+        "stroke-width": "2.2",
+      })
+    );
+
+    // 관제실 창문
+    const cw1 = projectWorld(cxL + 0.16, parapetH + 0.22, czN);
+    const cw2 = projectWorld(cxR - 0.16, parapetH + 0.22, czN);
+    const cw3 = projectWorld(cxR - 0.16, ctrlH - 0.16, czN);
+    const cw4 = projectWorld(cxL + 0.16, ctrlH - 0.16, czN);
+    els.layerHub.appendChild(
+      svgEl("polygon", {
+        points: pts([cw1, cw2, cw3, cw4]),
+        class: "tone-window",
+        stroke: "#111111",
+        "stroke-width": "1.6",
+      })
+    );
+
+    // 안테나 마스트 & 안전등
+    const antBase = projectWorld(cxR - 0.32, ctrlH, czN + 0.15);
+    const antTop = projectWorld(cxR - 0.32, ctrlH + 0.68, czN + 0.15);
+    els.layerHub.appendChild(
+      svgEl("line", {
+        x1: antBase.x.toFixed(1),
+        y1: antBase.y.toFixed(1),
+        x2: antTop.x.toFixed(1),
+        y2: antTop.y.toFixed(1),
+        stroke: "#111111",
+        "stroke-width": "2",
+      })
+    );
+    els.layerHub.appendChild(
+      svgEl("circle", {
+        cx: antTop.x.toFixed(1),
+        cy: antTop.y.toFixed(1),
+        r: "3.2",
+        fill: "#111111",
+      })
+    );
+    els.layerHub.appendChild(
+      svgEl("circle", {
+        cx: antTop.x.toFixed(1),
+        cy: antTop.y.toFixed(1),
+        r: "4.6",
+        fill: "#FB7185",
+        stroke: "#111111",
+        "stroke-width": "1.2",
+        class: "dark-only beacon-blink",
+      })
+    );
+  }
+
+  function renderStreetlightsAndGantry() {
+    if (!els.layerFar || !els.layerNear || !els.layerGantry || !els.layerBeams) return;
+    els.layerGantry.innerHTML = "";
+    // Remove previous static streetlights & static beams (vehicles are appended separately)
+    els.layerFar.querySelectorAll(".static-prop").forEach((n) => n.remove());
+    els.layerNear.querySelectorAll(".static-prop").forEach((n) => n.remove());
+    els.layerBeams.querySelectorAll(".static-beam").forEach((n) => n.remove());
+
+    const { roadHalfW, gantryZ, apronZNear, apronZFar } = sceneState;
+    const poleX = roadHalfW + 0.42;
+    const poleH = 2.45;
+    const lampZList = [1.55, 2.55, 4.15, 6.2, 9.0];
+
+    for (const lz of lampZList) {
+      const targetLayer = lz > gantryZ ? els.layerFar : els.layerNear;
+      const sides = [-1, 1];
+      for (const side of sides) {
+        // HUB 01 진입로 구간과 겹치는 좌측 가로등 자동 생략
+        if (side === -1 && lz >= apronZNear - 0.2 && lz <= apronZFar + 0.25) {
+          continue;
+        }
+        const bx = side * poleX;
+        const armTipX = side * (roadHalfW - 0.32);
+        const pBase = projectWorld(bx, 0, lz);
+        const pTop = projectWorld(bx, poleH, lz);
+        const pArm = projectWorld(armTipX, poleH + 0.08, lz);
+        const sw = Math.max(1.2, Math.min(2.6, pBase.s * 0.018));
+
+        const g = svgEl("g", { class: "static-prop" });
+        g.appendChild(
+          svgEl("line", {
+            x1: pBase.x.toFixed(1),
+            y1: pBase.y.toFixed(1),
+            x2: pTop.x.toFixed(1),
+            y2: pTop.y.toFixed(1),
+            stroke: "#111111",
+            "stroke-width": sw.toFixed(1),
+          })
+        );
+        g.appendChild(
+          svgEl("line", {
+            x1: pTop.x.toFixed(1),
+            y1: pTop.y.toFixed(1),
+            x2: pArm.x.toFixed(1),
+            y2: pArm.y.toFixed(1),
+            stroke: "#111111",
+            "stroke-width": Math.max(1.1, sw * 0.85).toFixed(1),
+          })
+        );
+        // 가로등 헤드 + 다크 모드 점등
+        const lampR = Math.max(2.2, Math.min(4.8, pBase.s * 0.032));
+        g.appendChild(
+          svgEl("rect", {
+            x: (pArm.x - lampR * 1.4).toFixed(1),
+            y: (pArm.y - lampR * 0.6).toFixed(1),
+            width: (lampR * 2.8).toFixed(1),
+            height: (lampR * 1.2).toFixed(1),
+            fill: "#111111",
+          })
+        );
+        g.appendChild(
+          svgEl("circle", {
+            cx: pArm.x.toFixed(1),
+            cy: (pArm.y + lampR * 0.5).toFixed(1),
+            r: (lampR * 0.85).toFixed(1),
+            fill: "#FFFBEB",
+            class: "dark-only",
+          })
+        );
+        targetLayer.appendChild(g);
+
+        // 다크 모드 가로등 바닥 불빛 빔 (#FFFBEB, fill-opacity: 0.15)
+        const beamL = projectWorld(armTipX - 0.72, 0, lz);
+        const beamR = projectWorld(armTipX + 0.72, 0, lz);
+        const beamG = svgEl("g", { class: "dark-only static-beam" });
+        beamG.appendChild(
+          svgEl("polygon", {
+            points: pts([pArm, beamL, beamR]),
+            fill: "#FFFBEB",
+            "fill-opacity": "0.15",
+          })
+        );
+        els.layerBeams.appendChild(beamG);
+      }
+    }
+
+    // --- 고가 하이패스 갠트리 (트러스 구조 + 표지판 2개 + 다크 모드 신호등) ---
+    const gxL = -(roadHalfW + 0.52);
+    const gxR = roadHalfW + 0.52;
+    const gTop = 2.65;
+    const gBot = 2.18;
+
+    const lb1 = projectWorld(gxL, 0, gantryZ);
+    const lb2 = projectWorld(gxL + 0.16, 0, gantryZ);
+    const lt2 = projectWorld(gxL + 0.16, gTop, gantryZ);
+    const lt1 = projectWorld(gxL, gTop, gantryZ);
+
+    const rb1 = projectWorld(gxR - 0.16, 0, gantryZ);
+    const rb2 = projectWorld(gxR, 0, gantryZ);
+    const rt2 = projectWorld(gxR, gTop, gantryZ);
+    const rt1 = projectWorld(gxR - 0.16, gTop, gantryZ);
+
+    // 좌/우 기둥
+    els.layerGantry.appendChild(
+      svgEl("polygon", {
+        points: pts([lb1, lb2, lt2, lt1]),
+        class: "tone-shade",
+        stroke: "#111111",
+        "stroke-width": "2.2",
+      })
+    );
+    els.layerGantry.appendChild(
+      svgEl("polygon", {
+        points: pts([rb1, rb2, rt2, rt1]),
+        class: "tone-shade",
+        stroke: "#111111",
+        "stroke-width": "2.2",
+      })
+    );
+
+    // 상부 트러스 빔
+    const bBL = projectWorld(gxL, gBot, gantryZ);
+    const bBR = projectWorld(gxR, gBot, gantryZ);
+    const bTR = projectWorld(gxR, gTop, gantryZ);
+    const bTL = projectWorld(gxL, gTop, gantryZ);
+    els.layerGantry.appendChild(
+      svgEl("polygon", {
+        points: pts([bBL, bBR, bTR, bTL]),
+        class: "tone-surface",
+        stroke: "#111111",
+        "stroke-width": "2.2",
+      })
+    );
+
+    // 트러스 지그재그 대각선
+    const trussSteps = 10;
+    for (let i = 0; i < trussSteps; i++) {
+      const tx0 = gxL + ((gxR - gxL) * i) / trussSteps;
+      const tx1 = gxL + ((gxR - gxL) * (i + 1)) / trussSteps;
+      const pA = projectWorld(tx0, i % 2 === 0 ? gBot : gTop, gantryZ);
+      const pB = projectWorld(tx1, i % 2 === 0 ? gTop : gBot, gantryZ);
+      els.layerGantry.appendChild(
+        svgEl("line", {
+          x1: pA.x.toFixed(1),
+          y1: pA.y.toFixed(1),
+          x2: pB.x.toFixed(1),
+          y2: pB.y.toFixed(1),
+          stroke: "#111111",
+          "stroke-width": "1.3",
+        })
+      );
+    }
+
+    // 표지판 2개 + 다크 모드 신호등 (#4ADE80 / #FEF08A)
+    const signs = [
+      { x0: -1.85, x1: -0.25, label: "HUB 01", sigColor: "#4ADE80" },
+      { x0: 0.25, x1: 1.85, label: "HI-PASS", sigColor: "#FEF08A" },
+    ];
+    for (const s of signs) {
+      const sp1 = projectWorld(s.x0, gBot - 0.08, gantryZ);
+      const sp2 = projectWorld(s.x1, gBot - 0.08, gantryZ);
+      const sp3 = projectWorld(s.x1, gTop + 0.14, gantryZ);
+      const sp4 = projectWorld(s.x0, gTop + 0.14, gantryZ);
+      els.layerGantry.appendChild(
+        svgEl("polygon", {
+          points: pts([sp1, sp2, sp3, sp4]),
+          class: "tone-surface",
+          stroke: "#111111",
+          "stroke-width": "2",
+        })
+      );
+      const sc = projectWorld((s.x0 + s.x1) / 2, (gBot + gTop) / 2, gantryZ);
+      const fs = Math.max(8, Math.min(13, Math.round((sp2.x - sp1.x) * 0.17)));
+      els.layerGantry.appendChild(
+        svgEl(
+          "text",
+          {
+            x: sc.x.toFixed(1),
+            y: (sc.y + fs * 0.32).toFixed(1),
+            fill: "#111111",
+            "font-family": "ui-monospace, Consolas, monospace",
+            "font-size": fs,
+            "font-weight": "900",
+            "text-anchor": "middle",
+          },
+          s.label
+        )
+      );
+
+      // 하단 신호등
+      const sigPos = projectWorld((s.x0 + s.x1) / 2, gBot - 0.19, gantryZ);
+      els.layerGantry.appendChild(
+        svgEl("rect", {
+          x: (sigPos.x - 6).toFixed(1),
+          y: (sigPos.y - 4).toFixed(1),
+          width: "12",
+          height: "8",
+          fill: "#111111",
+        })
+      );
+      els.layerGantry.appendChild(
+        svgEl("circle", {
+          cx: sigPos.x.toFixed(1),
+          cy: sigPos.y.toFixed(1),
+          r: "2.8",
+          fill: s.sigColor,
+          class: "dark-only",
+        })
+      );
+    }
+  }
+
+  function initPerspectiveVehicles() {
+    // 기존 동적 차량/그림자/빔 제거
+    for (const v of sceneState.vehicles) {
+      v.el.remove();
+      v.shadowEl.remove();
+      if (v.beamEl) v.beamEl.remove();
+    }
+    sceneState.vehicles = [];
+
+    const laneSpecs = [
+      // 왼쪽 차선: 다가오는 차 3대 (z 감소)
+      { laneX: -1.12, dir: -1, speed: 1.55, type: "frontTruck", z: 2.2 },
+      { laneX: -1.12, dir: -1, speed: 1.55, type: "frontSedan", z: 6.2 },
+      { laneX: -1.12, dir: -1, speed: 1.55, type: "frontTruck", z: 10.4 },
+      // 오른쪽 차선: 멀어지는 차 3대 (z 증가)
+      { laneX: 1.12, dir: 1, speed: 1.72, type: "rearTruck", z: 1.6 },
+      { laneX: 1.12, dir: 1, speed: 1.72, type: "rearSedan", z: 5.4 },
+      { laneX: 1.12, dir: 1, speed: 1.72, type: "rearVan", z: 9.6 },
+    ];
+
+    for (const spec of laneSpecs) {
+      const g = svgEl("g", { class: "scene-vehicle" });
+      g.innerHTML = buildVehicleInnerSvg(spec.type);
+
+      const shadowEl = svgEl("polygon", {
+        fill: "#111111",
+        "fill-opacity": "var(--shadow-opacity)",
+      });
+      els.layerShadows.appendChild(shadowEl);
+
+      let beamEl = null;
+      if (spec.dir === -1) {
+        beamEl = svgEl("polygon", {
+          fill: "#FFFBEB",
+          "fill-opacity": "0.26",
+        });
+        els.layerBeams.appendChild(beamEl);
+      }
+
+      const targetLayer = spec.z > sceneState.gantryZ ? els.layerFar : els.layerNear;
+      targetLayer.appendChild(g);
+
+      sceneState.vehicles.push({
+        ...spec,
+        el: g,
+        shadowEl,
+        beamEl,
+        currentLayer: targetLayer,
+      });
+    }
+
+    updatePerspectiveVehicles(0);
+  }
+
+  function updatePerspectiveVehicles(dt) {
+    const { zNear, zFar, gantryZ } = sceneState;
+    const mult = state.settings.isPaused ? 0 : state.settings.speedMult;
+
+    for (const v of sceneState.vehicles) {
+      if (dt > 0 && mult > 0) {
+        // 원근 속도감 보정: 멀수록 z 변화 자연스럽게
+        v.z += v.dir * v.speed * mult * dt;
+        if (v.dir === -1 && v.z < zNear - 0.12) {
+          v.z = zFar;
+        } else if (v.dir === 1 && v.z > zFar) {
+          v.z = zNear - 0.05;
+        }
+      }
+
+      // 갠트리 기준 원거리/근거리 레이어 전환 (갠트리 밑 통과)
+      const desiredLayer = v.z > gantryZ ? els.layerFar : els.layerNear;
+      if (v.currentLayer !== desiredLayer && desiredLayer) {
+        desiredLayer.appendChild(v.el);
+        v.currentLayer = desiredLayer;
+      }
+
+      const p = projectWorld(v.laneX, 0, v.z);
+      const scale = p.s * 0.0145;
+      // 지평선 부근 차량 + 그림자 + 빔 동시 페이드아웃
+      const fadeSpan = 2.6;
+      const fade = Math.max(0, Math.min(1, (zFar - v.z) / fadeSpan));
+
+      v.el.setAttribute(
+        "transform",
+        `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) scale(${scale.toFixed(4)})`
+      );
+      v.el.style.opacity = fade.toFixed(3);
+
+      // 바닥 그림자 투영
+      const halfW = v.type.includes("Truck") ? 0.68 : 0.56;
+      const zFront = Math.max(0.35, v.z - 0.22);
+      const zBack = v.z + 0.55;
+      const s1 = projectWorld(v.laneX - halfW, 0, zFront);
+      const s2 = projectWorld(v.laneX + halfW, 0, zFront);
+      const s3 = projectWorld(v.laneX + halfW * 0.92, 0, zBack);
+      const s4 = projectWorld(v.laneX - halfW * 0.92, 0, zBack);
+      v.shadowEl.setAttribute("points", pts([s1, s2, s3, s4]));
+      v.shadowEl.style.opacity = fade.toFixed(3);
+
+      // 다가오는 차 전방 사다리꼴 헤드라이트 빔 (다크 모드)
+      if (v.beamEl) {
+        const bNearZ = Math.max(0.32, v.z - 1.35);
+        const b1 = projectWorld(v.laneX - halfW * 0.62, 0.05, v.z);
+        const b2 = projectWorld(v.laneX + halfW * 0.62, 0.05, v.z);
+        const b3 = projectWorld(v.laneX + halfW * 1.45, 0, bNearZ);
+        const b4 = projectWorld(v.laneX - halfW * 1.45, 0, bNearZ);
+        v.beamEl.setAttribute("points", pts([b1, b2, b3, b4]));
+        v.beamEl.style.opacity = fade.toFixed(3);
+      }
+    }
+
+    // 같은 레이어 내 z 내림차순 정렬 (가까운 차량이 앞에 그려짐)
+    const sortLayer = (layerEl) => {
+      const items = sceneState.vehicles
+        .filter((v) => v.currentLayer === layerEl)
+        .sort((a, b) => b.z - a.z);
+      for (const item of items) {
+        layerEl.appendChild(item.el);
+      }
+    };
+    if (els.layerFar) sortLayer(els.layerFar);
+    if (els.layerNear) sortLayer(els.layerNear);
+  }
+
+  function buildIntroScene() {
+    if (!els.stageIntro || !els.sceneSvg) return;
+    const W = els.stageIntro.clientWidth || window.innerWidth;
+    const H = els.stageIntro.clientHeight || window.innerHeight;
+    if (W <= 0 || H <= 0) return;
+
+    sceneState.W = W;
+    sceneState.H = H;
+    sceneState.isMobile = W <= 640;
+    sceneState.cx = sceneState.isMobile ? W * 0.62 : W * 0.64;
+    sceneState.vpY = sceneState.isMobile ? H * 0.34 : H * 0.36;
+    sceneState.camH = 2.35;
+    sceneState.focal = (H - sceneState.vpY) / sceneState.camH;
+    sceneState.roadHalfW = sceneState.isMobile ? 1.85 : 2.25;
+
+    els.sceneSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    renderCelestialLayer();
+    renderCloudsAndPrecip();
+    renderRoadAndApron();
+    renderStreetlightsAndGantry();
+    renderHubCenter();
+    initPerspectiveVehicles();
   }
 
   function stopHighwayAnimation() {
-    if (highwayState.rafId !== null) {
-      cancelAnimationFrame(highwayState.rafId);
-      highwayState.rafId = null;
+    if (sceneState.rafId !== null) {
+      cancelAnimationFrame(sceneState.rafId);
+      sceneState.rafId = null;
     }
-    highwayState.lastTs = 0;
+    sceneState.lastTs = 0;
   }
 
-  function tickHighway(ts) {
+  function tickIntroScene(ts) {
     if (state.stage !== 1) {
       stopHighwayAnimation();
       return;
     }
 
-    if (!highwayState.lastTs) {
-      highwayState.lastTs = ts;
+    if (!sceneState.lastTs) {
+      sceneState.lastTs = ts;
     }
-    const dt = Math.min(0.05, Math.max(0, (ts - highwayState.lastTs) / 1000));
-    highwayState.lastTs = ts;
+    const dt = Math.min(0.05, Math.max(0, (ts - sceneState.lastTs) / 1000));
+    sceneState.lastTs = ts;
 
-    if (!state.settings.isPaused && highwayState.vehicles.length > 0) {
-      const H = highwayState.height;
-      const mult = state.settings.speedMult;
+    // 차량 주행 업데이트
+    updatePerspectiveVehicles(dt);
 
-      for (const v of highwayState.vehicles) {
-        v.y += v.dir * v.baseSpeed * mult * dt;
+    // 태양 햇살 부드러운 회전
+    if (sceneState.sunRaysEl && !state.settings.isPaused) {
+      sceneState.sunAngle = (sceneState.sunAngle + sceneState.sunSpinSpeed * dt) % 360;
+      const cx = sceneState.isMobile ? sceneState.W * 0.80 : sceneState.W * 0.82;
+      const cy = sceneState.isMobile ? sceneState.H * 0.14 : sceneState.H * 0.16;
+      sceneState.sunRaysEl.setAttribute(
+        "transform",
+        `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${sceneState.sunAngle.toFixed(2)})`
+      );
+    }
+
+    // 구름 이동
+    if (sceneState.clouds.length > 0 && !state.settings.isPaused) {
+      for (const cl of sceneState.clouds) {
+        cl.x += cl.speed * dt;
+        if (cl.x > sceneState.W + 40) cl.x = -cl.w - 30;
+        cl.el.setAttribute("transform", `translate(${cl.x.toFixed(1)}, ${cl.y.toFixed(1)})`);
       }
+    }
 
-      // 화면 밖 차량을 같은 차선 끝 차량 뒤로 무한 루프 재배치
-      for (let laneIdx = 0; laneIdx < LANE_CONFIGS.length; laneIdx++) {
-        const laneVehicles = highwayState.vehicles.filter((v) => v.laneIdx === laneIdx);
-        const dir = LANE_CONFIGS[laneIdx].dir;
-        for (const v of laneVehicles) {
-          if (dir === 1 && v.y > H + 110) {
-            let minY = Infinity;
-            for (const other of laneVehicles) {
-              if (other !== v && other.y < minY) minY = other.y;
-            }
-            v.y = Math.min(-v.height - v.gap, minY - v.height - v.gap);
-          } else if (dir === -1 && v.y + v.height < -110) {
-            let maxBottom = -Infinity;
-            for (const other of laneVehicles) {
-              const bottom = other.y + other.height;
-              if (other !== v && bottom > maxBottom) maxBottom = bottom;
-            }
-            v.y = Math.max(H + v.gap, maxBottom + v.gap);
+    // 비 / 눈 애니메이션
+    if (sceneState.precip.length > 0 && !state.settings.isPaused) {
+      const { W, H } = sceneState;
+      for (const p of sceneState.precip) {
+        if (p.type === "rain") {
+          p.y += p.speed * dt;
+          p.x -= p.speed * 0.22 * dt;
+          if (p.y > H + 20) {
+            p.y = -20;
+            p.x = Math.random() * (W + 80);
           }
+          p.el.setAttribute("x1", p.x.toFixed(1));
+          p.el.setAttribute("y1", p.y.toFixed(1));
+          p.el.setAttribute("x2", (p.x - p.len * 0.22).toFixed(1));
+          p.el.setAttribute("y2", (p.y + p.len).toFixed(1));
+        } else if (p.type === "snow") {
+          p.phase += dt * 1.6;
+          p.y += p.speed * dt;
+          p.x += Math.sin(p.phase) * 18 * dt;
+          if (p.y > H + 12) {
+            p.y = -12;
+            p.x = Math.random() * W;
+          }
+          p.el.setAttribute("cx", p.x.toFixed(1));
+          p.el.setAttribute("cy", p.y.toFixed(1));
         }
       }
-
-      applyVehicleTransforms();
     }
 
-    highwayState.rafId = requestAnimationFrame(tickHighway);
+    // 천둥번개 간헐 번쩍임
+    const cond = state.settings.weatherEnabled ? state.weather.condition : "clear";
+    if (cond === "thunder" && els.layerLightning && !state.settings.isPaused) {
+      sceneState.lightningTimer -= dt;
+      if (sceneState.lightningTimer <= 0) {
+        sceneState.lightningTimer = 3.2 + Math.random() * 4.0;
+        sceneState.lightningFlash = 0.22;
+        const bx = sceneState.W * (0.42 + Math.random() * 0.42);
+        const by = sceneState.H * 0.14;
+        const bolt = svgEl("polyline", {
+          points: `${bx},${by} ${bx - 16},${by + 58} ${bx + 6},${by + 62} ${bx - 14},${by + 135}`,
+          fill: "none",
+          stroke: "#FFFBEB",
+          "stroke-width": "3.4",
+        });
+        const boltOutline = svgEl("polyline", {
+          points: `${bx},${by} ${bx - 16},${by + 58} ${bx + 6},${by + 62} ${bx - 14},${by + 135}`,
+          fill: "none",
+          stroke: "#111111",
+          "stroke-width": "6",
+        });
+        els.layerLightning.innerHTML = "";
+        els.layerLightning.appendChild(boltOutline);
+        els.layerLightning.appendChild(bolt);
+      } else if (sceneState.lightningFlash > 0) {
+        sceneState.lightningFlash -= dt;
+        if (sceneState.lightningFlash <= 0) {
+          els.layerLightning.innerHTML = "";
+        }
+      }
+    }
+
+    sceneState.rafId = requestAnimationFrame(tickIntroScene);
   }
 
   function startHighwayIfIntro() {
     if (state.stage !== 1) return;
-    if (!els.stageIntro || !els.highwayWrapper || !els.highwaySvg || !els.vehicleLayer) return;
+    if (!els.stageIntro || !els.sceneSvg) return;
 
     stopHighwayAnimation();
     requestAnimationFrame(() => {
       if (state.stage !== 1) return;
-      buildHighwayScene();
-      highwayState.lastTs = 0;
-      highwayState.rafId = requestAnimationFrame(tickHighway);
+      buildIntroScene();
+      sceneState.lastTs = 0;
+      sceneState.rafId = requestAnimationFrame(tickIntroScene);
     });
   }
 
@@ -1440,6 +2718,14 @@
   }
 
   function renderSettingsView() {
+    if (els.settingsWeatherGroup) {
+      els.settingsWeatherGroup.querySelectorAll("[data-weather-enabled]").forEach((btn) => {
+        const val = btn.dataset.weatherEnabled === "true";
+        const active = val === state.settings.weatherEnabled;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
     if (els.settingsThemeGroup) {
       els.settingsThemeGroup.querySelectorAll("[data-theme-mode]").forEach((btn) => {
         const active = btn.dataset.themeMode === state.settings.themeMode;
@@ -1656,6 +2942,30 @@
     }
 
     // 설정 화면 인터랙션
+    if (els.settingsWeatherGroup) {
+      els.settingsWeatherGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-weather-enabled]");
+        if (!btn) return;
+        state.settings.weatherEnabled = btn.dataset.weatherEnabled === "true";
+        saveSettings();
+        renderSettingsView();
+        if (state.settings.weatherEnabled) {
+          fetchOpenMeteoWeather(false);
+        } else {
+          setFallbackWeather("연동 꺼짐");
+        }
+      });
+    }
+    if (els.settingsWeatherRefreshBtn) {
+      els.settingsWeatherRefreshBtn.addEventListener("click", () => {
+        if (!state.settings.weatherEnabled) {
+          state.settings.weatherEnabled = true;
+          saveSettings();
+          renderSettingsView();
+        }
+        fetchOpenMeteoWeather(true);
+      });
+    }
     if (els.settingsThemeGroup) {
       els.settingsThemeGroup.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-theme-mode]");
@@ -1687,16 +2997,16 @@
       });
     }
 
-    // 창 크기 변경 시 인트로 도로·차량 안전 재계산
+    // 창 크기 변경 시 인트로 1점 투시 씬 안전 재계산
     window.addEventListener("resize", () => {
       if (state.stage !== 1) return;
-      if (highwayState.resizeRafId !== null) {
-        cancelAnimationFrame(highwayState.resizeRafId);
+      if (sceneState.resizeRafId !== null) {
+        cancelAnimationFrame(sceneState.resizeRafId);
       }
-      highwayState.resizeRafId = requestAnimationFrame(() => {
-        highwayState.resizeRafId = null;
+      sceneState.resizeRafId = requestAnimationFrame(() => {
+        sceneState.resizeRafId = null;
         if (state.stage === 1) {
-          buildHighwayScene();
+          buildIntroScene();
         }
       });
     });
@@ -1796,6 +3106,7 @@
     setInterval(() => applyTheme(), 30000);
     bindEvents();
     setStage(1);
+    fetchOpenMeteoWeather(false);
 
     try {
       const res = await fetch("./data/index.json", { cache: "no-cache" });
