@@ -11,6 +11,11 @@ on:
         required: false
         default: false
         type: boolean
+      backfill:
+        description: "기업 분석 정리 365일 백필 실행 (--backfill)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -52,6 +57,18 @@ jobs:
             python scripts/run_daily.py --force-speech
           else
             python scripts/run_daily.py
+          fi
+
+      - name: Collect company analysis archive & 4-period summaries
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: |
+          if [ "${{ github.event.inputs.backfill }}" = "true" ]; then
+            python scripts/collect_companies.py --backfill
+          else
+            python scripts/collect_companies.py
           fi
 
       - name: Commit and push if changed (rebase retry up to 3 times)

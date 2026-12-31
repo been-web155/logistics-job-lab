@@ -273,6 +273,70 @@
         <div id="speechBody" class="speech-body"></div>
         <div id="speechRefs" class="speech-refs" hidden></div>
       </section>
+
+      <!-- 독립 섹션: 기업 분석 정리 (1단계 목록 / 2단계 상세) -->
+      <section id="companyView" class="detail-view" hidden aria-label="기업 분석 정리">
+        <!-- 1단계: 세 기업 선택 화면 -->
+        <div id="companyListStage" class="company-stage">
+          <div class="section-topbar company-topbar">
+            <div class="section-title-group">
+              <h2 class="section-heading">기업 분석 정리</h2>
+            </div>
+            <div class="company-status-bar">
+              <span id="companyUpdatedAt" class="company-status-item">마지막 자동 업데이트: -</span>
+              <span class="speech-meta-sep" aria-hidden="true">|</span>
+              <span id="companyScheduleNote" class="company-status-item company-schedule-tag">매일 06:50 자동 갱신</span>
+            </div>
+          </div>
+
+          <div id="companyCardGrid" class="company-card-grid"></div>
+        </div>
+
+        <!-- 2단계: 기업 상세 (1개월 / 분기 / 반기 / 1년) -->
+        <div id="companyDetailStage" class="company-stage" hidden>
+          <div class="section-topbar company-detail-topbar">
+            <div class="company-detail-left">
+              <button type="button" id="companyBackBtn" class="flat-btn">← 기업 목록</button>
+              <h2 id="companyDetailTitle" class="section-heading">-</h2>
+            </div>
+            <nav id="companySwitchTabs" class="mini-tabs" aria-label="다른 기업으로 이동"></nav>
+          </div>
+
+          <div id="companyPeriodTabs" class="company-period-tabs" role="tablist" aria-label="기간 선택"></div>
+
+          <div class="company-panel">
+            <div class="company-panel-label">4개 기간 수집 건수 비교</div>
+            <div id="companyPeriodBars" class="company-period-bars"></div>
+          </div>
+
+          <div class="company-panel company-summary-panel">
+            <div class="company-panel-head">
+              <span id="companySummaryHeading" class="company-panel-label">핵심 동향 요약</span>
+              <span id="companySummaryBadge" class="company-summary-badge"></span>
+            </div>
+            <ul id="companySummaryLines" class="company-summary-lines"></ul>
+            <div id="companyCategorySummary" class="company-cat-summary"></div>
+          </div>
+
+          <div class="filter-panel company-filter-panel">
+            <div class="filter-row">
+              <span class="filter-label">분류</span>
+              <div id="companyCategoryChips" class="chip-group" role="group" aria-label="카테고리 필터"></div>
+            </div>
+          </div>
+
+          <div class="list-meta-bar">
+            <span id="companyArticleCount" class="result-count">총 0건</span>
+            <span id="companyDetailUpdated" class="updated-meta"></span>
+          </div>
+
+          <div id="companyArticleList" class="company-article-list"></div>
+
+          <div id="companyLoadMoreWrap" class="company-load-more-wrap" hidden>
+            <button type="button" id="companyLoadMoreBtn" class="flat-btn company-load-more-btn">더 보기</button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">

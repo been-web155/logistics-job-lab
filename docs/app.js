@@ -26,6 +26,23 @@
     { key: "naver_research", label: "증권사" },
   ];
 
+  const COMPANY_PERIOD_ORDER = ["1m", "3m", "6m", "1y"];
+  const COMPANY_PERIOD_LABELS = {
+    "1m": "1개월",
+    "3m": "분기",
+    "6m": "반기",
+    "1y": "1년",
+  };
+  const COMPANY_CATEGORIES = [
+    "전체",
+    "실적·재무",
+    "인프라·센터",
+    "기술·AI·자동화",
+    "서비스·영업",
+    "ESG·채용·기타",
+  ];
+  const COMPANY_PAGE_SIZE = 20;
+
   // 기존 북마크 데이터 호환 유지
   const STORAGE_KEYS = {
     read: "logistics_lab_read_ids",
@@ -35,15 +52,22 @@
   const state = {
     data: null,
     speech: null,
+    companiesData: null,
     showSpeechAnnotations: true,
     stage: 1, // 1: 인트로 | 2: 대기 | 3: 콘텐츠
     menuOpen: false,
-    view: "detail", // "detail" | "search" | "speech" (3단계 내 뷰)
+    view: "detail", // "detail" | "search" | "speech" | "company" (3단계 내 뷰)
+    lastNonSearchView: "detail",
     activeCategory: "A",
     sectorFilter: "전체",
     sourceFilter: "all",
     starredOnly: false,
     searchQuery: "",
+    companyStage: "list", // "list" | "detail"
+    activeCompanyName: null,
+    activeCompanyPeriod: "1m",
+    companyCategoryFilter: "전체",
+    companyVisibleCount: COMPANY_PAGE_SIZE,
     readIds: new Set(),
     starredIds: new Set(),
   };
@@ -89,6 +113,27 @@
     copySpeechBtn: document.getElementById("copySpeechBtn"),
     speechBody: document.getElementById("speechBody"),
     speechRefs: document.getElementById("speechRefs"),
+    companyView: document.getElementById("companyView"),
+    companyListStage: document.getElementById("companyListStage"),
+    companyUpdatedAt: document.getElementById("companyUpdatedAt"),
+    companyScheduleNote: document.getElementById("companyScheduleNote"),
+    companyCardGrid: document.getElementById("companyCardGrid"),
+    companyDetailStage: document.getElementById("companyDetailStage"),
+    companyBackBtn: document.getElementById("companyBackBtn"),
+    companyDetailTitle: document.getElementById("companyDetailTitle"),
+    companySwitchTabs: document.getElementById("companySwitchTabs"),
+    companyPeriodTabs: document.getElementById("companyPeriodTabs"),
+    companyPeriodBars: document.getElementById("companyPeriodBars"),
+    companySummaryHeading: document.getElementById("companySummaryHeading"),
+    companySummaryBadge: document.getElementById("companySummaryBadge"),
+    companySummaryLines: document.getElementById("companySummaryLines"),
+    companyCategorySummary: document.getElementById("companyCategorySummary"),
+    companyCategoryChips: document.getElementById("companyCategoryChips"),
+    companyArticleCount: document.getElementById("companyArticleCount"),
+    companyDetailUpdated: document.getElementById("companyDetailUpdated"),
+    companyArticleList: document.getElementById("companyArticleList"),
+    companyLoadMoreWrap: document.getElementById("companyLoadMoreWrap"),
+    companyLoadMoreBtn: document.getElementById("companyLoadMoreBtn"),
     footerCheckedAt: document.getElementById("footerCheckedAt"),
   };
 
@@ -263,7 +308,11 @@
         count: 0,
         last_updated_at: null,
       };
-      const isActive = state.stage === 3 && state.view !== "speech" && state.activeCategory === code;
+      const isActive =
+        state.stage === 3 &&
+        state.view !== "speech" &&
+        state.view !== "company" &&
+        state.activeCategory === code;
       const countText = `${Number(cat.count || 0)}건`;
       const updatedText = cat.last_updated_at
         ? ` · ${formatMonthDay(cat.last_updated_at)}`
@@ -286,6 +335,33 @@
         </button>
       `;
     }).join("");
+
+    const compList = state.companiesData?.companies || [];
+    const totalNewToday = compList.reduce(
+      (acc, c) => acc + Number(c.today_new_count || 0),
+      0
+    );
+    const compMeta = compList.length
+      ? `${compList.length}개 기업 · 오늘 신규 ${totalNewToday > 0 ? `+${totalNewToday}` : "0"}건`
+      : "매일 06:50 자동 갱신";
+    const isCompanyActive = state.stage === 3 && state.view === "company";
+
+    els.sideMenuNav.innerHTML += `
+      <div class="menu-divider" aria-hidden="true"></div>
+      <button
+        type="button"
+        class="menu-section-btn menu-standalone-btn ${isCompanyActive ? "active" : ""}"
+        data-menu-standalone="company"
+      >
+        <span class="menu-section-left">
+          <span class="menu-section-info">
+            <span class="menu-section-title">기업 분석 정리</span>
+            <span class="menu-section-meta">${escapeHtml(compMeta)}</span>
+          </span>
+        </span>
+        <span class="menu-section-arrow" aria-hidden="true">→</span>
+      </button>
+    `;
   }
 
   function buildMiniTabsHtml(activeCode) {
@@ -626,10 +702,242 @@
     }
   }
 
+  function renderCompanyListStage() {
+    const data = state.companiesData;
+    const companies = Array.isArray(data?.companies) ? data.companies : [];
+    els.companyUpdatedAt.textContent = `마지막 자동 업데이트: ${data?.updated_at || "-"}`;
+    els.companyScheduleNote.textContent = data?.schedule_note || "매일 06:50 자동 갱신";
+
+    if (companies.length === 0) {
+      els.companyCardGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">수집된 기업 분석 데이터가 없습니다. 매일 오전 06:50 자동 갱신 또는 수동 수집 후 표시됩니다.</div>`;
+      return;
+    }
+
+    els.companyCardGrid.innerHTML = companies
+      .map((comp) => {
+        const newCnt = Number(comp.today_new_count || 0);
+        const newBadgeText = newCnt > 0 ? `오늘 신규 +${newCnt}건` : "오늘 신규 0건";
+        const newBadgeCls = newCnt > 0 ? "has-new" : "no-new";
+        const cnt1m = Number(comp.counts?.["1m"] ?? comp.periods?.["1m"]?.count ?? 0);
+        const cnt1y = Number(comp.counts?.["1y"] ?? comp.periods?.["1y"]?.count ?? 0);
+        const latestStr = comp.latest_published_at
+          ? formatDotDate(comp.latest_published_at)
+          : "-";
+
+        return `
+          <button
+            type="button"
+            class="company-card"
+            data-company-name="${escapeHtml(comp.name)}"
+          >
+            <div class="company-card-head">
+              <h3 class="company-card-name">${escapeHtml(comp.name)}</h3>
+              <span class="company-new-badge ${newBadgeCls}">${escapeHtml(newBadgeText)}</span>
+            </div>
+            <div class="company-card-stats">
+              <div class="company-card-stat-row">
+                <span class="company-card-stat-label">수집 현황</span>
+                <span>1개월 ${cnt1m}건 / 1년 누적 ${cnt1y}건</span>
+              </div>
+              <div class="company-card-stat-row">
+                <span class="company-card-stat-label">최신 기사일</span>
+                <span>${escapeHtml(latestStr)}</span>
+              </div>
+            </div>
+            <div class="company-card-footer">상세 분석 보기 →</div>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function renderCompanyDetailStage() {
+    const data = state.companiesData;
+    const companies = Array.isArray(data?.companies) ? data.companies : [];
+    const comp =
+      companies.find((c) => c.name === state.activeCompanyName) || companies[0];
+
+    if (!comp) {
+      state.companyStage = "list";
+      renderCompanyView();
+      return;
+    }
+    state.activeCompanyName = comp.name;
+
+    els.companyDetailTitle.textContent = comp.name;
+    els.companySwitchTabs.innerHTML = companies
+      .filter((c) => c.name !== comp.name)
+      .map(
+        (other) => `
+          <button
+            type="button"
+            class="mini-tab"
+            data-switch-company="${escapeHtml(other.name)}"
+          >
+            ${escapeHtml(other.name)}
+          </button>
+        `
+      )
+      .join("");
+
+    const periodKey = COMPANY_PERIOD_ORDER.includes(state.activeCompanyPeriod)
+      ? state.activeCompanyPeriod
+      : "1m";
+    state.activeCompanyPeriod = periodKey;
+    const periodObj = comp.periods?.[periodKey] || {
+      label: COMPANY_PERIOD_LABELS[periodKey],
+      count: 0,
+      summary_lines: [],
+      category_counts: {},
+      articles: [],
+    };
+
+    // 4개 기간 탭
+    els.companyPeriodTabs.innerHTML = COMPANY_PERIOD_ORDER.map((pk) => {
+      const active = pk === periodKey ? "active" : "";
+      const cnt = Number(comp.counts?.[pk] ?? comp.periods?.[pk]?.count ?? 0);
+      return `
+        <button
+          type="button"
+          class="company-period-tab ${active}"
+          role="tab"
+          aria-selected="${pk === periodKey}"
+          data-company-period="${pk}"
+        >
+          <span>${escapeHtml(COMPANY_PERIOD_LABELS[pk])}</span>
+          <span class="company-period-tab-count">${cnt}</span>
+        </button>
+      `;
+    }).join("");
+
+    // 1. 4개 기간 수집 건수 비교 직각 막대
+    const maxCount = Math.max(
+      1,
+      ...COMPANY_PERIOD_ORDER.map((pk) =>
+        Number(comp.counts?.[pk] ?? comp.periods?.[pk]?.count ?? 0)
+      )
+    );
+    els.companyPeriodBars.innerHTML = COMPANY_PERIOD_ORDER.map((pk) => {
+      const cnt = Number(comp.counts?.[pk] ?? comp.periods?.[pk]?.count ?? 0);
+      const pct = cnt > 0 ? Math.max(4, Math.round((cnt / maxCount) * 100)) : 0;
+      const active = pk === periodKey ? "active" : "";
+      return `
+        <div class="company-bar-item ${active}">
+          <div class="company-bar-top">
+            <span>${escapeHtml(COMPANY_PERIOD_LABELS[pk])}</span>
+            <span class="company-bar-num">${cnt}건</span>
+          </div>
+          <div class="company-bar-track" aria-hidden="true">
+            <div class="company-bar-fill" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    // 2. 해당 기간 핵심 동향 요약 + 카테고리별 건수
+    els.companySummaryHeading.textContent = `${COMPANY_PERIOD_LABELS[periodKey]} 핵심 동향 요약`;
+    const srcLabel =
+      periodObj.summary_source === "gemini"
+        ? "AI 핵심 요약"
+        : periodObj.summary_source === "empty"
+          ? "수집 기사 없음"
+          : "카테고리·헤드라인 요약";
+    els.companySummaryBadge.textContent = srcLabel;
+
+    const summaryLines =
+      Array.isArray(periodObj.summary_lines) && periodObj.summary_lines.length > 0
+        ? periodObj.summary_lines
+        : ["해당 기간 수집된 기사가 없습니다."];
+    els.companySummaryLines.innerHTML = summaryLines
+      .map((line) => `<li>${escapeHtml(line)}</li>`)
+      .join("");
+
+    const catCounts = periodObj.category_counts || {};
+    els.companyCategorySummary.innerHTML = COMPANY_CATEGORIES.slice(1)
+      .map((cat) => {
+        const cnt = Number(catCounts[cat] || 0);
+        return `<span class="company-cat-pill"><span>${escapeHtml(cat)}</span><strong>${cnt}건</strong></span>`;
+      })
+      .join("");
+
+    // 3. 카테고리 필터 태그
+    els.companyCategoryChips.innerHTML = COMPANY_CATEGORIES.map((cat) => {
+      const active = state.companyCategoryFilter === cat ? "active" : "";
+      const cnt =
+        cat === "전체"
+          ? Number(periodObj.count || (periodObj.articles || []).length)
+          : Number(catCounts[cat] || 0);
+      return `<button type="button" class="chip ${active}" data-company-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${cnt})</button>`;
+    }).join("");
+
+    // 4. 최신순 기사 리스트 (기본 20건 + 더 보기)
+    const allPeriodArticles = Array.isArray(periodObj.articles) ? periodObj.articles : [];
+    const filtered =
+      state.companyCategoryFilter === "전체"
+        ? allPeriodArticles
+        : allPeriodArticles.filter((a) => a.category === state.companyCategoryFilter);
+
+    els.companyArticleCount.textContent = `총 ${filtered.length}건`;
+    els.companyDetailUpdated.textContent = data?.updated_at
+      ? `업데이트 ${data.updated_at}`
+      : "";
+
+    if (filtered.length === 0) {
+      els.companyArticleList.innerHTML = `<div class="empty-state" style="border:none;">해당 기간 수집된 기사가 없습니다</div>`;
+      els.companyLoadMoreWrap.hidden = true;
+      return;
+    }
+
+    const visible = filtered.slice(0, state.companyVisibleCount);
+    els.companyArticleList.innerHTML = visible
+      .map((art) => {
+        const href = safeUrl(art.url);
+        const titleEl = href
+          ? `<a class="company-article-link" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(art.title)}</a>`
+          : `<span class="company-article-link">${escapeHtml(art.title)}</span>`;
+        const newTag = art.is_new ? '<span class="new-badge">NEW</span>' : "";
+        return `
+          <div class="company-article-row">
+            <div class="company-article-meta">
+              <span class="company-article-date">${escapeHtml(art.published_at || "-")}</span>
+              <span class="dot-sep" aria-hidden="true">|</span>
+              <span class="company-article-source" title="${escapeHtml(art.source || "")}">${escapeHtml(art.source || "구글뉴스")}</span>
+              <span class="company-article-cat">${escapeHtml(art.category || "ESG·채용·기타")}</span>
+            </div>
+            <div class="company-article-title-wrap">
+              ${newTag}
+              ${titleEl}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const remaining = filtered.length - visible.length;
+    if (remaining > 0) {
+      els.companyLoadMoreWrap.hidden = false;
+      els.companyLoadMoreBtn.textContent = `더 보기 (남은 ${remaining}건)`;
+    } else {
+      els.companyLoadMoreWrap.hidden = true;
+    }
+  }
+
+  function renderCompanyView() {
+    const isDetail = state.companyStage === "detail" && Boolean(state.activeCompanyName);
+    els.companyListStage.hidden = isDetail;
+    els.companyDetailStage.hidden = !isDetail;
+    if (isDetail) {
+      renderCompanyDetailStage();
+    } else {
+      renderCompanyListStage();
+    }
+  }
+
   function syncContentViews() {
     els.detailView.hidden = state.view !== "detail";
     els.searchView.hidden = state.view !== "search";
     els.speechView.hidden = state.view !== "speech";
+    els.companyView.hidden = state.view !== "company";
 
     if (state.view === "detail") {
       renderMiniTabs();
@@ -639,6 +947,8 @@
       renderSearchView();
     } else if (state.view === "speech") {
       renderSpeechView();
+    } else if (state.view === "company") {
+      renderCompanyView();
     }
   }
 
@@ -651,15 +961,44 @@
 
     if (catCode === "E") {
       state.view = "speech";
+      state.lastNonSearchView = "speech";
     } else {
       state.activeCategory = catCode;
       state.sectorFilter = "전체";
       state.sourceFilter = "all";
       state.starredOnly = false;
       state.view = "detail";
+      state.lastNonSearchView = "detail";
     }
     setMenuOpen(false);
     setStage(3);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function openCompanySection() {
+    state.searchQuery = "";
+    els.searchInput.value = "";
+    els.searchClearBtn.hidden = true;
+    state.view = "company";
+    state.lastNonSearchView = "company";
+    state.companyStage = "list";
+    state.activeCompanyName = null;
+    state.activeCompanyPeriod = "1m";
+    state.companyCategoryFilter = "전체";
+    state.companyVisibleCount = COMPANY_PAGE_SIZE;
+    setMenuOpen(false);
+    setStage(3);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function openCompanyDetail(companyName) {
+    if (!companyName) return;
+    state.activeCompanyName = companyName;
+    state.companyStage = "detail";
+    state.activeCompanyPeriod = "1m";
+    state.companyCategoryFilter = "전체";
+    state.companyVisibleCount = COMPANY_PAGE_SIZE;
+    renderCompanyView();
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
@@ -700,12 +1039,63 @@
     els.menuCloseBtn.addEventListener("click", () => setMenuOpen(false));
     els.menuBackdrop.addEventListener("click", () => setMenuOpen(false));
 
-    // 메뉴 내 A/B/C/D 섹션 선택 -> 3단계 콘텐츠
+    // 메뉴 내 A/B/C/D/E 및 독립 '기업 분석 정리' 선택 -> 3단계 콘텐츠
     els.sideMenuNav.addEventListener("click", (e) => {
+      const standaloneBtn = e.target.closest(".menu-section-btn[data-menu-standalone]");
+      if (standaloneBtn && standaloneBtn.dataset.menuStandalone === "company") {
+        openCompanySection();
+        return;
+      }
       const btn = e.target.closest(".menu-section-btn[data-menu-category]");
       if (btn) {
         openSection(btn.dataset.menuCategory);
       }
+    });
+
+    // 기업 분석 정리 1단계 / 2단계 인터랙션
+    els.companyCardGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".company-card[data-company-name]");
+      if (card) {
+        openCompanyDetail(card.dataset.companyName);
+      }
+    });
+
+    els.companyBackBtn.addEventListener("click", () => {
+      state.companyStage = "list";
+      state.activeCompanyName = null;
+      renderCompanyView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+
+    els.companySwitchTabs.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-switch-company]");
+      if (tab) {
+        openCompanyDetail(tab.dataset.switchCompany);
+      }
+    });
+
+    els.companyPeriodTabs.addEventListener("click", (e) => {
+      const tab = e.target.closest(".company-period-tab[data-company-period]");
+      if (tab) {
+        state.activeCompanyPeriod = tab.dataset.companyPeriod;
+        state.companyCategoryFilter = "전체";
+        state.companyVisibleCount = COMPANY_PAGE_SIZE;
+        renderCompanyDetailStage();
+      }
+    });
+
+    els.companyCategoryChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip[data-company-cat]");
+      if (chip) {
+        state.companyCategoryFilter = chip.dataset.companyCat;
+        state.companyVisibleCount = COMPANY_PAGE_SIZE;
+        renderCompanyDetailStage();
+      }
+    });
+
+    els.companyLoadMoreBtn.addEventListener("click", () => {
+      state.companyVisibleCount += COMPANY_PAGE_SIZE;
+      renderCompanyDetailStage();
     });
 
     // 브랜드 / 대기 / 인트로 이동
@@ -778,7 +1168,7 @@
       state.searchQuery = els.searchInput.value;
       const hasQuery = state.searchQuery.trim().length > 0;
       els.searchClearBtn.hidden = !hasQuery;
-      state.view = hasQuery ? "search" : "detail";
+      state.view = hasQuery ? "search" : state.lastNonSearchView;
       syncContentViews();
     });
 
@@ -786,7 +1176,7 @@
       state.searchQuery = "";
       els.searchInput.value = "";
       els.searchClearBtn.hidden = true;
-      state.view = "detail";
+      state.view = state.lastNonSearchView;
       syncContentViews();
       els.searchInput.focus();
     });
@@ -795,7 +1185,7 @@
       state.searchQuery = "";
       els.searchInput.value = "";
       els.searchClearBtn.hidden = true;
-      state.view = "detail";
+      state.view = state.lastNonSearchView;
       syncContentViews();
     });
   }
@@ -822,6 +1212,16 @@
         }
       } catch {
         state.speech = null;
+      }
+
+      // 기업 분석 정리 데이터 로드 (아직 생성 전이면 null 유지)
+      try {
+        const compRes = await fetch("./data/companies.json", { cache: "no-cache" });
+        if (compRes.ok) {
+          state.companiesData = await compRes.json();
+        }
+      } catch {
+        state.companiesData = null;
       }
 
       renderSideMenu();
