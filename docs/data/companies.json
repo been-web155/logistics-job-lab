@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 18:15 KST",
+  "updated_at": "2026-12-31 18:21 KST",
   "schedule_note": "매일 06:50 자동 갱신",
   "categories": [
     "실적·재무",
@@ -3358,7 +3358,7 @@
         "1m": 75,
         "3m": 142,
         "6m": 244,
-        "1y": 455
+        "1y": 457
       },
       "periods": {
         "1m": {
@@ -7115,9 +7115,9 @@
         "1y": {
           "label": "1년",
           "days": 365,
-          "count": 455,
+          "count": 457,
           "summary_lines": [
-            "최근 1년 기준 CJ대한통운 관련 실제 수집 기사는 총 455건이며, 서비스·영업 157건, ESG·채용·기타 128건, 기술·AI·자동화 64건 순으로 비중이 높습니다.",
+            "최근 1년 기준 CJ대한통운 관련 실제 수집 기사는 총 457건이며, 서비스·영업 157건, ESG·채용·기타 129건, 기술·AI·자동화 65건 순으로 비중이 높습니다.",
             "[ESG·채용·기타] 신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시 (CEO저널, 2026-12-31)",
             "[실적·재무] [THE COMPASS] ‘FCF 적자’에 배당 바꾼 CJ대한통운…투자·환원 병행 시험대 (한국금융신문, 2026-12-30)",
             "[서비스·영업] CJ대한통운, 본사 이전으로 경영 효율화…계열사 협력 강화 (글로벌이코노믹, 2026-12-30)"
@@ -7126,9 +7126,9 @@
           "category_counts": {
             "실적·재무": 58,
             "인프라·센터": 48,
-            "기술·AI·자동화": 64,
+            "기술·AI·자동화": 65,
             "서비스·영업": 157,
-            "ESG·채용·기타": 128
+            "ESG·채용·기타": 129
           },
           "articles": [
             {
@@ -10524,6 +10524,22 @@
               "is_new": false
             },
             {
+              "title": "CJ대한통운, 코엑스와 함께 AI 기반 전시화물 물류서비스 ‘엑스박스’ 출시",
+              "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPQjh1cmg0dUFTSGt4VGRrMHhPaHFxVV9UYWI2eTRhLWNLcVVRaDEyQklYb0g3cDY1ZTB2TUJCdGVNbnlFdjQ2em9MajNmUllvVHZJSWlzdGpPaDJoMGlCbEpNSkZyckVnSlFKTXR2YVVRdHhyOWFLREo4ZEE1dlpkMDhlb1HSAZgBQVVfeXFMTWNEcmx5VEszMjd5d3hnTkppOXpHY1Fvdm1TRkRDbmxQOTA4X0FNZzNJU1NfWDAtT29uMk5ZdG00T091QU9Lakkwb28zNW1iOU1NYWZqMWpoWGRIR2tGdUo5U1lKRFRxU0hVRWo4WTZOVE5nd25wZW8wODNEcG5OTlhJSWlJM3hMNVliVTRxTV9Id3NPaDByN0k?oc=5",
+              "source": "Chosunbiz",
+              "published_at": "2026-01-21",
+              "category": "기술·AI·자동화",
+              "is_new": false
+            },
+            {
+              "title": "CJ대한통운, 리비아와 4조원 소송전 시작",
+              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAtMm40TW1BQ1NOenljazBpT3prdGYwRjN0VVRES0tlZ2dlZVhicTI3UVItR2NWcHQwQ2k1a0E3MWFoRVJhNG9yRHB3M2E2RWFzNHNIX3Z4MlpzMTRYNmg5WVpvTzVvcmhoTEpYV1M0U3fSAXRBVV95cUxQX1B6VG82X0JsTGtIU1UxZWI1SjQ2azRRYUVJbUJyQXpVZ1FFcGxmeWJLNG9GNm45Qm5wSnd0OTJsY1lsX0JmMDYwcnlQOTBrTTd6SDVsRW5VSXFNNjBUdmRjR0RBYWNHVEN6MEhVWDRvNFZrMQ?oc=5",
+              "source": "주간한국",
+              "published_at": "2026-01-21",
+              "category": "ESG·채용·기타",
+              "is_new": false
+            },
+            {
               "title": "CJ대한통운, 쿠팡 사태 반사이익 업고 공모채 '출격'",
               "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE15aHFkUDg1ZEZwb3ByS1U2UDJKeF8xaUVFRjlUM0ZvaTVJQW85dy1kalM3RHY1bk1HSlRBRUJqdFlXcXFDZldoNTBzdjhOWlJTRWRPaFB2SEhseDVqQWRTeERHQ0pPOFVEOFlv?oc=5",
               "source": "넘버스",
@@ -10780,25 +10796,24 @@
       "today_new_count": 0,
       "latest_published_at": "2026-12-06",
       "counts": {
-        "1m": 2,
-        "3m": 2,
-        "6m": 8,
-        "1y": 36
+        "1m": 1,
+        "3m": 1,
+        "6m": 3,
+        "1y": 23
       },
       "periods": {
         "1m": {
           "label": "1개월",
           "days": 30,
-          "count": 2,
+          "count": 1,
           "summary_lines": [
-            "최근 1개월 기준 BGF로지스 관련 실제 수집 기사는 총 2건이며, 인프라·센터 2건 순으로 비중이 높습니다.",
-            "[인프라·센터] BGF리테일, BGF로지스에 물류센터 자산 160억원 양도 (비건뉴스, 2026-12-06)",
-            "[인프라·센터] BGF리테일, 물류센터 자산 계열사에 넘기고 재임차...운영 효율화 시험대 (팝콘뉴스, 2026-12-04)"
+            "최근 1개월 기준 BGF로지스 관련 실제 수집 기사는 총 1건이며, 인프라·센터 1건 순으로 비중이 높습니다.",
+            "[인프라·센터] BGF리테일, BGF로지스에 물류센터 자산 160억원 양도 (비건뉴스, 2026-12-06)"
           ],
           "summary_source": "fallback",
           "category_counts": {
             "실적·재무": 0,
-            "인프라·센터": 2,
+            "인프라·센터": 1,
             "기술·AI·자동화": 0,
             "서비스·영업": 0,
             "ESG·채용·기타": 0
@@ -10809,14 +10824,6 @@
               "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5BVDA0ZTRaelB3UTVZZ3EtWU9hS2I3WHI0NHd4UFR6UHdsWVBCSzRaMW8zX0hLUUl0dG5odGphTnFXa01ySXhvVWJPdXFZaEZIUGVKMXJUeFNNcmlUdHZHR1RQVExJQQ?oc=5",
               "source": "비건뉴스",
               "published_at": "2026-12-06",
-              "category": "인프라·센터",
-              "is_new": false
-            },
-            {
-              "title": "BGF리테일, 물류센터 자산 계열사에 넘기고 재임차...운영 효율화 시험대",
-              "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBRdTVUNGFaX1p2ZV96c2RjVWFzVDhsTmpYU1pVUFRRbGFZOGdEVEx0MHlSdnJTTGRBdTVTVGV2STFGUVM2alhlT0ZvSUU2djhKR1Q0Z0J0S3FFSVFGMnRHbGthc0Q5LXBsMDhRQVRB0gFyQVVfeXFMTVZoaXM1ZjF4QVU5X050UVNNSF9lcWVPcXFpWHRMSkdWNEFsRFliSGxXQjJjQ3U1dWtVVXo5RlVDUkpLQW1qem9uMnFvVVNrd1pHOTIwSUVWTGJycEZVV2FhU1J1RXQ4MTZBcWZnblA2ZWlR?oc=5",
-              "source": "팝콘뉴스",
-              "published_at": "2026-12-04",
               "category": "인프라·센터",
               "is_new": false
             }
@@ -10825,16 +10832,15 @@
         "3m": {
           "label": "분기",
           "days": 90,
-          "count": 2,
+          "count": 1,
           "summary_lines": [
-            "최근 분기 기준 BGF로지스 관련 실제 수집 기사는 총 2건이며, 인프라·센터 2건 순으로 비중이 높습니다.",
-            "[인프라·센터] BGF리테일, BGF로지스에 물류센터 자산 160억원 양도 (비건뉴스, 2026-12-06)",
-            "[인프라·센터] BGF리테일, 물류센터 자산 계열사에 넘기고 재임차...운영 효율화 시험대 (팝콘뉴스, 2026-12-04)"
+            "최근 분기 기준 BGF로지스 관련 실제 수집 기사는 총 1건이며, 인프라·센터 1건 순으로 비중이 높습니다.",
+            "[인프라·센터] BGF리테일, BGF로지스에 물류센터 자산 160억원 양도 (비건뉴스, 2026-12-06)"
           ],
           "summary_source": "fallback",
           "category_counts": {
             "실적·재무": 0,
-            "인프라·센터": 2,
+            "인프라·센터": 1,
             "기술·AI·자동화": 0,
             "서비스·영업": 0,
             "ESG·채용·기타": 0
@@ -10847,33 +10853,25 @@
               "published_at": "2026-12-06",
               "category": "인프라·센터",
               "is_new": false
-            },
-            {
-              "title": "BGF리테일, 물류센터 자산 계열사에 넘기고 재임차...운영 효율화 시험대",
-              "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBRdTVUNGFaX1p2ZV96c2RjVWFzVDhsTmpYU1pVUFRRbGFZOGdEVEx0MHlSdnJTTGRBdTVTVGV2STFGUVM2alhlT0ZvSUU2djhKR1Q0Z0J0S3FFSVFGMnRHbGthc0Q5LXBsMDhRQVRB0gFyQVVfeXFMTVZoaXM1ZjF4QVU5X050UVNNSF9lcWVPcXFpWHRMSkdWNEFsRFliSGxXQjJjQ3U1dWtVVXo5RlVDUkpLQW1qem9uMnFvVVNrd1pHOTIwSUVWTGJycEZVV2FhU1J1RXQ4MTZBcWZnblA2ZWlR?oc=5",
-              "source": "팝콘뉴스",
-              "published_at": "2026-12-04",
-              "category": "인프라·센터",
-              "is_new": false
             }
           ]
         },
         "6m": {
           "label": "반기",
           "days": 180,
-          "count": 8,
+          "count": 3,
           "summary_lines": [
-            "최근 반기 기준 BGF로지스 관련 실제 수집 기사는 총 8건이며, 인프라·센터 4건, 서비스·영업 2건, 실적·재무 1건 순으로 비중이 높습니다.",
+            "최근 반기 기준 BGF로지스 관련 실제 수집 기사는 총 3건이며, 인프라·센터 1건, 서비스·영업 1건, ESG·채용·기타 1건 순으로 비중이 높습니다.",
             "[인프라·센터] BGF리테일, BGF로지스에 물류센터 자산 160억원 양도 (비건뉴스, 2026-12-06)",
-            "[서비스·영업] CU에 쌓이는 점포 정리 비용…BGF리테일, 제조·물류 자회사 '동반 침체' (필드뉴스, 2026-09-14)",
+            "[서비스·영업] [유통가 NOW] 농심 신라면 2차 글로벌 캠페인·식봄 비수도권 50% 증가…빽다방·맘스터치·GS더프레시·BGF로지스 (에너지경제신문, 2026-08-20)",
             "[ESG·채용·기타] BGF로지스, 안전·친환경 ISO 45001·14001 통합 인증 획득 (전자신문, 2026-08-20)"
           ],
           "summary_source": "fallback",
           "category_counts": {
-            "실적·재무": 1,
-            "인프라·센터": 4,
+            "실적·재무": 0,
+            "인프라·센터": 1,
             "기술·AI·자동화": 0,
-            "서비스·영업": 2,
+            "서비스·영업": 1,
             "ESG·채용·기타": 1
           },
           "articles": [
@@ -10886,38 +10884,6 @@
               "is_new": false
             },
             {
-              "title": "BGF리테일, 물류센터 자산 계열사에 넘기고 재임차...운영 효율화 시험대",
-              "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBRdTVUNGFaX1p2ZV96c2RjVWFzVDhsTmpYU1pVUFRRbGFZOGdEVEx0MHlSdnJTTGRBdTVTVGV2STFGUVM2alhlT0ZvSUU2djhKR1Q0Z0J0S3FFSVFGMnRHbGthc0Q5LXBsMDhRQVRB0gFyQVVfeXFMTVZoaXM1ZjF4QVU5X050UVNNSF9lcWVPcXFpWHRMSkdWNEFsRFliSGxXQjJjQ3U1dWtVVXo5RlVDUkpLQW1qem9uMnFvVVNrd1pHOTIwSUVWTGJycEZVV2FhU1J1RXQ4MTZBcWZnblA2ZWlR?oc=5",
-              "source": "팝콘뉴스",
-              "published_at": "2026-12-04",
-              "category": "인프라·센터",
-              "is_new": false
-            },
-            {
-              "title": "BGF리테일 홍정국, 2600억 물류센터 베팅 노림수는",
-              "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8tWkRkaUx1dTViWDlmSWJaXzdLTmVwdHBCZEE1WDlnblRBVDRkUmZnN0tNcDhtNTliY3VQNTJvdlBJcTNOckFuWWtPS2dCZjA?oc=5",
-              "source": "딜사이트",
-              "published_at": "2026-09-24",
-              "category": "인프라·센터",
-              "is_new": false
-            },
-            {
-              "title": "BGF리테일, 부산 물류센터 준공…'글로벌 허브' 육성",
-              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE83RkZaOU5WUFJpbkNNVVpYSnJFTV9GODlfdUpncUpPT3JZLTYxSlVtaE45cUZGTTNlbTdpbGtHUVluRl92NUI1bzNTM2hFdW1GQmJFYVlHMHIzd0xTNEpjSllkZ2RncGJwblUtbA?oc=5",
-              "source": "비즈워치",
-              "published_at": "2026-09-16",
-              "category": "인프라·센터",
-              "is_new": false
-            },
-            {
-              "title": "CU에 쌓이는 점포 정리 비용…BGF리테일, 제조·물류 자회사 '동반 침체'",
-              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBUNEotS3pqYnN6UFdDenZiVS1VeVZMcVkzbV9fNVJEVG1NVDBBZ2JOZ3dER20wV3Y4RFdvUGdmV202Y1puVzZleE94T2pMNGtObG9zc0wyTWY4dzJjQW0zREthUzM3cl9F0gFsQVVfeXFMTUE1dlBRTExLUDFCT1dWTWJLbzhnbk44Q1JJZUh3VjY4MnktMEcyR2hURXRfTG9HX2NYY2lrTUFtOTl3bS00ZTF3dDR4ZkFoLWc4cmZVTEJuS2xmUmV3WHQ4U2gwNVVEdGVoS0th?oc=5",
-              "source": "필드뉴스",
-              "published_at": "2026-09-14",
-              "category": "서비스·영업",
-              "is_new": false
-            },
-            {
               "title": "[유통가 NOW] 농심 신라면 2차 글로벌 캠페인·식봄 비수도권 50% 증가…빽다방·맘스터치·GS더프레시·BGF로지스",
               "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE13Rm5TNDVGczhGY3lzYm5wSFhDaTJUNFFMMDBZNG5COExaTE9tbjRXYV9CSXQyMlFsNlJNcjNxQUVySXdoOU9LUjBReFhjNXpTeWRPdnVWa2QyMVk?oc=5",
               "source": "에너지경제신문",
@@ -10932,34 +10898,26 @@
               "published_at": "2026-08-20",
               "category": "ESG·채용·기타",
               "is_new": false
-            },
-            {
-              "title": "물류 파업에도…BGF리테일, 2분기 매출·영업익 증가",
-              "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02TFd1cHdTaTZDMER5NS1ZSEVJR2x1ajFMdnpjNnRTbVZiX1lIWlRUcVkzYU0zR1pVOWxteGtULUprZVJ0bGpiWmZGQkdmcFJOc0NoNU5R?oc=5",
-              "source": "지디넷코리아",
-              "published_at": "2026-08-06",
-              "category": "실적·재무",
-              "is_new": false
             }
           ]
         },
         "1y": {
           "label": "1년",
           "days": 365,
-          "count": 36,
+          "count": 23,
           "summary_lines": [
-            "최근 1년 기준 BGF로지스 관련 실제 수집 기사는 총 36건이며, ESG·채용·기타 23건, 인프라·센터 7건, 서비스·영업 4건 순으로 비중이 높습니다.",
+            "최근 1년 기준 BGF로지스 관련 실제 수집 기사는 총 23건이며, ESG·채용·기타 18건, 인프라·센터 3건, 서비스·영업 2건 순으로 비중이 높습니다.",
             "[인프라·센터] BGF리테일, BGF로지스에 물류센터 자산 160억원 양도 (비건뉴스, 2026-12-06)",
-            "[서비스·영업] CU에 쌓이는 점포 정리 비용…BGF리테일, 제조·물류 자회사 '동반 침체' (필드뉴스, 2026-09-14)",
+            "[서비스·영업] [유통가 NOW] 농심 신라면 2차 글로벌 캠페인·식봄 비수도권 50% 증가…빽다방·맘스터치·GS더프레시·BGF로지스 (에너지경제신문, 2026-08-20)",
             "[ESG·채용·기타] BGF로지스, 안전·친환경 ISO 45001·14001 통합 인증 획득 (전자신문, 2026-08-20)"
           ],
           "summary_source": "fallback",
           "category_counts": {
-            "실적·재무": 2,
-            "인프라·센터": 7,
+            "실적·재무": 0,
+            "인프라·센터": 3,
             "기술·AI·자동화": 0,
-            "서비스·영업": 4,
-            "ESG·채용·기타": 23
+            "서비스·영업": 2,
+            "ESG·채용·기타": 18
           },
           "articles": [
             {
@@ -10971,38 +10929,6 @@
               "is_new": false
             },
             {
-              "title": "BGF리테일, 물류센터 자산 계열사에 넘기고 재임차...운영 효율화 시험대",
-              "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBRdTVUNGFaX1p2ZV96c2RjVWFzVDhsTmpYU1pVUFRRbGFZOGdEVEx0MHlSdnJTTGRBdTVTVGV2STFGUVM2alhlT0ZvSUU2djhKR1Q0Z0J0S3FFSVFGMnRHbGthc0Q5LXBsMDhRQVRB0gFyQVVfeXFMTVZoaXM1ZjF4QVU5X050UVNNSF9lcWVPcXFpWHRMSkdWNEFsRFliSGxXQjJjQ3U1dWtVVXo5RlVDUkpLQW1qem9uMnFvVVNrd1pHOTIwSUVWTGJycEZVV2FhU1J1RXQ4MTZBcWZnblA2ZWlR?oc=5",
-              "source": "팝콘뉴스",
-              "published_at": "2026-12-04",
-              "category": "인프라·센터",
-              "is_new": false
-            },
-            {
-              "title": "BGF리테일 홍정국, 2600억 물류센터 베팅 노림수는",
-              "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8tWkRkaUx1dTViWDlmSWJaXzdLTmVwdHBCZEE1WDlnblRBVDRkUmZnN0tNcDhtNTliY3VQNTJvdlBJcTNOckFuWWtPS2dCZjA?oc=5",
-              "source": "딜사이트",
-              "published_at": "2026-09-24",
-              "category": "인프라·센터",
-              "is_new": false
-            },
-            {
-              "title": "BGF리테일, 부산 물류센터 준공…'글로벌 허브' 육성",
-              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE83RkZaOU5WUFJpbkNNVVpYSnJFTV9GODlfdUpncUpPT3JZLTYxSlVtaE45cUZGTTNlbTdpbGtHUVluRl92NUI1bzNTM2hFdW1GQmJFYVlHMHIzd0xTNEpjSllkZ2RncGJwblUtbA?oc=5",
-              "source": "비즈워치",
-              "published_at": "2026-09-16",
-              "category": "인프라·센터",
-              "is_new": false
-            },
-            {
-              "title": "CU에 쌓이는 점포 정리 비용…BGF리테일, 제조·물류 자회사 '동반 침체'",
-              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBUNEotS3pqYnN6UFdDenZiVS1VeVZMcVkzbV9fNVJEVG1NVDBBZ2JOZ3dER20wV3Y4RFdvUGdmV202Y1puVzZleE94T2pMNGtObG9zc0wyTWY4dzJjQW0zREthUzM3cl9F0gFsQVVfeXFMTUE1dlBRTExLUDFCT1dWTWJLbzhnbk44Q1JJZUh3VjY4MnktMEcyR2hURXRfTG9HX2NYY2lrTUFtOTl3bS00ZTF3dDR4ZkFoLWc4cmZVTEJuS2xmUmV3WHQ4U2gwNVVEdGVoS0th?oc=5",
-              "source": "필드뉴스",
-              "published_at": "2026-09-14",
-              "category": "서비스·영업",
-              "is_new": false
-            },
-            {
               "title": "[유통가 NOW] 농심 신라면 2차 글로벌 캠페인·식봄 비수도권 50% 증가…빽다방·맘스터치·GS더프레시·BGF로지스",
               "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE13Rm5TNDVGczhGY3lzYm5wSFhDaTJUNFFMMDBZNG5COExaTE9tbjRXYV9CSXQyMlFsNlJNcjNxQUVySXdoOU9LUjBReFhjNXpTeWRPdnVWa2QyMVk?oc=5",
               "source": "에너지경제신문",
@@ -11015,46 +10941,6 @@
               "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5CZHNFVU9uY0RPaklpd1JWbE10aXNWcmZ1QVhSZ2MwMlBIQ2tMVUt3eENqYzBrcWRKTGN0TVBSZXlEU0IwbzQ3c21rVHFQZw?oc=5",
               "source": "전자신문",
               "published_at": "2026-08-20",
-              "category": "ESG·채용·기타",
-              "is_new": false
-            },
-            {
-              "title": "물류 파업에도…BGF리테일, 2분기 매출·영업익 증가",
-              "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02TFd1cHdTaTZDMER5NS1ZSEVJR2x1ajFMdnpjNnRTbVZiX1lIWlRUcVkzYU0zR1pVOWxteGtULUprZVJ0bGpiWmZGQkdmcFJOc0NoNU5R?oc=5",
-              "source": "지디넷코리아",
-              "published_at": "2026-08-06",
-              "category": "실적·재무",
-              "is_new": false
-            },
-            {
-              "title": "BGF리테일, 물류 파업 후폭풍에도 실적 방어 '이상무'",
-              "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8ydldrZHFDckl4WmMyWFRIdFlfbUZHR2llZDRZWUo1TGZEb0RHZnotWWtxZkIzVURRa3E1T1V6ampJaFF1eG1qTjJGTXB5N0U?oc=5",
-              "source": "딜사이트",
-              "published_at": "2026-06-11",
-              "category": "실적·재무",
-              "is_new": false
-            },
-            {
-              "title": "“차량·운송장·업무기록 모두 BGF… 업무와 노동조건 결정·통제”",
-              "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBnQ1FLZV9UMUVQcGxBM3VidVgwcGhDeDFDODVQdmVHVjQ0N2wtU1otSEk5SkdfMmp4dGJLNXo3NHpNZw?oc=5",
-              "source": "참세상",
-              "published_at": "2026-05-28",
-              "category": "ESG·채용·기타",
-              "is_new": false
-            },
-            {
-              "title": "[CU 물류 파업, 그 후]③보상 타결 BGF, 진짜 복병은 ‘운송비’",
-              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXT3VnVG9aTUpwZVJia18zclhMajVQRGp2MEd3b0gwY3JnNm9qeUtwbW9vNHg3eUZ0NHVxSGMyR0tRaG5ZZjdMdmVaWi1ySjdGeld3MzJiZzctREdhVTVnVFNjOUJkaG5Y0gFsQVVfeXFMTmVESEdBWW9GWGtKbFl1aDNXWFFfeXpKejJIdUlTakF2dGFHNjhuU1dZbUVQUUREOUc5SXdMT0RUZ0hFcm9HT1RQdmJneHN1T3pRc2FwTjZySlpTSWRMMGlvMWJlNC1xb2xQRUJf?oc=5",
-              "source": "블로터",
-              "published_at": "2026-05-07",
-              "category": "ESG·채용·기타",
-              "is_new": false
-            },
-            {
-              "title": "BGF리테일, 훈훈한 마무리…이제 노동자가 답해야",
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA3X0wxdms4Zkx2cHlucl94WXFkd0FMT2VLZDJpUE5JMzFBVkNlcHdoRGIxcXdLZ3BEb0JDVE5BcTBFVmFuaGZXcDE2NHFhX2k5MEQ1ZVhBdnl4RHRqRVFZSXBudlJ3NkJ5XzdR?oc=5",
-              "source": "물류신문",
-              "published_at": "2026-05-07",
               "category": "ESG·채용·기타",
               "is_new": false
             },
@@ -11078,14 +10964,6 @@
               "title": "화물연대본부-BGF로지스 합의···“노조 지위 인정받아”",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xSzdYSzUxMDdrMElQWXZBM2Mtb05CTC15SDc0ZjFDUDltTWlNdzlhYm5OUnFNRXVLNHBEQ0pwLVdsWmNZRk0ycUtUbjdvZFpPYUNPMjdtYnFEN1FXbm8xdmdjZHRYZG1LcFBQdVFn?oc=5",
               "source": "참여와혁신",
-              "published_at": "2026-04-30",
-              "category": "ESG·채용·기타",
-              "is_new": false
-            },
-            {
-              "title": "화물연대·BGF 협상 최종 타결... 운송료 인상, 유급휴가 확대",
-              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdkV0SVRsQk9zVVBpbkttX2Mzem5RY215amFIRlI5NVZhczZhYlFDX1JLbHRLTDFqQnB3MkpPR1VrYUhHcGM0NXBzYnRmbEhBdElfcGtBMkVjOUtoY2dvbW41azlUTkt1UFdtWXAtSHhKWVFIVXRmT3ZTV3ZNaUpTUWc2T19nWTAxWGxfODcxMA?oc=5",
-              "source": "조선일보",
               "published_at": "2026-04-30",
               "category": "ESG·채용·기타",
               "is_new": false
@@ -11116,7 +10994,7 @@
             },
             {
               "title": "[속보]화물연대·BGF로지스, 노사 합의안 조인···CU 물류센터 봉쇄 해제",
-              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mMWhubHBOT0hPb0tfNGNpSzdCd2Y5d25yVUZwc3JOU1BYLWl4SEN5N0twb1RfZ1ZZenpwMGRocDNQNlBpUGdPdGZUSnA4eE9WUnZ4ZEg2dU1zZ9IBX0FVX3lxTE1hVW1YTTl2V2dpS3d0YnJaRHpSUDFoLW9ySXBZbmhrTUE2enlfdDl6RXFxWURBeUpGcnRuSlJmQjlPSFNVTzJPZkNvOVE3SHBoa24xcmlaalcxbWRIakU0?oc=5",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mMWhubHBOT0hPb0tfNGNpSzdCd2Y5d25yVUZwc3JOU1BYLWl4SEN5N0twb1RfZ1ZZenpwMGRocDNQNlBpUGdPdGZUSnA4eE9WUnZ4ZEg2dU1zZw?oc=5",
               "source": "경향신문",
               "published_at": "2026-04-30",
               "category": "인프라·센터",
@@ -11179,14 +11057,6 @@
               "is_new": false
             },
             {
-              "title": "파업서 사망 사고로 번진 CU 물류 갈등…BGF 책임 공방 확산 [이슈 더보기]",
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9kdjA1OXMtNmlZUHpEU2VTQ0Z1QW1zRzJLT1BHQjlkRmo3dlpQV0ZFM3FLbEM4dEtDbU5RbGhpOGNEN3N3UzRzMmQydlBlTWhheU13M0p0U1Azd09wT09IVVkyMzF1aW1ZVmlJ?oc=5",
-              "source": "뉴스저널리즘",
-              "published_at": "2026-04-28",
-              "category": "ESG·채용·기타",
-              "is_new": false
-            },
-            {
               "title": "화물연대 “교섭하자던 BGF로지스, 뒤로는 가처분으로 노조 탄압”",
               "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9QbVU1Q0pfNFpfYmd2M2xlR2tEcWRRMGNGbEEyeW1YTERrYzdGMXZGWHk0OXBkazc3NmtsYlFBdDd5RU5ET01aUjBSSERvMXBaWC14QzNVeEpfNFdkb1dtRHU0Vl8?oc=5",
               "source": "한겨레",
@@ -11232,22 +11102,6 @@
               "source": "매일경제",
               "published_at": "2026-04-22",
               "category": "ESG·채용·기타",
-              "is_new": false
-            },
-            {
-              "title": "BGF 홍석조 회장 일가 보수·배당 연 400억 육박 추산…CU 물류센터에선 노동자 사망",
-              "url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxNNHRFd2lQVEhPanp6ZEV2SmczaGhUYXFveno2bk9YRk9RWUM2VHdSZWdqQU9kNDZvZmczZ1N0cjhZeGpXQjAtUjUtU3BXYnNSRlJaRUowMjFWMXQyWC1BcUVkcWZ1eElfOUxTMGxkOThQa05aZVFmVmRaRzJZU09vS2hQNmI2YU9nMWRfazZES05PVFY1dTZrUjBJWXhneENrRUxrendPN1h6YnZYbFlkY1VBX2hBckoxTnY4NWV3SGhKYWFobklFV1ZOcEZyQ0lPUXdqa29UMllrVkZ5ajNPa0stTTJQbThnOXdybG1GdGs0Q1FpMkQxa0UwOUxhWDN5UXdBN1VkWVN5WXZPbVdXYnFjTVRyejAtcERFYnRLbDN1eHJwemN5cWExOGRGVllXVXFrLXVkQjlWRFM4bjRvVw?oc=5",
-              "source": "뉴스필드",
-              "published_at": "2026-04-21",
-              "category": "인프라·센터",
-              "is_new": false
-            },
-            {
-              "title": "[단독]BGF 물류센터 막은 화물연대…CU, 점포 배송 차질",
-              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9mT01xc2lVT2x3SThrVVVEQTFXbkFxSzJsaHpFcy1XcVN5SFNMMDF6QnVIdTdlbW5KODRUMFR5V1U0YTZhS0NGT3BaQjNFYWdMNVprUF85OGZmN3ZSaFRF?oc=5",
-              "source": "뉴스1",
-              "published_at": "2026-04-06",
-              "category": "서비스·영업",
               "is_new": false
             }
           ]

@@ -50,24 +50,9 @@ TARGET_COMPANIES: list[str] = [
     "BGF로지스",
 ]
 
-BGF_LOGISTICS_KEYWORDS: tuple[str, ...] = (
-    "물류",
-    "센터",
-    "택배",
-    "배송",
-    "콜드체인",
-    "scm",
-    "자동화",
-    "풀필먼트",
-    "허브",
-    "창고",
-    "운송",
-    "배차",
-    "로지스",
-    "공급망",
-    "저온",
-    "상온",
-)
+COMPANY_ALIASES: dict[str, tuple[str, ...]] = {
+    "BGF로지스": ("BGF로지스", "BGF 로지스", "비지에프로지스"),
+}
 
 CATEGORIES: list[str] = [
     "실적·재무",
@@ -322,23 +307,16 @@ def _parse_rss_date(entry) -> date | None:
 
 
 def _matches_company(company: str, title: str, snippet: str) -> bool:
-    """Verify the company name actually appears in title or snippet.
-
-    For BGF로지스, require either exact 'BGF로지스' mention or BGF + logistics keyword
-    so general BGF리테일/CU product or promotion articles are excluded.
-    """
-    needle = re.sub(r"\s+", "", company).lower()
+    """Verify the company name (or explicit alias) directly appears in title or snippet."""
+    aliases = COMPANY_ALIASES.get(company, (company,))
     raw_text = f"{title} {snippet}".lower()
     compact_text = re.sub(r"\s+", "", raw_text)
 
-    if needle in compact_text:
-        return True
-
-    if needle == "bgf로지스":
-        if "bgf" in compact_text and any(kw in raw_text for kw in BGF_LOGISTICS_KEYWORDS):
+    for alias in aliases:
+        alias_lower = alias.lower()
+        alias_compact = re.sub(r"\s+", "", alias_lower)
+        if alias_lower in raw_text or alias_compact in compact_text:
             return True
-        return False
-
     return False
 
 
