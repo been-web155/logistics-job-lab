@@ -1,10 +1,10 @@
 {
   "app_name": "LogiScope",
-  "last_checked_at": "2026-12-31T23:07:23+09:00",
-  "last_updated_at": "2026-12-31T23:07:23+09:00",
-  "total_count": 83,
+  "last_checked_at": "2027-01-01T00:24:35+09:00",
+  "last_updated_at": "2027-01-01T00:24:35+09:00",
+  "total_count": 84,
   "source_counts": {
-    "news": 68,
+    "news": 69,
     "kiet": 12,
     "naver_research": 3,
     "thesis": 0
@@ -44,14 +44,14 @@
       "code": "C",
       "name": "최근 이슈",
       "short_desc": "배송 체계·규제·운임·인력 등 현업 핵심 현안",
-      "count": 54,
+      "count": 55,
       "has_new": true,
-      "last_updated_at": "2026-12-31",
-      "latest_summary": "쿠팡CLS 노사가 물류산업 불확실성 속에서 위기 극복을 위해 맞손을 잡았다. 원문에 등장하는 쿠팡CLS 노사와 물류산업 불확실성 및 위기 극복 키워드를 중심으로 협력 방안이 다뤄졌다.",
+      "last_updated_at": "2027-01-01",
+      "latest_summary": "쿠팡풀필먼트서비스가 영남이공대와 연계하여 입사 예정자를 대상으로 합숙을 진행하며 청년 물류인재 육성에 나섰다. 쿠팡풀필먼트서비스와 영남이공대의 협력은 청년 물류인재 육성을 목적으로 한다.",
       "tags": [
-        "쿠팡CLS",
-        "물류산업",
-        "노사협력"
+        "쿠팡풀필먼트서비스",
+        "물류인재",
+        "합숙"
       ],
       "data_file": "data/C.json"
     },
@@ -89,6 +89,24 @@
       ],
       "job_impact": "제조업 생산 거점과 항만·공항 인프라 연계를 통한 SCM 최적화 및 복합 물류 거점 운영 전략 수립에 시사점을 제공한다.",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBLOXVzYXVTeUxwTHNLcmFuT0hGTVNjV3B6cWhEOG5kT3hfSmpfdjFvVXliZ3E2QkhmcEExVEFMSzFjRl9RbzJzSGtGNW5za3U3VmE1Q3djdTc5MkFqdkI4ZWF4SXVmV0NJMmc0Q0VmWHdzSzJxZlctbg?oc=5"
+    },
+    {
+      "id": "news-bcd9bf24994e",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "코리아리포트",
+      "date": "2026-12-30",
+      "added_at": "2027-01-01",
+      "title": "쿠팡풀필먼트서비스, 영남이공대 연계 입사 예정자 합숙 진행",
+      "summary": "쿠팡풀필먼트서비스가 영남이공대와 연계하여 입사 예정자를 대상으로 합숙을 진행하며 청년 물류인재 육성에 나섰다. 쿠팡풀필먼트서비스와 영남이공대의 협력은 청년 물류인재 육성을 목적으로 한다.",
+      "tags": [
+        "쿠팡풀필먼트서비스",
+        "물류인재",
+        "합숙"
+      ],
+      "job_impact": "현장 운영 조직의 인재 채용 및 초기 온보딩 프로세스와 연계하여, 센터 운영을 담당할 전문 인력의 조기 육성 및 현장 적응력 확보 전략을 검토해야 합니다.",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1DODg5TGNxaDFXSFpNak54RV9ZRHYxNDBjc1FJNk5vUVcwcS0zQU43TjBJeTFBUlhIZC1TeEtlVlR4WW9XY1VIT0hDRkhOcHhhUlkyT2lOcEY2dGlWclgzWXFYXzh2QnprTmxlNHZzTkU?oc=5"
     },
     {
       "id": "news-f669524fcfe0",

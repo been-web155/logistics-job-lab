@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 23:07 KST",
+  "updated_at": "2027-01-01 00:24 KST",
   "retention_days": 365,
   "target_companies": [
     "롯데글로벌로지스",
@@ -15,7 +15,7 @@
         "published_at": "2026-12-31",
         "category": "서비스·영업",
         "collected_at": "2026-12-31",
-        "is_new": true
+        "is_new": false
       },
       {
         "title": "롯데글로벌로지스, 포워딩·시설관리·물류 운영 경력 채용",
@@ -1484,7 +1484,7 @@
         "published_at": "2026-12-31",
         "category": "ESG·채용·기타",
         "collected_at": "2026-12-31",
-        "is_new": true
+        "is_new": false
       },
       {
         "title": "신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시",
@@ -5568,42 +5568,6 @@
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE51Uzl6UzFaOWZCb3o5ZFVNUlR4aUxXYzQzbEtkc0x1c2tEbXl0ZnQxT2pqWmVYVTFZRldvVERSWTUzcnB5VHhoS2dlclNWSk9rV2M4d1poMUJIQzQ1VnJSTGo2NGJ6ZnFzenBJ?oc=5",
         "source": "물류신문",
         "published_at": "2026-01-02",
-        "category": "서비스·영업",
-        "collected_at": "2026-12-31",
-        "is_new": false
-      },
-      {
-        "title": "한성기업, CJ대한통운과 ESG 물류 혁신…‘2025 고객감동·혁신경영 브랜드 대상’ 수상",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBib0p0UGd1aDA5WWVqSnJaSXlnaEVubUZSVy1HTjVkaUtXS0VhNGNmRlBkUGhudmFqaWpfTnIxOUt2b0Q2OXhrZVBtZUo1Q19fRDl4R1pxRlpXa3RXOXpkWWZWQ3ZXbksyZ25WMllEZjRoZ9IBckFVX3lxTFBib0p0UGd1aDA5WWVqSnJaSXlnaEVubUZSVy1HTjVkaUtXS0VhNGNmRlBkUGhudmFqaWpfTnIxOUt2b0Q2OXhrZVBtZUo1Q19fRDl4R1pxRlpXa3RXOXpkWWZWQ3ZXbksyZ25WMllEZjRoZw?oc=5",
-        "source": "일요주간",
-        "published_at": "2025-12-31",
-        "category": "ESG·채용·기타",
-        "collected_at": "2026-12-31",
-        "is_new": false
-      },
-      {
-        "title": "연말 뒤덮은 '쿠팡 사태'…최대 수혜는 CJ대한통운",
-        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9GRm11UUlhNWEzdVhhYWU0enBMd1JWR2dlaVRidGlmTFVBVUVpSmRfeU9lMWNDVVJXa05Xd3VJQUxZRWlCbWJxZTRIYzE3UQ?oc=5",
-        "source": "센머니",
-        "published_at": "2025-12-31",
-        "category": "ESG·채용·기타",
-        "collected_at": "2026-12-31",
-        "is_new": false
-      },
-      {
-        "title": "매일오네로 실적 반등 'CJ대한통운' 2025년 11월 택배업계 관심도 1위…우체국, 한진택배 순",
-        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE13WWkzRjRaMmQ0Q3BGRnk0UktKVHFMQmVycW1Ecy1aeVRlaXVuRnlMMGFsNHA0LWNKbU0xLXN5MVhsNVNzZFF4VHI0bUhRdGUyZE41YkU1VWhKMmI5OWVkY3Byb0RWdkhzcGkzLWg5dVl0aUE?oc=5",
-        "source": "쉬핑뉴스넷",
-        "published_at": "2025-12-31",
-        "category": "실적·재무",
-        "collected_at": "2026-12-31",
-        "is_new": false
-      },
-      {
-        "title": "CJ대한통운, '국민밉상' 된 쿠팡 최대 수혜보나...택배업계 관심도 1위",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBwMWUxbUlyakZIYUV5bklzTXNoVGx3dzJNVllEOFpZRDZXdms1eWFPN3kxZ2w2WEhNcG9Hc2FOcEtUdzFUR2pmUkRYUFJ2YUJmUXJPT0VoMnRhUTlBMjNNUTZlQVQ4dHZCSjBRMg?oc=5",
-        "source": "ESG경제",
-        "published_at": "2025-12-31",
         "category": "서비스·영업",
         "collected_at": "2026-12-31",
         "is_new": false

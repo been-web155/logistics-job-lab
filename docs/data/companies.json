@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 23:07 KST",
+  "updated_at": "2027-01-01 00:24 KST",
   "schedule_note": "매일 06:50 자동 갱신",
   "categories": [
     "실적·재무",
@@ -23,10 +23,10 @@
   "companies": [
     {
       "name": "롯데글로벌로지스",
-      "today_new_count": 1,
+      "today_new_count": 0,
       "latest_published_at": "2026-12-31",
       "counts": {
-        "1m": 38,
+        "1m": 36,
         "3m": 83,
         "6m": 124,
         "1y": 163
@@ -35,18 +35,18 @@
         "1m": {
           "label": "1개월",
           "days": 30,
-          "count": 38,
+          "count": 36,
           "summary_lines": [
-            "롯데글로벌로지스는 마스오토와 협력하여 국내 최초로 인천과 울산 간 800킬로미터 구간에서 자율주행 트레일러 화물운송을 본격적으로 시작하였다.",
-            "인도네시아 현지 인력을 확충하고 동남아 물류 경쟁력을 강화하는 한편 포워딩 및 시설관리 분야의 경력 채용과 인턴 전형을 진행했다.",
-            "소비자중심경영 사업자에 재지정되면서 인공지능 기반의 고객서비스 고도화를 추진하였고 플라스틱 장난감 선순환 캠페인 등 사회공헌을 펼쳤다."
+            "롯데글로벌로지스는 마스오토와 협력하여 국내 최초로 인천과 울산을 오가는 자율주행 트레일러 화물운송 서비스를 본격적으로 시작했다.",
+            "소비자중심경영 인증을 물류업계 유일하게 재지정받았으며 인공지능 고객서비스 강화 및 플라스틱 장난감 선순환 캠페인 등 사회공헌활동을 전개했다.",
+            "인도네시아 현지 인력을 확충하고 동남아시아 지역의 물류 경쟁력을 강화하는 한편 포워딩과 시설관리 및 물류 운영 부문의 경력 사원 채용을 진행했다."
           ],
           "summary_source": "gemini",
           "category_counts": {
             "실적·재무": 1,
-            "인프라·센터": 2,
+            "인프라·센터": 1,
             "기술·AI·자동화": 14,
-            "서비스·영업": 21,
+            "서비스·영업": 20,
             "ESG·채용·기타": 0
           },
           "articles": [
@@ -56,7 +56,7 @@
               "source": "전자신문",
               "published_at": "2026-12-31",
               "category": "서비스·영업",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "롯데글로벌로지스, 포워딩·시설관리·물류 운영 경력 채용",
@@ -337,22 +337,6 @@
               "published_at": "2026-12-02",
               "category": "서비스·영업",
               "is_new": false
-            },
-            {
-              "title": "물류센터 운영부터 노무·법무까지…롯데글로벌로지스 전환형 인턴",
-              "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE83cmY0QTRWMlBlLWdFNWRaeUN1SDFOeVNGMnNudkpSTzdYa2hrMGxGMkR4dDB6X3FqYXZuOVJhSFFGY1dET2hFSlFROXpoTWtHdUFQQ05oME5sVUtnSWI4eDhJOWNIZjNYdUxxOEVR0gFyQVVfeXFMTklfeDlDN0J1MG1pRVU4Y0xGdl9wODRodlllM282bElZMFFhZGNPNnVtcDRfdjJlLThUODdrdWlPc01ONzJqNFViZkhFU3FKZkFjMFpnejgxMDBzaDd1UjBaNXotUUZ5THJpcWlEOE1zR1l3?oc=5",
-              "source": "잡포스트",
-              "published_at": "2026-12-01",
-              "category": "인프라·센터",
-              "is_new": false
-            },
-            {
-              "title": "[~12/14 마감] 롯데글로벌로지스 2026년 12월 신입채용 인턴전형(채용전환형) 합격 자소서, 자기소개서 작성가이드",
-              "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUFlZMHE0Q3hKNDhrX2NKQTViM2tfS1l1bTVmUmFVNjN6TXE2Q3BtOXVOMWYxSXctRXg4b3dVTi1ZSmZfaUNZQU91U2VrVmNTTnhwSHZmQmJSaXAtdHNHZ2E2Mk5wQkVxQ2Jzb3JMZVBCR0xPNTZrMkVFUFB5a2xBcnNPdkZRMkY3UnlSUUJwV3QwcktNUUNQVGZGRQ?oc=5",
-              "source": "네이버 프리미엄콘텐츠",
-              "published_at": "2026-12-01",
-              "category": "서비스·영업",
-              "is_new": false
             }
           ]
         },
@@ -380,7 +364,7 @@
               "source": "전자신문",
               "published_at": "2026-12-31",
               "category": "서비스·영업",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "롯데글로벌로지스, 포워딩·시설관리·물류 운영 경력 채용",
@@ -1065,7 +1049,7 @@
               "source": "전자신문",
               "published_at": "2026-12-31",
               "category": "서비스·영업",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "롯데글로벌로지스, 포워딩·시설관리·물류 운영 경력 채용",
@@ -2058,12 +2042,12 @@
           "days": 365,
           "count": 163,
           "summary_lines": [
-            "최근 1년 기준 롯데글로벌로지스 관련 실제 수집 기사는 총 163건이며, 서비스·영업 103건, 기술·AI·자동화 35건, 인프라·센터 13건 순으로 비중이 높습니다.",
-            "[서비스·영업] 권순근 롯데글로벌로지스 대표(왼쪽)와 이훈석 롯데글로벌로지스 라스트마일기획부문장 (전자신문, 2026-12-31)",
-            "[인프라·센터] 롯데글로벌로지스, 인니 현지 인력 확충…동남아 물류 경쟁력 강화 (더구루, 2026-12-29)",
-            "[기술·AI·자동화] 롯데글로벌로지스, 마스오토와 국내 최초 ‘자율주행 트레일러’ 화물운송 본격 시동 (코리아데일리, 2026-12-28)"
+            "롯데글로벌로지스는 마스오토와 협력하여 국내 최초로 인천과 울산 간 800km 구간에서 자율주행 트레일러 화물운송을 본격적으로 시작했다.",
+            "인도네시아 현지 인력 확충과 함께 포워딩, 시설관리, 물류 운영 등 각 부문의 경력 및 채용전환형 인턴 채용을 진행하며 동남아 물류 경쟁력을 강화하고 있다.",
+            "플라스틱 장난감 선순환 캠페인을 전개하여 취약계층 아동에게 연말 나눔 활동을 펼치는 등 ESG 경영과 소비자중심경영 재지정을 동시에 달성했다.",
+            "권순근 대표 체제 아래에서 특수화물을 통한 수익성 개선과 IPO 완주를 위한 재무안정성 확보 방안이 물류업계의 주요 과제로 다뤄지고 있다."
           ],
-          "summary_source": "fallback",
+          "summary_source": "gemini",
           "category_counts": {
             "실적·재무": 10,
             "인프라·센터": 13,
@@ -2078,7 +2062,7 @@
               "source": "전자신문",
               "published_at": "2026-12-31",
               "category": "서비스·영업",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "롯데글로벌로지스, 포워딩·시설관리·물류 운영 경력 채용",
@@ -3382,13 +3366,13 @@
     },
     {
       "name": "CJ대한통운",
-      "today_new_count": 1,
+      "today_new_count": 0,
       "latest_published_at": "2026-12-31",
       "counts": {
         "1m": 77,
         "3m": 144,
         "6m": 246,
-        "1y": 459
+        "1y": 455
       },
       "periods": {
         "1m": {
@@ -3415,7 +3399,7 @@
               "source": "OBC 뉴스",
               "published_at": "2026-12-31",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시",
@@ -4032,12 +4016,11 @@
           "days": 90,
           "count": 144,
           "summary_lines": [
-            "최근 분기 기준 CJ대한통운 관련 실제 수집 기사는 총 144건이며, ESG·채용·기타 57건, 서비스·영업 26건, 실적·재무 22건 순으로 비중이 높습니다.",
-            "[ESG·채용·기타] 평택 CJ대한통운 40대 숨져…\"지병 추정\" (OBC 뉴스, 2026-12-31)",
-            "[실적·재무] [THE COMPASS] ‘FCF 적자’에 배당 바꾼 CJ대한통운…투자·환원 병행 시험대 (한국금융신문, 2026-12-30)",
-            "[서비스·영업] CJ대한통운, 본사 이전으로 경영 효율화…계열사 협력 강화 (글로벌이코노믹, 2026-12-30)"
+            "CJ대한통운은 물류기술 초격차와 자동화를 통해 연간 500억원을 절감하며 두 자릿수 이익 성장을 기대하고 있다.",
+            "내년 10월 종로 사옥을 떠나 중구 CJ제일제당센터로 본사를 이전하여 경영 효율화와 계열사 협력 강화를 추진한다.",
+            "평택 포승야적장 사업장에서 40대 근로자 사망 사고가 발생하여 중대재해처벌법 적용 여부와 안전관리 점검이 조명받았다."
           ],
-          "summary_source": "fallback",
+          "summary_source": "gemini",
           "category_counts": {
             "실적·재무": 22,
             "인프라·센터": 17,
@@ -4052,7 +4035,7 @@
               "source": "OBC 뉴스",
               "published_at": "2026-12-31",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시",
@@ -5205,12 +5188,11 @@
           "days": 180,
           "count": 246,
           "summary_lines": [
-            "최근 반기 기준 CJ대한통운 관련 실제 수집 기사는 총 246건이며, ESG·채용·기타 75건, 서비스·영업 70건, 기술·AI·자동화 39건 순으로 비중이 높습니다.",
-            "[ESG·채용·기타] 평택 CJ대한통운 40대 숨져…\"지병 추정\" (OBC 뉴스, 2026-12-31)",
-            "[실적·재무] [THE COMPASS] ‘FCF 적자’에 배당 바꾼 CJ대한통운…투자·환원 병행 시험대 (한국금융신문, 2026-12-30)",
-            "[서비스·영업] CJ대한통운, 본사 이전으로 경영 효율화…계열사 협력 강화 (글로벌이코노믹, 2026-12-30)"
+            "CJ대한통운은 평택 사업장의 야적장에서 발생한 근로자 사망 사고로 인해 안전관리 체계와 중대재해처벌법 적용 여부가 도마 위에 올랐다.",
+            "내년 10월에 종로 사옥을 떠나 중구에 위치한 CJ제일제당센터로 본사를 이전하여 경영 효율화를 도모할 계획이다.",
+            "물류 기술 초격차와 자동화를 통해 연간 비용을 절감하고, 해외시장 공략과 두 자릿수 이익 성장을 추진하고 있다."
           ],
-          "summary_source": "fallback",
+          "summary_source": "gemini",
           "category_counts": {
             "실적·재무": 35,
             "인프라·센터": 27,
@@ -5225,7 +5207,7 @@
               "source": "OBC 뉴스",
               "published_at": "2026-12-31",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시",
@@ -7192,19 +7174,19 @@
         "1y": {
           "label": "1년",
           "days": 365,
-          "count": 459,
+          "count": 455,
           "summary_lines": [
-            "CJ대한통운은 물류기술 초격차와 자동화를 통해 연간 비용 절감 및 두 자릿수 이익 성장이 기대된다는 전망이 제기되었다.",
-            "내년 10월 종로를 떠나 중구 CJ제일제당센터로 본사를 이전하며 경영 효율화와 계열사 협력 강화를 추진한다.",
-            "평택 포승야적장 사업장에서 40대 근로자 사망 사고가 발생하여 중대재해처벌법 적용 여부와 안전관리 조사가 진행 중이다."
+            "CJ대한통운은 물류기술 경쟁력과 자동화를 바탕으로 두 자릿수 이익 성장과 수익성 개선을 기대하고 있다.",
+            "내년 10월 중구 CJ제일제당센터로 본사를 이전하여 경영 효율화와 계열사 협력 강화를 추진한다.",
+            "평택 포승야적장 사업장에서 40대 근로자 사망 사고가 발생하여 안전 관리와 산재 여부에 대한 조사가 진행 중이다."
           ],
           "summary_source": "gemini",
           "category_counts": {
-            "실적·재무": 58,
+            "실적·재무": 57,
             "인프라·센터": 48,
             "기술·AI·자동화": 65,
-            "서비스·영업": 157,
-            "ESG·채용·기타": 131
+            "서비스·영업": 156,
+            "ESG·채용·기타": 129
           },
           "articles": [
             {
@@ -7213,7 +7195,7 @@
               "source": "OBC 뉴스",
               "published_at": "2026-12-31",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시",
@@ -10846,38 +10828,6 @@
               "published_at": "2026-01-02",
               "category": "서비스·영업",
               "is_new": false
-            },
-            {
-              "title": "한성기업, CJ대한통운과 ESG 물류 혁신…‘2025 고객감동·혁신경영 브랜드 대상’ 수상",
-              "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBib0p0UGd1aDA5WWVqSnJaSXlnaEVubUZSVy1HTjVkaUtXS0VhNGNmRlBkUGhudmFqaWpfTnIxOUt2b0Q2OXhrZVBtZUo1Q19fRDl4R1pxRlpXa3RXOXpkWWZWQ3ZXbksyZ25WMllEZjRoZ9IBckFVX3lxTFBib0p0UGd1aDA5WWVqSnJaSXlnaEVubUZSVy1HTjVkaUtXS0VhNGNmRlBkUGhudmFqaWpfTnIxOUt2b0Q2OXhrZVBtZUo1Q19fRDl4R1pxRlpXa3RXOXpkWWZWQ3ZXbksyZ25WMllEZjRoZw?oc=5",
-              "source": "일요주간",
-              "published_at": "2025-12-31",
-              "category": "ESG·채용·기타",
-              "is_new": false
-            },
-            {
-              "title": "연말 뒤덮은 '쿠팡 사태'…최대 수혜는 CJ대한통운",
-              "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9GRm11UUlhNWEzdVhhYWU0enBMd1JWR2dlaVRidGlmTFVBVUVpSmRfeU9lMWNDVVJXa05Xd3VJQUxZRWlCbWJxZTRIYzE3UQ?oc=5",
-              "source": "센머니",
-              "published_at": "2025-12-31",
-              "category": "ESG·채용·기타",
-              "is_new": false
-            },
-            {
-              "title": "매일오네로 실적 반등 'CJ대한통운' 2025년 11월 택배업계 관심도 1위…우체국, 한진택배 순",
-              "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE13WWkzRjRaMmQ0Q3BGRnk0UktKVHFMQmVycW1Ecy1aeVRlaXVuRnlMMGFsNHA0LWNKbU0xLXN5MVhsNVNzZFF4VHI0bUhRdGUyZE41YkU1VWhKMmI5OWVkY3Byb0RWdkhzcGkzLWg5dVl0aUE?oc=5",
-              "source": "쉬핑뉴스넷",
-              "published_at": "2025-12-31",
-              "category": "실적·재무",
-              "is_new": false
-            },
-            {
-              "title": "CJ대한통운, '국민밉상' 된 쿠팡 최대 수혜보나...택배업계 관심도 1위",
-              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBwMWUxbUlyakZIYUV5bklzTXNoVGx3dzJNVllEOFpZRDZXdms1eWFPN3kxZ2w2WEhNcG9Hc2FOcEtUdzFUR2pmUkRYUFJ2YUJmUXJPT0VoMnRhUTlBMjNNUTZlQVQ4dHZCSjBRMg?oc=5",
-              "source": "ESG경제",
-              "published_at": "2025-12-31",
-              "category": "서비스·영업",
-              "is_new": false
             }
           ]
         }
@@ -10888,8 +10838,8 @@
       "today_new_count": 0,
       "latest_published_at": "2026-12-31",
       "counts": {
-        "1m": 53,
-        "3m": 95,
+        "1m": 52,
+        "3m": 94,
         "6m": 171,
         "1y": 274
       },
@@ -10897,11 +10847,11 @@
         "1m": {
           "label": "1개월",
           "days": 30,
-          "count": 53,
+          "count": 52,
           "summary_lines": [
-            "제공된 기사 목록은 BGF로지스가 아닌 BGF리테일 관련 뉴스들로 구성되어 있어 해당 기업의 직접적인 물류 센터 동향을 확인할 수 없습니다.",
-            "BGF리테일은 최근 점포 관리 앱 해킹 사고로 인한 개인정보 유출과 보안 체계 재점검 관련 기사가 다수 보도되었습니다.",
-            "또한 희망브리지와 함께 제주 기름유출 방제 현장에 구호물품을 긴급 지원하는 등의 ESG 활동과 기업혁신대상 대통령상 수상 소식이 전해졌습니다."
+            "제공된 기사 목록에는 BGF로지스에 관한 내용이 직접적으로 포함되어 있지 않으며 모회사인 BGF리테일 관련 뉴스만 확인된다.",
+            "BGF리테일은 최근 점포 관리 앱 해킹으로 인한 개인정보 유출 사고가 발생하여 전사 보안 체계를 재점검하고 있다.",
+            "증권가는 BGF리테일의 4분기 영업이익 증가 전망과 함께 실적 안정성이 부각되며 양호한 주가 흐름을 보일 것으로 분석했다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -10909,7 +10859,7 @@
             "인프라·센터": 3,
             "기술·AI·자동화": 7,
             "서비스·영업": 7,
-            "ESG·채용·기타": 33
+            "ESG·채용·기타": 32
           },
           "articles": [
             {
@@ -11379,24 +11329,17 @@
               "category": "인프라·센터",
               "is_new": false,
               "sub_tag": "BGF리테일"
-            },
-            {
-              "title": "[BGF리테일 인사추적] 민승배 사장 승진… 임형근 5년 만에 전무로",
-              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ELTRld1lsZWFLOEJNdWg5al91LU1HdnZ4My1xekEtMHZqTHBKY0E0M0FIdmlUdVNOalNFcDBOSEFKVm1FMDVxUEhxbE8zY1M0S05oVFd4VHBiYV9SMGRoTnRqNWlZRWNfSDQtWGpnZGjSAXRBVV95cUxPdTR6dE1QYUpiMjFtUktZb2dMZU5EQzFFLTVQRXFRVTd1MDJfZl93cEZPY29qZ2JhZWVXOUp3UnVfSFk0aVE5dW1XSHdRblZUQWxwdHNwNWJ4VDAxUzF6ZnBvbnNKLUJiMnpSU20tVDBGd1IyZQ?oc=5",
-              "source": "뉴스클레임",
-              "published_at": "2026-12-01",
-              "category": "ESG·채용·기타",
-              "is_new": false,
-              "sub_tag": "BGF리테일"
             }
           ]
         },
         "3m": {
           "label": "분기",
           "days": 90,
-          "count": 95,
+          "count": 94,
           "summary_lines": [
-            "제공된 기사 내 BGF로지스에 직접 해당하는 개별 상세 정보가 확인되지 않아 분석에서 제외되었습니다."
+            "BGF리테일은 제33회 기업혁신대상에서 발주 및 물류 혁신을 인정받아 대통령상을 수상하였으며, 양산시와 함께 진행한 편의점 연계 자살예방 캠페인으로 국무총리상을 받았다.",
+            "점포 관리 앱인 CU스쿨에서 한 달 사이 두 차례 개인정보 유출 사고가 발생하면서 점주와 근무자 등 4만 8천여 명의 정보가 노출되어 전사 보안 체계 재점검에 나섰다.",
+            "증권가에서는 4분기 영업이익 증가 전망과 함께 편의점 업황이 바닥을 다지고 있으며 실적 안정성과 내년 영업이익 성장에 대한 기대를 나타냈다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -11404,7 +11347,7 @@
             "인프라·센터": 3,
             "기술·AI·자동화": 7,
             "서비스·영업": 13,
-            "ESG·채용·기타": 54
+            "ESG·채용·기타": 53
           },
           "articles": [
             {
@@ -12250,15 +12193,6 @@
               "source": "에너지경제신문",
               "published_at": "2026-10-05",
               "category": "서비스·영업",
-              "is_new": false,
-              "sub_tag": "BGF리테일"
-            },
-            {
-              "title": "[디-테일] BGF의 복잡한 셈법···④지주사 ‘곳간’ 전락한 BGF리테일",
-              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5LZkVsRS1SS2VERTJXLXFqWjF3a0VZMkt3UXAzdUVuWGNpcXVwN0lja1Z5T0h2b04xRklEZFhwOUdiNzVpTnNJX1hyc0pyUng0Q2hlQjhWREk5aVZyd3daWVJ6ekNUNHpqbU43Q0ZZaTXSAXRBVV95cUxOMkdCRi0xbS1kT2hLa1FCUW5uS2VBUklEdV81T1FJRlRuc1lqRkhFU19xT3V1MnRxNGxOSENQYmZLT1ZtcWRyMWhiM09ERGM4WDlNRnFSM1o0TlhIRXc2akZNejR2dHBnMEFwZzlWQmFyVmFfNA?oc=5",
-              "source": "이뉴스투데이",
-              "published_at": "2026-10-02",
-              "category": "ESG·채용·기타",
               "is_new": false,
               "sub_tag": "BGF리테일"
             }
