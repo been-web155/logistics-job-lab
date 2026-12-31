@@ -1,10 +1,10 @@
 {
   "app_name": "LogiScope",
-  "last_checked_at": "2027-01-01T00:44:35+09:00",
-  "last_updated_at": "2027-01-01T00:35:10+09:00",
-  "total_count": 85,
+  "last_checked_at": "2027-01-01T07:21:23+09:00",
+  "last_updated_at": "2027-01-01T07:21:23+09:00",
+  "total_count": 86,
   "source_counts": {
-    "news": 70,
+    "news": 71,
     "kiet": 12,
     "naver_research": 3,
     "thesis": 0
@@ -44,7 +44,7 @@
       "code": "C",
       "name": "최근 이슈",
       "short_desc": "배송 체계·규제·운임·인력 등 현업 핵심 현안",
-      "count": 56,
+      "count": 57,
       "has_new": true,
       "last_updated_at": "2027-01-01",
       "latest_summary": "국내 최초 자율주행 트럭이 택배 유상운송 첫 허가를 받으며 물류 산업 변화 신호탄을 쏘아 올렸다. 이번 국내 최초 자율주행 트럭의 택배 유상운송 허가는 택배 및 운송 부문의 새로운 운영 환경 변화를 보여준다.",
@@ -107,6 +107,24 @@
       ],
       "job_impact": "제조업 생산 거점과 항만·공항 인프라 연계를 통한 SCM 최적화 및 복합 물류 거점 운영 전략 수립에 시사점을 제공한다.",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBLOXVzYXVTeUxwTHNLcmFuT0hGTVNjV3B6cWhEOG5kT3hfSmpfdjFvVXliZ3E2QkhmcEExVEFMSzFjRl9RbzJzSGtGNW5za3U3VmE1Q3djdTc5MkFqdkI4ZWF4SXVmV0NJMmc0Q0VmWHdzSzJxZlctbg?oc=5"
+    },
+    {
+      "id": "news-c7337305ea7c",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "세명일보",
+      "date": "2026-12-30",
+      "added_at": "2027-01-01",
+      "title": "영남이공대, 쿠팡풀필먼트서비스와 교육 취업 연계 강화",
+      "summary": "영남이공대는 쿠팡풀필먼트서비스와 협력하여 교육 및 취업 연계를 강화하는 활동을 추진한다. 이를 통해 양 기관은 현장 맞춤형 인재 양성과 고용 연계 방안을 모색할 예정이다.",
+      "tags": [
+        "풀필먼트",
+        "교육연계",
+        "취업연계"
+      ],
+      "job_impact": "풀필먼트 현장 운영 직무에서 요구되는 실무형 인력 수급과 채용 연계에 직접적인 영향을 미치며, 센터 운영 인력 확보 전략 수립에 시사점을 제공한다.",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE53RnFra1lyRmpYaHVlWm94cHg5dDc5YUo2ZTJhNW1WeEhmWjZYX3JDb1FFWkRfblBCTmQ4ODVMZnd0Uy1VTFcwc08wYkZ5WFVjWWg2WXF3UmhsMzQ2bDN6eFpUYmU5bWYyVnJLREU0cGM?oc=5"
     },
     {
       "id": "news-bcd9bf24994e",
