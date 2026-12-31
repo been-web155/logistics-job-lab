@@ -147,6 +147,18 @@ a {
   transition: fill 0.6s ease;
 }
 
+.scene-svg .svg-ink-fill {
+  fill: var(--ink-color);
+}
+
+.scene-svg .signal-green {
+  fill: #4ADE80;
+}
+
+.scene-svg .signal-amber {
+  fill: #FEF08A;
+}
+
 .scene-svg .day-only {
   opacity: 1;
   transition: opacity 0.6s ease;

@@ -1668,34 +1668,45 @@
       }
     }
 
-    // --- 고가 하이패스 갠트리 (트러스 구조 + 표지판 2개 + 다크 모드 신호등) ---
+    // --- 고가 하이패스 갠트리 (원래 시안 복원: 트러스 + 검은 직각 표지판 2개 + 중앙 원형 신호등, 트럭 통과 여유 확보) ---
     const gxL = -(roadHalfW + 0.52);
     const gxR = roadHalfW + 0.52;
-    const gTop = 2.65;
-    const gBot = 2.18;
+    const gp = projectWorld(0, 0, gantryZ);
+    const gpLeftEdge = projectWorld(gxL, 0, gantryZ);
+    const gpRightEdge = projectWorld(gxR, 0, gantryZ);
+    const gpRoadHalfW = roadHalfW * gp.s;
 
-    const lb1 = projectWorld(gxL, 0, gantryZ);
-    const lb2 = projectWorld(gxL + 0.16, 0, gantryZ);
-    const lt2 = projectWorld(gxL + 0.16, gTop, gantryZ);
-    const lt1 = projectWorld(gxL, gTop, gantryZ);
-
-    const rb1 = projectWorld(gxR - 0.16, 0, gantryZ);
-    const rb2 = projectWorld(gxR, 0, gantryZ);
-    const rt2 = projectWorld(gxR, gTop, gantryZ);
-    const rt1 = projectWorld(gxR - 0.16, gTop, gantryZ);
+    const truckMaxPx = 128 * (gp.s * 0.0145);
+    const gBeamH = Math.max(5.5, Math.min(11, 0.14 * gp.s));
+    const gSignW = Math.max(24, Math.min(62, gpRoadHalfW * 0.64));
+    const gSignH = Math.max(11, Math.min(20, 0.28 * gp.s));
+    const gHeight = Math.max(
+      72,
+      Math.min(195, Math.max(2.6 * gp.s, truckMaxPx + gBeamH + gSignH * 0.65 + 24))
+    );
+    const gTopY = gp.y - gHeight;
+    const gBotY = gTopY + gBeamH;
+    const gSignY = gTopY - gSignH * 0.35;
+    const colW = Math.max(5, Math.min(11, 0.16 * gp.s));
 
     // 좌/우 기둥
     els.layerGantry.appendChild(
-      svgEl("polygon", {
-        points: pts([lb1, lb2, lt2, lt1]),
+      svgEl("rect", {
+        x: gpLeftEdge.x.toFixed(1),
+        y: gTopY.toFixed(1),
+        width: colW.toFixed(1),
+        height: gHeight.toFixed(1),
         class: "tone-shade",
         stroke: "#111111",
         "stroke-width": "2.2",
       })
     );
     els.layerGantry.appendChild(
-      svgEl("polygon", {
-        points: pts([rb1, rb2, rt2, rt1]),
+      svgEl("rect", {
+        x: (gpRightEdge.x - colW).toFixed(1),
+        y: gTopY.toFixed(1),
+        width: colW.toFixed(1),
+        height: gHeight.toFixed(1),
         class: "tone-shade",
         stroke: "#111111",
         "stroke-width": "2.2",
@@ -1703,13 +1714,14 @@
     );
 
     // 상부 트러스 빔
-    const bBL = projectWorld(gxL, gBot, gantryZ);
-    const bBR = projectWorld(gxR, gBot, gantryZ);
-    const bTR = projectWorld(gxR, gTop, gantryZ);
-    const bTL = projectWorld(gxL, gTop, gantryZ);
+    const beamX = gpLeftEdge.x;
+    const beamW = gpRightEdge.x - gpLeftEdge.x;
     els.layerGantry.appendChild(
-      svgEl("polygon", {
-        points: pts([bBL, bBR, bTR, bTL]),
+      svgEl("rect", {
+        x: beamX.toFixed(1),
+        y: gTopY.toFixed(1),
+        width: beamW.toFixed(1),
+        height: gBeamH.toFixed(1),
         class: "tone-surface",
         stroke: "#111111",
         "stroke-width": "2.2",
@@ -1719,76 +1731,71 @@
     // 트러스 지그재그 대각선
     const trussSteps = 10;
     for (let i = 0; i < trussSteps; i++) {
-      const tx0 = gxL + ((gxR - gxL) * i) / trussSteps;
-      const tx1 = gxL + ((gxR - gxL) * (i + 1)) / trussSteps;
-      const pA = projectWorld(tx0, i % 2 === 0 ? gBot : gTop, gantryZ);
-      const pB = projectWorld(tx1, i % 2 === 0 ? gTop : gBot, gantryZ);
+      const tx0 = beamX + (beamW * i) / trussSteps;
+      const tx1 = beamX + (beamW * (i + 1)) / trussSteps;
       els.layerGantry.appendChild(
         svgEl("line", {
-          x1: pA.x.toFixed(1),
-          y1: pA.y.toFixed(1),
-          x2: pB.x.toFixed(1),
-          y2: pB.y.toFixed(1),
+          x1: tx0.toFixed(1),
+          y1: (i % 2 === 0 ? gBotY : gTopY).toFixed(1),
+          x2: tx1.toFixed(1),
+          y2: (i % 2 === 0 ? gTopY : gBotY).toFixed(1),
           stroke: "#111111",
           "stroke-width": "1.3",
         })
       );
     }
 
-    // 표지판 2개 + 다크 모드 신호등 (#4ADE80 / #FEF08A)
-    const signs = [
-      { x0: -1.85, x1: -0.25, label: "HUB 01", sigColor: "#4ADE80" },
-      { x0: 0.25, x1: 1.85, label: "HI-PASS", sigColor: "#FEF08A" },
+    // 원래 시안 표지판 2개 (검은 배경 + 2px 안쪽 밝은 테두리 + 중앙 원형 신호등 1개, 텍스트/매달린 박스 없음)
+    const gLeftX = sceneState.cx - gpRoadHalfW * 0.46;
+    const gRightX = sceneState.cx + gpRoadHalfW * 0.46;
+    const sigR = Math.max(1.8, Math.min(4.2, 0.048 * gp.s));
+    const signSpecs = [
+      { cx: gLeftX, sigClass: "signal-green dark-only" },
+      { cx: gRightX, sigClass: "signal-amber dark-only" },
     ];
-    for (const s of signs) {
-      const sp1 = projectWorld(s.x0, gBot - 0.08, gantryZ);
-      const sp2 = projectWorld(s.x1, gBot - 0.08, gantryZ);
-      const sp3 = projectWorld(s.x1, gTop + 0.14, gantryZ);
-      const sp4 = projectWorld(s.x0, gTop + 0.14, gantryZ);
-      els.layerGantry.appendChild(
-        svgEl("polygon", {
-          points: pts([sp1, sp2, sp3, sp4]),
-          class: "tone-surface",
-          stroke: "#111111",
-          "stroke-width": "2",
-        })
-      );
-      const sc = projectWorld((s.x0 + s.x1) / 2, (gBot + gTop) / 2, gantryZ);
-      const fs = Math.max(8, Math.min(13, Math.round((sp2.x - sp1.x) * 0.17)));
-      els.layerGantry.appendChild(
-        svgEl(
-          "text",
-          {
-            x: sc.x.toFixed(1),
-            y: (sc.y + fs * 0.32).toFixed(1),
-            fill: "#111111",
-            "font-family": "ui-monospace, Consolas, monospace",
-            "font-size": fs,
-            "font-weight": "900",
-            "text-anchor": "middle",
-          },
-          s.label
-        )
-      );
 
-      // 하단 신호등
-      const sigPos = projectWorld((s.x0 + s.x1) / 2, gBot - 0.19, gantryZ);
+    for (const s of signSpecs) {
+      const sx = s.cx - gSignW / 2;
+      const cy = gSignY + gSignH / 2;
       els.layerGantry.appendChild(
         svgEl("rect", {
-          x: (sigPos.x - 6).toFixed(1),
-          y: (sigPos.y - 4).toFixed(1),
-          width: "12",
-          height: "8",
-          fill: "#111111",
+          x: sx.toFixed(1),
+          y: gSignY.toFixed(1),
+          width: gSignW.toFixed(1),
+          height: gSignH.toFixed(1),
+          class: "svg-ink-fill",
+          stroke: "#111111",
+          "stroke-width": "1.6",
         })
       );
       els.layerGantry.appendChild(
+        svgEl("rect", {
+          x: (sx + 2).toFixed(1),
+          y: (gSignY + 2).toFixed(1),
+          width: Math.max(4, gSignW - 4).toFixed(1),
+          height: Math.max(4, gSignH - 4).toFixed(1),
+          fill: "none",
+          stroke: "var(--surface-fill)",
+          "stroke-width": "1.2",
+        })
+      );
+      // 낮 모드 기본 소등 원형 윤곽
+      els.layerGantry.appendChild(
         svgEl("circle", {
-          cx: sigPos.x.toFixed(1),
-          cy: sigPos.y.toFixed(1),
-          r: "2.8",
-          fill: s.sigColor,
-          class: "dark-only",
+          cx: s.cx.toFixed(1),
+          cy: cy.toFixed(1),
+          r: sigR.toFixed(2),
+          fill: "var(--surface-deep)",
+          "fill-opacity": "0.4",
+        })
+      );
+      // 다크 모드 점등 신호등
+      els.layerGantry.appendChild(
+        svgEl("circle", {
+          cx: s.cx.toFixed(1),
+          cy: cy.toFixed(1),
+          r: sigR.toFixed(2),
+          class: s.sigClass,
         })
       );
     }
