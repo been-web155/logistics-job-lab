@@ -92,8 +92,8 @@ a {
 
 .intro-brand-area {
   position: absolute;
-  top: 9%;
-  left: 5.5%;
+  top: 5.5%;
+  left: 5%;
   z-index: 2;
   pointer-events: none;
 }
@@ -102,9 +102,9 @@ a {
   margin: 0;
   display: flex;
   flex-direction: column;
-  font-size: clamp(54px, 8.2vw, 118px);
+  font-size: clamp(2.4rem, min(5.4vw, 9.5vh), 5.0rem);
   font-weight: 900;
-  line-height: 0.92;
+  line-height: 0.96;
   letter-spacing: -0.04em;
   color: var(--ink-color);
 }
@@ -259,12 +259,12 @@ body.is-evening .scene-svg .dark-only {
 
 @media (max-width: 640px) {
   .intro-brand-area {
-    top: 5.5%;
-    left: 6.5%;
+    top: 4.5%;
+    left: 6%;
   }
 
   .intro-wordmark {
-    font-size: clamp(42px, 12vw, 60px);
+    font-size: clamp(2.2rem, 11.2vw, 3.0rem);
   }
 }
 

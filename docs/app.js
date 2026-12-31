@@ -1150,8 +1150,9 @@
     );
 
     // 에이프런 점선 주차/베이 안내선
+    const apronSpan = apronZFar - apronZNear;
     for (let i = 0; i < 3; i++) {
-      const zBay = apronZNear + 0.55 + i * 0.92;
+      const zBay = apronZNear + apronSpan * (0.2 + i * 0.3);
       const b1 = projectWorld(hubRightX + 0.12, 0, zBay);
       const b2 = projectWorld(-roadHalfW - 0.42, 0, zBay);
       els.layerRoad.appendChild(
@@ -1241,13 +1242,14 @@
     if (!els.layerHub) return;
     els.layerHub.innerHTML = "";
 
-    const { roadHalfW, apronZNear, apronZFar } = sceneState;
+    const { roadHalfW, apronZNear, apronZFar, camH, isMobile } = sceneState;
     const xRight = -roadHalfW - 2.35;
     const xLeft = xRight - 4.2;
-    const zNearH = apronZNear + 0.15;
-    const zFarH = apronZFar - 0.15;
-    const wallH = 2.05;
-    const parapetH = 2.25;
+    const zNearH = sceneState.zFar * 0.22;
+    const zFarH = sceneState.zFar * 0.58;
+    const roofRatio = isMobile ? 0.50 : 0.48;
+    const wallH = camH * roofRatio;
+    const parapetH = camH * (roofRatio + 0.05);
 
     // 1. 바닥 그림자
     const sh1 = projectWorld(xLeft - 0.5, 0, zNearH);
@@ -1279,9 +1281,9 @@
     // 우측 3개 로딩 도크 셔터 + 다크 모드 에이프런 빛 번짐 (fill-opacity: 0.22)
     const dockSpan = (zFarH - zNearH) / 3;
     for (let i = 0; i < 3; i++) {
-      const dz1 = zNearH + i * dockSpan + 0.16;
-      const dz2 = zNearH + (i + 1) * dockSpan - 0.16;
-      const dH = 1.08;
+      const dz1 = zNearH + i * dockSpan + 0.18;
+      const dz2 = zNearH + (i + 1) * dockSpan - 0.18;
+      const dH = wallH * 0.54;
       const dp1 = projectWorld(xRight, 0, dz1);
       const dp2 = projectWorld(xRight, 0, dz2);
       const dp3 = projectWorld(xRight, dH, dz2);
@@ -1344,10 +1346,10 @@
     }
 
     // 경사 캐노피 (로딩 도크 상부)
-    const cn1 = projectWorld(xRight, 1.38, zNearH + 0.06);
-    const cn2 = projectWorld(xRight, 1.38, zFarH - 0.06);
-    const cn3 = projectWorld(xRight + 0.62, 1.20, zFarH - 0.06);
-    const cn4 = projectWorld(xRight + 0.62, 1.20, zNearH + 0.06);
+    const cn1 = projectWorld(xRight, wallH * 0.68, zNearH + 0.06);
+    const cn2 = projectWorld(xRight, wallH * 0.68, zFarH - 0.06);
+    const cn3 = projectWorld(xRight + 0.62, wallH * 0.58, zFarH - 0.06);
+    const cn4 = projectWorld(xRight + 0.62, wallH * 0.58, zNearH + 0.06);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([cn1, cn2, cn3, cn4]),
@@ -1432,10 +1434,12 @@
     );
 
     // 수평 사무실 창문 스트립
-    const win1 = projectWorld(xLeft + 0.45, 1.05, zNearH);
-    const win2 = projectWorld(xRight - 0.35, 1.05, zNearH);
-    const win3 = projectWorld(xRight - 0.35, 1.48, zNearH);
-    const win4 = projectWorld(xLeft + 0.45, 1.48, zNearH);
+    const winBot = wallH * 0.50;
+    const winTop = wallH * 0.72;
+    const win1 = projectWorld(xLeft + 0.45, winBot, zNearH);
+    const win2 = projectWorld(xRight - 0.35, winBot, zNearH);
+    const win3 = projectWorld(xRight - 0.35, winTop, zNearH);
+    const win4 = projectWorld(xLeft + 0.45, winTop, zNearH);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([win1, win2, win3, win4]),
@@ -1447,8 +1451,8 @@
     // 창문 멀리언
     for (let m = 1; m <= 3; m++) {
       const mx = xLeft + 0.45 + ((xRight - 0.35 - (xLeft + 0.45)) * m) / 4;
-      const m1 = projectWorld(mx, 1.05, zNearH);
-      const m2 = projectWorld(mx, 1.48, zNearH);
+      const m1 = projectWorld(mx, winBot, zNearH);
+      const m2 = projectWorld(mx, winTop, zNearH);
       els.layerHub.appendChild(
         svgEl("line", {
           x1: m1.x.toFixed(1),
@@ -1464,8 +1468,8 @@
     // 정면 출입문
     const dr1 = projectWorld(xRight - 1.05, 0, zNearH);
     const dr2 = projectWorld(xRight - 0.45, 0, zNearH);
-    const dr3 = projectWorld(xRight - 0.45, 0.72, zNearH);
-    const dr4 = projectWorld(xRight - 1.05, 0.72, zNearH);
+    const dr3 = projectWorld(xRight - 0.45, wallH * 0.36, zNearH);
+    const dr4 = projectWorld(xRight - 1.05, wallH * 0.36, zNearH);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([dr1, dr2, dr3, dr4]),
@@ -1476,8 +1480,8 @@
     );
 
     // HUB 01 스텐실 텍스트
-    const hubTextPos = projectWorld(xRight - 1.35, 1.72, zNearH);
-    const hubFontSize = Math.max(11, Math.min(20, Math.round((fw2.x - fw1.x) * 0.11)));
+    const hubTextPos = projectWorld(xRight - 1.35, wallH * 0.86, zNearH);
+    const hubFontSize = Math.max(10, Math.min(18, Math.round((fw2.x - fw1.x) * 0.105)));
     els.layerHub.appendChild(
       svgEl(
         "text",
@@ -1495,12 +1499,12 @@
       )
     );
 
-    // 5. 옥상 코너 관제실 + 안테나 + 점멸 안전등 (#FB7185, 다크 모드)
+    // 5. 옥상 코너 관제실 (roofH + 0.18) + 안테나 + 점멸 안전등 (#FB7185, 다크 모드)
     const cxL = xRight - 1.55;
     const cxR = xRight - 0.25;
     const czN = zNearH + 0.12;
-    const czF = zNearH + 0.95;
-    const ctrlH = parapetH + 0.72;
+    const czF = zNearH + 1.05;
+    const ctrlH = camH * (roofRatio + 0.18);
 
     // 관제실 우측 면
     const cs1 = projectWorld(cxR, parapetH, czN);
@@ -1531,10 +1535,10 @@
     );
 
     // 관제실 창문
-    const cw1 = projectWorld(cxL + 0.16, parapetH + 0.22, czN);
-    const cw2 = projectWorld(cxR - 0.16, parapetH + 0.22, czN);
-    const cw3 = projectWorld(cxR - 0.16, ctrlH - 0.16, czN);
-    const cw4 = projectWorld(cxL + 0.16, ctrlH - 0.16, czN);
+    const cw1 = projectWorld(cxL + 0.16, parapetH + (ctrlH - parapetH) * 0.25, czN);
+    const cw2 = projectWorld(cxR - 0.16, parapetH + (ctrlH - parapetH) * 0.25, czN);
+    const cw3 = projectWorld(cxR - 0.16, ctrlH - (ctrlH - parapetH) * 0.22, czN);
+    const cw4 = projectWorld(cxL + 0.16, ctrlH - (ctrlH - parapetH) * 0.22, czN);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([cw1, cw2, cw3, cw4]),
@@ -1546,7 +1550,7 @@
 
     // 안테나 마스트 & 안전등
     const antBase = projectWorld(cxR - 0.32, ctrlH, czN + 0.15);
-    const antTop = projectWorld(cxR - 0.32, ctrlH + 0.68, czN + 0.15);
+    const antTop = projectWorld(cxR - 0.32, ctrlH + camH * 0.12, czN + 0.15);
     els.layerHub.appendChild(
       svgEl("line", {
         x1: antBase.x.toFixed(1),
@@ -1932,6 +1936,8 @@
     sceneState.camH = 2.35;
     sceneState.focal = (H - sceneState.vpY) / sceneState.camH;
     sceneState.roadHalfW = sceneState.isMobile ? 1.85 : 2.25;
+    sceneState.apronZNear = sceneState.zFar * 0.22 - 0.15;
+    sceneState.apronZFar = sceneState.zFar * 0.58 + 0.15;
 
     els.sceneSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
