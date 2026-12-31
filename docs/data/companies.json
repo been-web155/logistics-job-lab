@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 19:32 KST",
+  "updated_at": "2026-12-31 23:07 KST",
   "schedule_note": "매일 06:50 자동 갱신",
   "categories": [
     "실적·재무",
@@ -23,33 +23,41 @@
   "companies": [
     {
       "name": "롯데글로벌로지스",
-      "today_new_count": 0,
-      "latest_published_at": "2026-12-30",
+      "today_new_count": 1,
+      "latest_published_at": "2026-12-31",
       "counts": {
-        "1m": 37,
-        "3m": 82,
-        "6m": 123,
-        "1y": 162
+        "1m": 38,
+        "3m": 83,
+        "6m": 124,
+        "1y": 163
       },
       "periods": {
         "1m": {
           "label": "1개월",
           "days": 30,
-          "count": 37,
+          "count": 38,
           "summary_lines": [
-            "롯데글로벌로지스는 마스오토와 협력하여 국내 최초로 인천과 울산을 잇는 자율주행 트레일러 화물운송을 본격적으로 시작했다.",
-            "인도네시아 현지 인력 확충과 포워딩 및 물류 운영 경력 채용을 통해 동남아 지역의 물류 경쟁력을 한층 더 강화하였다.",
-            "소비자중심경영 인증을 물류업계에서 유일하게 재지정받았으며 인공지능 고객서비스 고도화와 자원순환 나눔 캠페인을 전개했다."
+            "롯데글로벌로지스는 마스오토와 협력하여 국내 최초로 인천과 울산 간 800킬로미터 구간에서 자율주행 트레일러 화물운송을 본격적으로 시작하였다.",
+            "인도네시아 현지 인력을 확충하고 동남아 물류 경쟁력을 강화하는 한편 포워딩 및 시설관리 분야의 경력 채용과 인턴 전형을 진행했다.",
+            "소비자중심경영 사업자에 재지정되면서 인공지능 기반의 고객서비스 고도화를 추진하였고 플라스틱 장난감 선순환 캠페인 등 사회공헌을 펼쳤다."
           ],
           "summary_source": "gemini",
           "category_counts": {
             "실적·재무": 1,
             "인프라·센터": 2,
             "기술·AI·자동화": 14,
-            "서비스·영업": 20,
+            "서비스·영업": 21,
             "ESG·채용·기타": 0
           },
           "articles": [
+            {
+              "title": "권순근 롯데글로벌로지스 대표(왼쪽)와 이훈석 롯데글로벌로지스 라스트마일기획부문장",
+              "url": "https://news.google.com/rss/articles/CBMixwdBVV95cUxPc1Y4ajBIWnJMdWp0WHlZQ2JvaUtEOWtXV3lWdXd3YXl0SVpWTEJKSVBHYmdFMWFKZEhCY19PWGk3ZVVnWWtaQmJZU0VuYVA0SkF5b0wxckdpLTFmTjc2MzlWckI3SEp2SWNGcjNTSElxRUU1c2NsNld1RzI5WUFuR0J1TVFUX0tlMFludWJ6TUVuTkxMNTdaaXpDN1B6YzBVUW9KUjB1aW4zU2twVy1Xdmd5M0c5LUcyTE9TU0xzVnQ3V2FLdExwUEZkNDhUZ0VScVQ5SU1qS3laSzF0M1NGaVh2SEsxLWRrT0lmc2tYWUJYRGRmNWVKSnBNVnhfcThITmZNOVp4WmFETjc3YW5nLUFTeWpOR3UtbjlYMmJyNDNsRlcwN3U0UG9ZTTVhc3l4Zy1ZT1habjhTX3dnY0lzMVNOVHozczVwZm5ibDNkVWxpYjFvVTUxLWN3bUh2ek5VN1EyRllUZDFITFZmd1RZRDE5Z3FDYWtpM0RSUHU3dXU4dTJMWWpxQWpKYll3UFVPY2hGY1A5X0JCcGtpcE5NUUdsVXV4TXpLMkt5aVVVTjl3ZDVYMWMzRGpVaTFUb0xQQjNpUVhodEtlUXlKZHdyNy1VQjQ1VTVvQmM4OEsyajVMTnI3RzBNN3NEcEYwckJQNDRuaTJLYjk0WmduOWlvUlBKUi1xSk83V0VNb2RoYUVQTWl0Tmc1QW9iMnZmSlB6NlIxS1pRX0ttdFdRWmJPeWpqQnI3RUl0UVNpSEZaQVhkRmdSTzJvbWZNWTctSUtPZXdVWjlpeEZoRmdFT2ZINGpwQzM2TTVpOFB4X3cyZzhWMXRrOUg5U1NCUk5PRkxtTmZRQWFBVWgxRFZMUkxKSUJmd2lReDNxM3hjS3FjTGhzUThQTzJjOHhxcXZ5NHpBSjEteEFCeVpxbzlIZVB3LVVCenpzSW5fTFA3LUR1Q082QXlkUzlzOUVrOE1uZktPWVNicDUxYUMwUGlYZTUtdHZ0M0hxSkZyZkIyeWNieXpDZ3BrMzI0ZE05RnBIWkpIaFVza0k5ZUVyZFpzelZuaThXUHhRTWtTYkVYdV9iR28ySF9fdDJtYXh0NUZkVi1XZ2IxWTZVeWVVNVBuLXk3bVh2OEhELUl6TWVKRDdRTWVVb0NCSVB5SWpQa1hXa3lWLVp0MjRnOW85SGZKYkRTT0s5NGZPZ2k3RkFjZUg0dGNpdUNKSDlRZ3JZZjNwUmRrVVNNV2phemtpdm1BaWR5ZmtTN0tHdkZTeUlsYjgwVU1SV180OWM4?oc=5",
+              "source": "전자신문",
+              "published_at": "2026-12-31",
+              "category": "서비스·영업",
+              "is_new": true
+            },
             {
               "title": "롯데글로벌로지스, 포워딩·시설관리·물류 운영 경력 채용",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XMUotWE40c2JNcEYyX0dYRjV4YWRGZUVodHB4cFpua3A3aXphZ20yUENyTzBaZTNBZFJobGc2cVBESlVVQVlwMEFER1BjSG9ZLU50RTVGZkVkb1NSSWY5WUZmb2pWTkhQN0V1ODZ30gFyQVVfeXFMTzN6cjZ5dzlYLWl0a1p1V0czX0lXc1p0RkhlQjEwZzlTVGZtajBpa0FsenFhTGczTGlnUnNzbGJGaEFWaDcwV2JkUi00b2ZPWldNdHoxX1IwUkt0NHNWbTdfQkx5TWNXdExiYXVmNnpqTXN3?oc=5",
@@ -351,22 +359,29 @@
         "3m": {
           "label": "분기",
           "days": 90,
-          "count": 82,
+          "count": 83,
           "summary_lines": [
-            "롯데글로벌로지스는 마스오토와 협력하여 국내 최초로 인천과 울산을 오가는 자율주행 트레일러 화물운송을 본격적으로 시작했다.",
-            "인도네시아 현지 인력을 확충하고 포워딩 및 물류 운영 경력을 채용하는 등 동남아시아 지역의 물류 경쟁력을 강화하고 있다.",
-            "소비자중심경영 사업자 재지정을 획득하고 인공지능 고객서비스를 고도화하는 한편 취약계층 아동을 위한 장난감 나눔 캠페인을 진행했다.",
-            "권순근 신임 대표이사가 내정된 가운데 기업공개 완주를 위한 재무안정성 확보와 특수화물을 통한 수익성 개선이 과제로 대두되었다."
+            "롯데글로벌로지스는 마스오토와 협력하여 국내 최초로 자율주행 트레일러 화물운송을 본격적으로 시작했다.",
+            "소비자중심경영 사업자 재지정을 달성하고 AI 고객서비스 고도화 및 취약계층 아동 장난감 나눔 캠페인을 전개했다.",
+            "인도네시아 현지 인력을 확충하며 동남아시아 물류 경쟁력을 강화하는 동시에 관련 경력 및 인턴 채용을 진행했다."
           ],
           "summary_source": "gemini",
           "category_counts": {
             "실적·재무": 5,
             "인프라·센터": 5,
             "기술·AI·자동화": 23,
-            "서비스·영업": 49,
+            "서비스·영업": 50,
             "ESG·채용·기타": 0
           },
           "articles": [
+            {
+              "title": "권순근 롯데글로벌로지스 대표(왼쪽)와 이훈석 롯데글로벌로지스 라스트마일기획부문장",
+              "url": "https://news.google.com/rss/articles/CBMixwdBVV95cUxPc1Y4ajBIWnJMdWp0WHlZQ2JvaUtEOWtXV3lWdXd3YXl0SVpWTEJKSVBHYmdFMWFKZEhCY19PWGk3ZVVnWWtaQmJZU0VuYVA0SkF5b0wxckdpLTFmTjc2MzlWckI3SEp2SWNGcjNTSElxRUU1c2NsNld1RzI5WUFuR0J1TVFUX0tlMFludWJ6TUVuTkxMNTdaaXpDN1B6YzBVUW9KUjB1aW4zU2twVy1Xdmd5M0c5LUcyTE9TU0xzVnQ3V2FLdExwUEZkNDhUZ0VScVQ5SU1qS3laSzF0M1NGaVh2SEsxLWRrT0lmc2tYWUJYRGRmNWVKSnBNVnhfcThITmZNOVp4WmFETjc3YW5nLUFTeWpOR3UtbjlYMmJyNDNsRlcwN3U0UG9ZTTVhc3l4Zy1ZT1habjhTX3dnY0lzMVNOVHozczVwZm5ibDNkVWxpYjFvVTUxLWN3bUh2ek5VN1EyRllUZDFITFZmd1RZRDE5Z3FDYWtpM0RSUHU3dXU4dTJMWWpxQWpKYll3UFVPY2hGY1A5X0JCcGtpcE5NUUdsVXV4TXpLMkt5aVVVTjl3ZDVYMWMzRGpVaTFUb0xQQjNpUVhodEtlUXlKZHdyNy1VQjQ1VTVvQmM4OEsyajVMTnI3RzBNN3NEcEYwckJQNDRuaTJLYjk0WmduOWlvUlBKUi1xSk83V0VNb2RoYUVQTWl0Tmc1QW9iMnZmSlB6NlIxS1pRX0ttdFdRWmJPeWpqQnI3RUl0UVNpSEZaQVhkRmdSTzJvbWZNWTctSUtPZXdVWjlpeEZoRmdFT2ZINGpwQzM2TTVpOFB4X3cyZzhWMXRrOUg5U1NCUk5PRkxtTmZRQWFBVWgxRFZMUkxKSUJmd2lReDNxM3hjS3FjTGhzUThQTzJjOHhxcXZ5NHpBSjEteEFCeVpxbzlIZVB3LVVCenpzSW5fTFA3LUR1Q082QXlkUzlzOUVrOE1uZktPWVNicDUxYUMwUGlYZTUtdHZ0M0hxSkZyZkIyeWNieXpDZ3BrMzI0ZE05RnBIWkpIaFVza0k5ZUVyZFpzelZuaThXUHhRTWtTYkVYdV9iR28ySF9fdDJtYXh0NUZkVi1XZ2IxWTZVeWVVNVBuLXk3bVh2OEhELUl6TWVKRDdRTWVVb0NCSVB5SWpQa1hXa3lWLVp0MjRnOW85SGZKYkRTT0s5NGZPZ2k3RkFjZUg0dGNpdUNKSDlRZ3JZZjNwUmRrVVNNV2phemtpdm1BaWR5ZmtTN0tHdkZTeUlsYjgwVU1SV180OWM4?oc=5",
+              "source": "전자신문",
+              "published_at": "2026-12-31",
+              "category": "서비스·영업",
+              "is_new": true
+            },
             {
               "title": "롯데글로벌로지스, 포워딩·시설관리·물류 운영 경력 채용",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XMUotWE40c2JNcEYyX0dYRjV4YWRGZUVodHB4cFpua3A3aXphZ20yUENyTzBaZTNBZFJobGc2cVBESlVVQVlwMEFER1BjSG9ZLU50RTVGZkVkb1NSSWY5WUZmb2pWTkhQN0V1ODZ30gFyQVVfeXFMTzN6cjZ5dzlYLWl0a1p1V0czX0lXc1p0RkhlQjEwZzlTVGZtajBpa0FsenFhTGczTGlnUnNzbGJGaEFWaDcwV2JkUi00b2ZPWldNdHoxX1IwUkt0NHNWbTdfQkx5TWNXdExiYXVmNnpqTXN3?oc=5",
@@ -1028,21 +1043,30 @@
         "6m": {
           "label": "반기",
           "days": 180,
-          "count": 123,
+          "count": 124,
           "summary_lines": [
-            "롯데글로벌로지스는 마스오토와 협력하여 국내 최초로 인천과 울산을 잇는 800킬로미터 구간의 자율주행 트레일러 화물운송을 본격적으로 시작했다.",
-            "물류업계에서 유일하게 소비자중심경영 인증을 재지정받았으며 AI 고객서비스 고도화와 함께 플라스틱 장난감 선순환 캠페인 등 사회공헌 활동을 전개했다.",
-            "권순근 신임 대표이사가 내정된 가운데 인도네시아 현지 인력 확충을 통한 동남아 물류 경쟁력 강화와 포워딩 및 시설관리 부문 채용을 진행했다."
+            "최근 반기 기준 롯데글로벌로지스 관련 실제 수집 기사는 총 124건이며, 서비스·영업 79건, 기술·AI·자동화 30건, 실적·재무 8건 순으로 비중이 높습니다.",
+            "[서비스·영업] 권순근 롯데글로벌로지스 대표(왼쪽)와 이훈석 롯데글로벌로지스 라스트마일기획부문장 (전자신문, 2026-12-31)",
+            "[인프라·센터] 롯데글로벌로지스, 인니 현지 인력 확충…동남아 물류 경쟁력 강화 (더구루, 2026-12-29)",
+            "[기술·AI·자동화] 롯데글로벌로지스, 마스오토와 국내 최초 ‘자율주행 트레일러’ 화물운송 본격 시동 (코리아데일리, 2026-12-28)"
           ],
-          "summary_source": "gemini",
+          "summary_source": "fallback",
           "category_counts": {
             "실적·재무": 8,
             "인프라·센터": 5,
             "기술·AI·자동화": 30,
-            "서비스·영업": 78,
+            "서비스·영업": 79,
             "ESG·채용·기타": 2
           },
           "articles": [
+            {
+              "title": "권순근 롯데글로벌로지스 대표(왼쪽)와 이훈석 롯데글로벌로지스 라스트마일기획부문장",
+              "url": "https://news.google.com/rss/articles/CBMixwdBVV95cUxPc1Y4ajBIWnJMdWp0WHlZQ2JvaUtEOWtXV3lWdXd3YXl0SVpWTEJKSVBHYmdFMWFKZEhCY19PWGk3ZVVnWWtaQmJZU0VuYVA0SkF5b0wxckdpLTFmTjc2MzlWckI3SEp2SWNGcjNTSElxRUU1c2NsNld1RzI5WUFuR0J1TVFUX0tlMFludWJ6TUVuTkxMNTdaaXpDN1B6YzBVUW9KUjB1aW4zU2twVy1Xdmd5M0c5LUcyTE9TU0xzVnQ3V2FLdExwUEZkNDhUZ0VScVQ5SU1qS3laSzF0M1NGaVh2SEsxLWRrT0lmc2tYWUJYRGRmNWVKSnBNVnhfcThITmZNOVp4WmFETjc3YW5nLUFTeWpOR3UtbjlYMmJyNDNsRlcwN3U0UG9ZTTVhc3l4Zy1ZT1habjhTX3dnY0lzMVNOVHozczVwZm5ibDNkVWxpYjFvVTUxLWN3bUh2ek5VN1EyRllUZDFITFZmd1RZRDE5Z3FDYWtpM0RSUHU3dXU4dTJMWWpxQWpKYll3UFVPY2hGY1A5X0JCcGtpcE5NUUdsVXV4TXpLMkt5aVVVTjl3ZDVYMWMzRGpVaTFUb0xQQjNpUVhodEtlUXlKZHdyNy1VQjQ1VTVvQmM4OEsyajVMTnI3RzBNN3NEcEYwckJQNDRuaTJLYjk0WmduOWlvUlBKUi1xSk83V0VNb2RoYUVQTWl0Tmc1QW9iMnZmSlB6NlIxS1pRX0ttdFdRWmJPeWpqQnI3RUl0UVNpSEZaQVhkRmdSTzJvbWZNWTctSUtPZXdVWjlpeEZoRmdFT2ZINGpwQzM2TTVpOFB4X3cyZzhWMXRrOUg5U1NCUk5PRkxtTmZRQWFBVWgxRFZMUkxKSUJmd2lReDNxM3hjS3FjTGhzUThQTzJjOHhxcXZ5NHpBSjEteEFCeVpxbzlIZVB3LVVCenpzSW5fTFA3LUR1Q082QXlkUzlzOUVrOE1uZktPWVNicDUxYUMwUGlYZTUtdHZ0M0hxSkZyZkIyeWNieXpDZ3BrMzI0ZE05RnBIWkpIaFVza0k5ZUVyZFpzelZuaThXUHhRTWtTYkVYdV9iR28ySF9fdDJtYXh0NUZkVi1XZ2IxWTZVeWVVNVBuLXk3bVh2OEhELUl6TWVKRDdRTWVVb0NCSVB5SWpQa1hXa3lWLVp0MjRnOW85SGZKYkRTT0s5NGZPZ2k3RkFjZUg0dGNpdUNKSDlRZ3JZZjNwUmRrVVNNV2phemtpdm1BaWR5ZmtTN0tHdkZTeUlsYjgwVU1SV180OWM4?oc=5",
+              "source": "전자신문",
+              "published_at": "2026-12-31",
+              "category": "서비스·영업",
+              "is_new": true
+            },
             {
               "title": "롯데글로벌로지스, 포워딩·시설관리·물류 운영 경력 채용",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XMUotWE40c2JNcEYyX0dYRjV4YWRGZUVodHB4cFpua3A3aXphZ20yUENyTzBaZTNBZFJobGc2cVBESlVVQVlwMEFER1BjSG9ZLU50RTVGZkVkb1NSSWY5WUZmb2pWTkhQN0V1ODZ30gFyQVVfeXFMTzN6cjZ5dzlYLWl0a1p1V0czX0lXc1p0RkhlQjEwZzlTVGZtajBpa0FsenFhTGczTGlnUnNzbGJGaEFWaDcwV2JkUi00b2ZPWldNdHoxX1IwUkt0NHNWbTdfQkx5TWNXdExiYXVmNnpqTXN3?oc=5",
@@ -2032,21 +2056,30 @@
         "1y": {
           "label": "1년",
           "days": 365,
-          "count": 162,
+          "count": 163,
           "summary_lines": [
-            "롯데글로벌로지스는 마스오토와 협력하여 국내 최초로 인천과 울산을 잇는 800킬로미터 구간의 자율주행 트레일러 화물운송을 본격적으로 시작했다.",
-            "인도네시아 현지 인력을 확충하고 동남아시아 물류 경쟁력을 강화하는 한편 신임 대표이사에 권순근 본부장을 내정하며 수익성 개선에 나섰다.",
-            "소비자중심경영 인증을 물류업계 유일하게 재지정받았으며 AI 고객서비스 고도화와 플라스틱 장난감 선순환 캠페인 등 사회공헌을 함께 전개했다."
+            "최근 1년 기준 롯데글로벌로지스 관련 실제 수집 기사는 총 163건이며, 서비스·영업 103건, 기술·AI·자동화 35건, 인프라·센터 13건 순으로 비중이 높습니다.",
+            "[서비스·영업] 권순근 롯데글로벌로지스 대표(왼쪽)와 이훈석 롯데글로벌로지스 라스트마일기획부문장 (전자신문, 2026-12-31)",
+            "[인프라·센터] 롯데글로벌로지스, 인니 현지 인력 확충…동남아 물류 경쟁력 강화 (더구루, 2026-12-29)",
+            "[기술·AI·자동화] 롯데글로벌로지스, 마스오토와 국내 최초 ‘자율주행 트레일러’ 화물운송 본격 시동 (코리아데일리, 2026-12-28)"
           ],
-          "summary_source": "gemini",
+          "summary_source": "fallback",
           "category_counts": {
             "실적·재무": 10,
             "인프라·센터": 13,
             "기술·AI·자동화": 35,
-            "서비스·영업": 102,
+            "서비스·영업": 103,
             "ESG·채용·기타": 2
           },
           "articles": [
+            {
+              "title": "권순근 롯데글로벌로지스 대표(왼쪽)와 이훈석 롯데글로벌로지스 라스트마일기획부문장",
+              "url": "https://news.google.com/rss/articles/CBMixwdBVV95cUxPc1Y4ajBIWnJMdWp0WHlZQ2JvaUtEOWtXV3lWdXd3YXl0SVpWTEJKSVBHYmdFMWFKZEhCY19PWGk3ZVVnWWtaQmJZU0VuYVA0SkF5b0wxckdpLTFmTjc2MzlWckI3SEp2SWNGcjNTSElxRUU1c2NsNld1RzI5WUFuR0J1TVFUX0tlMFludWJ6TUVuTkxMNTdaaXpDN1B6YzBVUW9KUjB1aW4zU2twVy1Xdmd5M0c5LUcyTE9TU0xzVnQ3V2FLdExwUEZkNDhUZ0VScVQ5SU1qS3laSzF0M1NGaVh2SEsxLWRrT0lmc2tYWUJYRGRmNWVKSnBNVnhfcThITmZNOVp4WmFETjc3YW5nLUFTeWpOR3UtbjlYMmJyNDNsRlcwN3U0UG9ZTTVhc3l4Zy1ZT1habjhTX3dnY0lzMVNOVHozczVwZm5ibDNkVWxpYjFvVTUxLWN3bUh2ek5VN1EyRllUZDFITFZmd1RZRDE5Z3FDYWtpM0RSUHU3dXU4dTJMWWpxQWpKYll3UFVPY2hGY1A5X0JCcGtpcE5NUUdsVXV4TXpLMkt5aVVVTjl3ZDVYMWMzRGpVaTFUb0xQQjNpUVhodEtlUXlKZHdyNy1VQjQ1VTVvQmM4OEsyajVMTnI3RzBNN3NEcEYwckJQNDRuaTJLYjk0WmduOWlvUlBKUi1xSk83V0VNb2RoYUVQTWl0Tmc1QW9iMnZmSlB6NlIxS1pRX0ttdFdRWmJPeWpqQnI3RUl0UVNpSEZaQVhkRmdSTzJvbWZNWTctSUtPZXdVWjlpeEZoRmdFT2ZINGpwQzM2TTVpOFB4X3cyZzhWMXRrOUg5U1NCUk5PRkxtTmZRQWFBVWgxRFZMUkxKSUJmd2lReDNxM3hjS3FjTGhzUThQTzJjOHhxcXZ5NHpBSjEteEFCeVpxbzlIZVB3LVVCenpzSW5fTFA3LUR1Q082QXlkUzlzOUVrOE1uZktPWVNicDUxYUMwUGlYZTUtdHZ0M0hxSkZyZkIyeWNieXpDZ3BrMzI0ZE05RnBIWkpIaFVza0k5ZUVyZFpzelZuaThXUHhRTWtTYkVYdV9iR28ySF9fdDJtYXh0NUZkVi1XZ2IxWTZVeWVVNVBuLXk3bVh2OEhELUl6TWVKRDdRTWVVb0NCSVB5SWpQa1hXa3lWLVp0MjRnOW85SGZKYkRTT0s5NGZPZ2k3RkFjZUg0dGNpdUNKSDlRZ3JZZjNwUmRrVVNNV2phemtpdm1BaWR5ZmtTN0tHdkZTeUlsYjgwVU1SV180OWM4?oc=5",
+              "source": "전자신문",
+              "published_at": "2026-12-31",
+              "category": "서비스·영업",
+              "is_new": true
+            },
             {
               "title": "롯데글로벌로지스, 포워딩·시설관리·물류 운영 경력 채용",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XMUotWE40c2JNcEYyX0dYRjV4YWRGZUVodHB4cFpua3A3aXphZ20yUENyTzBaZTNBZFJobGc2cVBESlVVQVlwMEFER1BjSG9ZLU50RTVGZkVkb1NSSWY5WUZmb2pWTkhQN0V1ODZ30gFyQVVfeXFMTzN6cjZ5dzlYLWl0a1p1V0czX0lXc1p0RkhlQjEwZzlTVGZtajBpa0FsenFhTGczTGlnUnNzbGJGaEFWaDcwV2JkUi00b2ZPWldNdHoxX1IwUkt0NHNWbTdfQkx5TWNXdExiYXVmNnpqTXN3?oc=5",
@@ -3349,23 +3382,23 @@
     },
     {
       "name": "CJ대한통운",
-      "today_new_count": 0,
+      "today_new_count": 1,
       "latest_published_at": "2026-12-31",
       "counts": {
-        "1m": 76,
-        "3m": 143,
-        "6m": 245,
-        "1y": 458
+        "1m": 77,
+        "3m": 144,
+        "6m": 246,
+        "1y": 459
       },
       "periods": {
         "1m": {
           "label": "1개월",
           "days": 30,
-          "count": 76,
+          "count": 77,
           "summary_lines": [
-            "CJ대한통운은 물류기술 초격차와 자동화를 통해 연간 비용을 절감하며 두 자릿수 이익 성장을 추진하고 있다.",
-            "내년 10월 종로를 떠나 중구 CJ제일제당센터로 본사를 이전하여 경영 효율화를 도모할 예정이다.",
-            "평택 포승야적장 사업장에서 40대 근로자 사망 사고가 발생하여 중대재해처벌법 적용 여부와 산재 조사가 진행 중이다."
+            "CJ대한통운은 물류기술 초격차와 자동화를 바탕으로 두 자릿수 이익 성장과 수익성 개선을 기대받고 있다.",
+            "내년 10월 중구 CJ제일제당센터로 본사를 이전하여 경영 효율화를 도모하고 계열사 협력을 강화할 예정이다.",
+            "평택 포승야적장 사업장에서 40대 근로자 사망사고가 발생하여 중대재해처벌법 적용 여부 등에 대한 조사가 진행 중이다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -3373,9 +3406,17 @@
             "인프라·센터": 4,
             "기술·AI·자동화": 14,
             "서비스·영업": 10,
-            "ESG·채용·기타": 39
+            "ESG·채용·기타": 40
           },
           "articles": [
+            {
+              "title": "평택 CJ대한통운 40대 숨져…\"지병 추정\"",
+              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBfVURnM2dYc190Uy1BcVFjcFNSTWNGR2E0U3pFbVc1QTBaUXEwOGl4dDlzLVBtWjJiSHp3VTFHbGxhemE1N0NfOG9NTExGemdMRkdPSWlrZTJoZ09QN2xhQ1RsMFhrdk9uX0E?oc=5",
+              "source": "OBC 뉴스",
+              "published_at": "2026-12-31",
+              "category": "ESG·채용·기타",
+              "is_new": true
+            },
             {
               "title": "신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시",
               "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBnbEZaaEstbWlnZWp1Z2JMX2hhVmRseHU4QzdsZUNuU0FSMms3MHh2RnJqaVl3RGV2NGJmTWUyZ0wta2RhbFJOWC1SMVdNRHEzOXJ1akhJRGZmdE5fUXZvb254NG14NEXSAWtBVV95cUxPZXhpUTN6NGtMMVFJaXRkYUhXaWdUd0h4M0ZvVHJuQU9nTFRsdmE0NTdFc3ZKMUNtNTJLdmpFUG1qemlLMHozc0pPRV9pYmd4UXVBenBVX0pWVGZUa09JWWJaOVBqR0hnX183UQ?oc=5",
@@ -3989,21 +4030,30 @@
         "3m": {
           "label": "분기",
           "days": 90,
-          "count": 143,
+          "count": 144,
           "summary_lines": [
-            "CJ대한통운은 물류기술 경쟁력과 자동화를 바탕으로 내년 두 자릿수 이익 성장을 기대하고 있다.",
-            "내년 10월 종로를 떠나 중구 CJ제일제당센터로 본사를 이전하며 경영 효율화를 추진한다.",
-            "평택 포승야적장에서 근로자 사망사고가 발생하여 안전관리와 중대재해처벌법 적용 여부가 도마에 올랐다."
+            "최근 분기 기준 CJ대한통운 관련 실제 수집 기사는 총 144건이며, ESG·채용·기타 57건, 서비스·영업 26건, 실적·재무 22건 순으로 비중이 높습니다.",
+            "[ESG·채용·기타] 평택 CJ대한통운 40대 숨져…\"지병 추정\" (OBC 뉴스, 2026-12-31)",
+            "[실적·재무] [THE COMPASS] ‘FCF 적자’에 배당 바꾼 CJ대한통운…투자·환원 병행 시험대 (한국금융신문, 2026-12-30)",
+            "[서비스·영업] CJ대한통운, 본사 이전으로 경영 효율화…계열사 협력 강화 (글로벌이코노믹, 2026-12-30)"
           ],
-          "summary_source": "gemini",
+          "summary_source": "fallback",
           "category_counts": {
             "실적·재무": 22,
             "인프라·센터": 17,
             "기술·AI·자동화": 22,
             "서비스·영업": 26,
-            "ESG·채용·기타": 56
+            "ESG·채용·기타": 57
           },
           "articles": [
+            {
+              "title": "평택 CJ대한통운 40대 숨져…\"지병 추정\"",
+              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBfVURnM2dYc190Uy1BcVFjcFNSTWNGR2E0U3pFbVc1QTBaUXEwOGl4dDlzLVBtWjJiSHp3VTFHbGxhemE1N0NfOG9NTExGemdMRkdPSWlrZTJoZ09QN2xhQ1RsMFhrdk9uX0E?oc=5",
+              "source": "OBC 뉴스",
+              "published_at": "2026-12-31",
+              "category": "ESG·채용·기타",
+              "is_new": true
+            },
             {
               "title": "신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시",
               "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBnbEZaaEstbWlnZWp1Z2JMX2hhVmRseHU4QzdsZUNuU0FSMms3MHh2RnJqaVl3RGV2NGJmTWUyZ0wta2RhbFJOWC1SMVdNRHEzOXJ1akhJRGZmdE5fUXZvb254NG14NEXSAWtBVV95cUxPZXhpUTN6NGtMMVFJaXRkYUhXaWdUd0h4M0ZvVHJuQU9nTFRsdmE0NTdFc3ZKMUNtNTJLdmpFUG1qemlLMHozc0pPRV9pYmd4UXVBenBVX0pWVGZUa09JWWJaOVBqR0hnX183UQ?oc=5",
@@ -5153,21 +5203,30 @@
         "6m": {
           "label": "반기",
           "days": 180,
-          "count": 245,
+          "count": 246,
           "summary_lines": [
-            "CJ대한통운은 물류기술 경쟁력과 자동화를 통한 수익성 개선으로 향후 두 자릿수 이익 성장이 기대된다는 전망을 받았다.",
-            "내년 10월 종로 사옥을 떠나 중구 CJ제일제당센터로 본사를 이전하여 경영 효율화를 도모할 계획이다.",
-            "평택 포승야적장 사업장에서 40대 근로자가 숨진 채 발견되어 산재 여부 및 중대재해처벌법 적용과 관련한 조사가 진행 중이다."
+            "최근 반기 기준 CJ대한통운 관련 실제 수집 기사는 총 246건이며, ESG·채용·기타 75건, 서비스·영업 70건, 기술·AI·자동화 39건 순으로 비중이 높습니다.",
+            "[ESG·채용·기타] 평택 CJ대한통운 40대 숨져…\"지병 추정\" (OBC 뉴스, 2026-12-31)",
+            "[실적·재무] [THE COMPASS] ‘FCF 적자’에 배당 바꾼 CJ대한통운…투자·환원 병행 시험대 (한국금융신문, 2026-12-30)",
+            "[서비스·영업] CJ대한통운, 본사 이전으로 경영 효율화…계열사 협력 강화 (글로벌이코노믹, 2026-12-30)"
           ],
-          "summary_source": "gemini",
+          "summary_source": "fallback",
           "category_counts": {
             "실적·재무": 35,
             "인프라·센터": 27,
             "기술·AI·자동화": 39,
             "서비스·영업": 70,
-            "ESG·채용·기타": 74
+            "ESG·채용·기타": 75
           },
           "articles": [
+            {
+              "title": "평택 CJ대한통운 40대 숨져…\"지병 추정\"",
+              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBfVURnM2dYc190Uy1BcVFjcFNSTWNGR2E0U3pFbVc1QTBaUXEwOGl4dDlzLVBtWjJiSHp3VTFHbGxhemE1N0NfOG9NTExGemdMRkdPSWlrZTJoZ09QN2xhQ1RsMFhrdk9uX0E?oc=5",
+              "source": "OBC 뉴스",
+              "published_at": "2026-12-31",
+              "category": "ESG·채용·기타",
+              "is_new": true
+            },
             {
               "title": "신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시",
               "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBnbEZaaEstbWlnZWp1Z2JMX2hhVmRseHU4QzdsZUNuU0FSMms3MHh2RnJqaVl3RGV2NGJmTWUyZ0wta2RhbFJOWC1SMVdNRHEzOXJ1akhJRGZmdE5fUXZvb254NG14NEXSAWtBVV95cUxPZXhpUTN6NGtMMVFJaXRkYUhXaWdUd0h4M0ZvVHJuQU9nTFRsdmE0NTdFc3ZKMUNtNTJLdmpFUG1qemlLMHozc0pPRV9pYmd4UXVBenBVX0pWVGZUa09JWWJaOVBqR0hnX183UQ?oc=5",
@@ -7133,11 +7192,11 @@
         "1y": {
           "label": "1년",
           "days": 365,
-          "count": 458,
+          "count": 459,
           "summary_lines": [
-            "CJ대한통운은 물류기술 경쟁력과 자동화 투자를 바탕으로 내년 두 자릿수 이익 성장과 영업이익 목표를 제시했다.",
-            "내년 10월 종로 사옥을 떠나 중구 CJ제일제당센터로 본사를 이전하여 경영 효율화와 계열사 협력을 강화한다.",
-            "평택 포승야적장 사업장에서 40대 근로자 사망사고가 발생하여 중대재해처벌법 적용 여부와 안전관리 점검이 도마에 올랐다."
+            "CJ대한통운은 물류기술 초격차와 자동화를 통해 연간 비용 절감 및 두 자릿수 이익 성장이 기대된다는 전망이 제기되었다.",
+            "내년 10월 종로를 떠나 중구 CJ제일제당센터로 본사를 이전하며 경영 효율화와 계열사 협력 강화를 추진한다.",
+            "평택 포승야적장 사업장에서 40대 근로자 사망 사고가 발생하여 중대재해처벌법 적용 여부와 안전관리 조사가 진행 중이다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -7145,9 +7204,17 @@
             "인프라·센터": 48,
             "기술·AI·자동화": 65,
             "서비스·영업": 157,
-            "ESG·채용·기타": 130
+            "ESG·채용·기타": 131
           },
           "articles": [
+            {
+              "title": "평택 CJ대한통운 40대 숨져…\"지병 추정\"",
+              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBfVURnM2dYc190Uy1BcVFjcFNSTWNGR2E0U3pFbVc1QTBaUXEwOGl4dDlzLVBtWjJiSHp3VTFHbGxhemE1N0NfOG9NTExGemdMRkdPSWlrZTJoZ09QN2xhQ1RsMFhrdk9uX0E?oc=5",
+              "source": "OBC 뉴스",
+              "published_at": "2026-12-31",
+              "category": "ESG·채용·기타",
+              "is_new": true
+            },
             {
               "title": "신영수 CJ대한통운 대표, 평택 포승야적장 사망사고 공시",
               "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBnbEZaaEstbWlnZWp1Z2JMX2hhVmRseHU4QzdsZUNuU0FSMms3MHh2RnJqaVl3RGV2NGJmTWUyZ0wta2RhbFJOWC1SMVdNRHEzOXJ1akhJRGZmdE5fUXZvb254NG14NEXSAWtBVV95cUxPZXhpUTN6NGtMMVFJaXRkYUhXaWdUd0h4M0ZvVHJuQU9nTFRsdmE0NTdFc3ZKMUNtNTJLdmpFUG1qemlLMHozc0pPRV9pYmd4UXVBenBVX0pWVGZUa09JWWJaOVBqR0hnX183UQ?oc=5",

@@ -1,10 +1,10 @@
 {
   "app_name": "LogiScope",
-  "last_checked_at": "2026-12-31T19:32:08+09:00",
-  "last_updated_at": "2026-12-31T19:32:08+09:00",
-  "total_count": 82,
+  "last_checked_at": "2026-12-31T23:07:23+09:00",
+  "last_updated_at": "2026-12-31T23:07:23+09:00",
+  "total_count": 83,
   "source_counts": {
-    "news": 67,
+    "news": 68,
     "kiet": 12,
     "naver_research": 3,
     "thesis": 0
@@ -44,7 +44,7 @@
       "code": "C",
       "name": "최근 이슈",
       "short_desc": "배송 체계·규제·운임·인력 등 현업 핵심 현안",
-      "count": 53,
+      "count": 54,
       "has_new": true,
       "last_updated_at": "2026-12-31",
       "latest_summary": "쿠팡CLS 노사가 물류산업 불확실성 속에서 위기 극복을 위해 맞손을 잡았다. 원문에 등장하는 쿠팡CLS 노사와 물류산업 불확실성 및 위기 극복 키워드를 중심으로 협력 방안이 다뤄졌다.",
@@ -196,6 +196,24 @@
       ],
       "job_impact": "센터 현장 운영 인력의 조기 숙련도 확보와 교육 프로그램 연계를 통해 현장 SLA 달성 및 안정적인 인력 운영 관리에 기여할 수 있는 실무적 시사점을 제공합니다.",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4wT1Y1MlpudjR1a2RKM3dXbExmODBCZDVTSGRUM2hQQWdTblpiVnl5bFlsOF9pNDFrUVZrQ0VQWDNjTzhNYnhOcXhDN0JfVnpicW8xanpEdGR1dlBmakZ5YU53YW1ISTZzTzdWUTBvV2JDLTA?oc=5"
+    },
+    {
+      "id": "news-3eb2d5d15a51",
+      "category": "C",
+      "sector": "전체",
+      "source_type": "news",
+      "source_name": "뉴데일리",
+      "date": "2026-12-30",
+      "added_at": "2026-12-31",
+      "title": "박찬대 시장, 인천공항·항만에 AI 물류 산업 육성",
+      "summary": "박찬대 시장은 인천공항과 항만을 중심으로 AI 물류 산업을 키우며 송도에 바이오과기원 설립에 속도를 내고 있다. 인천공항과 항만 지역의 인프라를 활용한 AI 물류 산업 육성 계획이 추진 중이다.",
+      "tags": [
+        "AI물류",
+        "인천공항",
+        "항만물류"
+      ],
+      "job_impact": "인천공항 및 항만 지역의 AI 물류 산업 육성에 따라 센터 운영과 물류배차 관제, 공급망 관리 측면에서 새로운 기술 도입과 운영 프로세스 변화에 대한 대비가 요구된다.",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9TNTFoMnB3WmwxOEdpSDhUMl9OcVgzeXFoblBCeHJ5TGw2TmRXNjB2c2xTVVFERERqaFVrRFoxRERxUGFMQ2ttbWVKSzl1bzhPQ29rZFNCQnhyRC05b3hDcHNNaWYtdUJKTG44MXp1UkhSUzEzQjljTDhn0gF_QVVfeXFMUGxZd0FIbnJ1MDZIQXowRDRCNlkybEZWMzRKSVJ0OV9LZ2NwWjRhWlZzd2lrdUViLWQxcFZhUW9MektyT1VlVUVzVlBOSEJRY2xtSmhJWkthX1UwT1Z2WnRoQWxkeU1wNV9UeTJBeDhLdkllSUx3NW5DaHUwUE1fTQ?oc=5"
     },
     {
       "id": "news-cd4f8d43adc2",
