@@ -1,5 +1,76 @@
 [
   {
+    "id": "news-f669524fcfe0",
+    "category": "C",
+    "sector": "택배·3PL",
+    "source_type": "news",
+    "source_name": "브릿지경제",
+    "date": "2026-12-30",
+    "added_at": "2026-12-31",
+    "title": "쿠팡CLS 노사, 물류산업 불확실성 속 위기 극복 맞손",
+    "summary": "쿠팡CLS 노사가 물류산업 불확실성 속에서 위기 극복을 위해 맞손을 잡았다. 원문에 등장하는 쿠팡CLS 노사와 물류산업 불확실성 및 위기 극복 키워드를 중심으로 협력 방안이 다뤄졌다.",
+    "tags": [
+      "쿠팡CLS",
+      "물류산업",
+      "노사협력"
+    ],
+    "job_impact": "물류산업 내 불확실성이 커지는 상황에서 노사 협력을 통한 안정적인 센터 운영과 배송망 유지 전략을 점검해야 합니다. 현장 인력 관리와 노사 리스크 관리가 SLA 달성에 직결됩니다.",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSSGktX1ZOaGZyakQ5SEZqaE1NaW0wUEl6dTloRE9ZUVpTdndfVzU2TWhQN1VGb1pFVmljNXlzbnVheFVmRlljcDlpVjBvRUFMQzQwSE5OLVBQZw?oc=5"
+  },
+  {
+    "id": "news-b3f2d64ac580",
+    "category": "C",
+    "sector": "택배·3PL",
+    "source_type": "news",
+    "source_name": "강원일보",
+    "date": "2026-12-30",
+    "added_at": "2026-12-31",
+    "title": "온라인 소비자 상담 3년 새 최다",
+    "summary": "온라인 소비자 상담이 3년 새 가장 많이 증가한 가운데 구독 해지부터 택배 분실까지 다양한 문제들이 지적되고 있다. 원문에서는 온라인 소비자 상담 건수가 3년 새 최다를 기록했다고 밝히고 있다.",
+    "tags": [
+      "택배분실",
+      "소비자상담"
+    ],
+    "job_impact": "택배 분실 등의 배송 사고는 고객 서비스 품질과 직결되므로 센터 운영 시 분류 정확도와 배송 추적 프로세스를 강화해야 한다.",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBmNUl5Z2lyb1RnUlFKaFV4S3hFTElMZW9qcEJ4YmJ1RVJzcEU4Y3hGc3M4Rmd6TldsQW1TLWFmOVZfcUJFT3pYUVA4R2dHOEozamwzcDN6dDRhN0U?oc=5"
+  },
+  {
+    "id": "news-6798f8be0a48",
+    "category": "C",
+    "sector": "유통·풀필먼트",
+    "source_type": "news",
+    "source_name": "대한경제",
+    "date": "2026-12-30",
+    "added_at": "2026-12-31",
+    "title": "쿠팡풀필먼트서비스 일학습병행 입사 예정자 합숙 교육",
+    "summary": "쿠팡풀필먼트서비스에서 일학습병행 입사 예정자를 대상으로 첫 합숙 교육을 진행하였다. 이번 쿠팡풀필먼트서비스 일학습병행 입사 예정자 첫 합숙 교육은 현장 실무 역량을 강화하기 위한 과정으로 운영되었다.",
+    "tags": [
+      "쿠팡풀필먼트서비스",
+      "일학습병행",
+      "합숙교육"
+    ],
+    "job_impact": "센터 현장 운영 인력의 조기 숙련도 확보와 교육 프로그램 연계를 통해 현장 SLA 달성 및 안정적인 인력 운영 관리에 기여할 수 있는 실무적 시사점을 제공합니다.",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4wT1Y1MlpudjR1a2RKM3dXbExmODBCZDVTSGRUM2hQQWdTblpiVnl5bFlsOF9pNDFrUVZrQ0VQWDNjTzhNYnhOcXhDN0JfVnpicW8xanpEdGR1dlBmakZ5YU53YW1ISTZzTzdWUTBvV2JDLTA?oc=5"
+  },
+  {
+    "id": "news-cd4f8d43adc2",
+    "category": "C",
+    "sector": "전체",
+    "source_type": "news",
+    "source_name": "매일일보",
+    "date": "2026-12-29",
+    "added_at": "2026-12-31",
+    "title": "현대차그룹 피지컬 AI 수요 직접 만든다 제조 이어 물류 공략",
+    "summary": "현대차그룹이 제조에 이어 물류를 공략하며 피지컬 AI 수요를 직접 만든다고 보도되었습니다. 피지컬 AI와 물류 공략이라는 키워드를 통해 물류 현장과 공급망에 미치는 변화 요인을 확인할 수 있습니다.",
+    "tags": [
+      "현대차그룹",
+      "피지컬AI",
+      "물류공략"
+    ],
+    "job_impact": "현대차그룹의 피지컬 AI 물류 공략에 따른 현장 운영 프로세스 변화를 모니터링하고, 향후 센터 운영 및 자동화 설비 도입 시 생산성과 SLA 관점에서 대응 전략을 수립해야 합니다.",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1uUVN5YTUweEh5SVVNdlJ1bEh0bzNHZ1AzbnhFUEdZTGN6YjdWRFJ4TC1hWG5DbnZVQXB4UkM5UUxjNHVWczRFM1M5T0xEZ3ZZLUYxVmxwZDdkSHFCXzVMZ3Ftb0Q?oc=5"
+  },
+  {
     "id": "news-f0f8748622e5",
     "category": "C",
     "sector": "택배·3PL",
@@ -106,6 +177,24 @@
     ],
     "job_impact": "택배 및 비대면 거래 관련 소비자 분쟁 증가는 배송 지연, 파손, 구독 서비스 운영 과정에서의 민원 대응과 SLA 관리 등 현장 운영 역량의 중요성을 시사합니다.",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Ubk15ZGpZREthWnlaYTA0dmpkRXUwNEtwdWxSVUxLSWtQYy1WaGNic1MtcWtEUTIyZVEtUFVvS2RuMHE1ZnJpVnk1X2lDQllPX0dzRW5mejh3VjDSAWBBVV95cUxNeXA1eDVkWEtIeW13ckx3dVpZNkNrTlcyNHRyczE2b2tHZDZRMEt6bnN0b3k2NFFhOTlYamF3c1RVbFFTNFBUNGVOSWJ5NHBtWUJRazRSbzNQOXp2b1M4NG0?oc=5"
+  },
+  {
+    "id": "news-673bf3e624b3",
+    "category": "C",
+    "sector": "유통·풀필먼트",
+    "source_type": "news",
+    "source_name": "연합뉴스",
+    "date": "2026-12-28",
+    "added_at": "2026-12-31",
+    "title": "충주 물류센터서 트레일러·컨테이너 끼임 사고 발생",
+    "summary": "충주 물류센터에서 60대 운전자가 트레일러와 컨테이너 사이에 끼이는 안전사고로 심정지 상태에 빠지는 사건이 발생했습니다. 충주 물류센터 현장의 작업 안전관리와 운전자 통제 체계 점검이 시급한 상황입니다.",
+    "tags": [
+      "물류센터",
+      "안전사고",
+      "컨테이너"
+    ],
+    "job_impact": "물류센터 내 하역 및 접안 작업 시 안전 수칙 준수와 중대재해 예방을 위한 현장 통제 프로세스 확립이 필수적입니다.",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBlenFBM2lKbGwyalRxQWVfaFFCU09UTXNtdG5fcHY4cy1VVjhFckU0c25lVE9JS3Y5R0hjWUZ5V3Y2RkE2WUpXcGMxUUFPZTFDUWQ2dE5BOW16eGPSAWBBVV95cUxQNEU1eTA3dzF4M3JiejRpVno1R2hwRWpnT3NLOExRRjBYUXJWZ0lmdndwTUdHazBkdnFFX2RZTzBXTkcyUzAzb2IzOUc1QnU2ZUh1QjFwSmFoeWpUQlNyc2s?oc=5"
   },
   {
     "id": "news-7b5384b16afa",
