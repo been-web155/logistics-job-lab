@@ -121,6 +121,7 @@
     companyDetailStage: document.getElementById("companyDetailStage"),
     companyBackBtn: document.getElementById("companyBackBtn"),
     companyDetailTitle: document.getElementById("companyDetailTitle"),
+    companyDetailScope: document.getElementById("companyDetailScope"),
     companySwitchTabs: document.getElementById("companySwitchTabs"),
     companyPeriodTabs: document.getElementById("companyPeriodTabs"),
     companyPeriodBars: document.getElementById("companyPeriodBars"),
@@ -724,6 +725,10 @@
           ? formatDotDate(comp.latest_published_at)
           : "-";
 
+        const scopeHtml = comp.scope_label
+          ? `<span class="company-scope-note">${escapeHtml(comp.scope_label)}</span>`
+          : "";
+
         return `
           <button
             type="button"
@@ -731,7 +736,10 @@
             data-company-name="${escapeHtml(comp.name)}"
           >
             <div class="company-card-head">
-              <h3 class="company-card-name">${escapeHtml(comp.name)}</h3>
+              <div>
+                <h3 class="company-card-name">${escapeHtml(comp.name)}</h3>
+                ${scopeHtml}
+              </div>
               <span class="company-new-badge ${newBadgeCls}">${escapeHtml(newBadgeText)}</span>
             </div>
             <div class="company-card-stats">
@@ -765,6 +773,15 @@
     state.activeCompanyName = comp.name;
 
     els.companyDetailTitle.textContent = comp.name;
+    if (els.companyDetailScope) {
+      if (comp.scope_label) {
+        els.companyDetailScope.textContent = comp.scope_label;
+        els.companyDetailScope.hidden = false;
+      } else {
+        els.companyDetailScope.textContent = "";
+        els.companyDetailScope.hidden = true;
+      }
+    }
     els.companySwitchTabs.innerHTML = companies
       .filter((c) => c.name !== comp.name)
       .map(
@@ -896,12 +913,16 @@
           ? `<a class="company-article-link" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(art.title)}</a>`
           : `<span class="company-article-link">${escapeHtml(art.title)}</span>`;
         const newTag = art.is_new ? '<span class="new-badge">NEW</span>' : "";
+        const subTagHtml = art.sub_tag
+          ? `<span class="company-sub-tag ${art.sub_tag === comp.name ? "is-primary" : ""}">[${escapeHtml(art.sub_tag)}]</span>`
+          : "";
         return `
           <div class="company-article-row">
             <div class="company-article-meta">
               <span class="company-article-date">${escapeHtml(art.published_at || "-")}</span>
               <span class="dot-sep" aria-hidden="true">|</span>
               <span class="company-article-source" title="${escapeHtml(art.source || "")}">${escapeHtml(art.source || "구글뉴스")}</span>
+              ${subTagHtml}
               <span class="company-article-cat">${escapeHtml(art.category || "ESG·채용·기타")}</span>
             </div>
             <div class="company-article-title-wrap">

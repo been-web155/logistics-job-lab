@@ -50,8 +50,19 @@ TARGET_COMPANIES: list[str] = [
     "BGF로지스",
 ]
 
-COMPANY_ALIASES: dict[str, tuple[str, ...]] = {
-    "BGF로지스": ("BGF로지스", "BGF 로지스", "비지에프로지스"),
+COMPANY_QUERIES: dict[str, tuple[str, ...]] = {
+    "BGF로지스": ("BGF로지스", "BGF리테일"),
+}
+
+COMPANY_SCOPE_LABELS: dict[str, str] = {
+    "BGF로지스": "수집 범위: BGF로지스 · BGF리테일",
+}
+
+COMPANY_SUB_TAG_RULES: dict[str, list[tuple[str, tuple[str, ...]]]] = {
+    "BGF로지스": [
+        ("BGF로지스", ("BGF로지스", "BGF 로지스", "비지에프로지스")),
+        ("BGF리테일", ("BGF리테일", "BGF 리테일", "비지에프리테일")),
+    ],
 }
 
 CATEGORIES: list[str] = [
@@ -306,18 +317,31 @@ def _parse_rss_date(entry) -> date | None:
         return None
 
 
-def _matches_company(company: str, title: str, snippet: str) -> bool:
-    """Verify the company name (or explicit alias) directly appears in title or snippet."""
-    aliases = COMPANY_ALIASES.get(company, (company,))
+def _detect_sub_tag(company: str, title: str, snippet: str) -> str | None:
+    """Return matched sub_tag (priority order) for companies with sub-tag rules, else None."""
+    rules = COMPANY_SUB_TAG_RULES.get(company)
+    if not rules:
+        return None
     raw_text = f"{title} {snippet}".lower()
     compact_text = re.sub(r"\s+", "", raw_text)
+    for tag_name, aliases in rules:
+        for alias in aliases:
+            alias_lower = alias.lower()
+            alias_compact = re.sub(r"\s+", "", alias_lower)
+            if alias_lower in raw_text or alias_compact in compact_text:
+                return tag_name
+    return None
 
-    for alias in aliases:
-        alias_lower = alias.lower()
-        alias_compact = re.sub(r"\s+", "", alias_lower)
-        if alias_lower in raw_text or alias_compact in compact_text:
-            return True
-    return False
+
+def _matches_company(company: str, title: str, snippet: str) -> bool:
+    """Verify the company name (or explicit alias) directly appears in title or snippet."""
+    if company in COMPANY_SUB_TAG_RULES:
+        return _detect_sub_tag(company, title, snippet) is not None
+
+    raw_text = f"{title} {snippet}".lower()
+    compact_text = re.sub(r"\s+", "", raw_text)
+    needle = re.sub(r"\s+", "", company).lower()
+    return company.lower() in raw_text or needle in compact_text
 
 
 def classify_category(title: str, snippet: str = "") -> str:
@@ -391,15 +415,17 @@ def fetch_google_news_chunk(
         if pub_date is None:
             continue
 
-        items.append(
-            {
-                "title": title,
-                "url": link,
-                "source": press,
-                "published_at": pub_date.strftime("%Y-%m-%d"),
-                "category": classify_category(title, snippet),
-            }
-        )
+        item_dict = {
+            "title": title,
+            "url": link,
+            "source": press,
+            "published_at": pub_date.strftime("%Y-%m-%d"),
+            "category": classify_category(title, snippet),
+        }
+        sub_tag = _detect_sub_tag(company, title, snippet)
+        if sub_tag:
+            item_dict["sub_tag"] = sub_tag
+        items.append(item_dict)
     return items
 
 
@@ -416,43 +442,46 @@ def collect_for_company(
     """Collect articles for a company in either 365-day backfill or 7-day daily mode."""
     collected: list[dict] = []
     cutoff_365 = today_date - timedelta(days=365)
+    query_terms = COMPANY_QUERIES.get(company, (company,))
 
     if backfill:
         # Split past 365 days into ~30-day windows using after:/before:
-        chunk_end = today_date + timedelta(days=1)
-        while chunk_end > cutoff_365:
-            chunk_start = max(cutoff_365, chunk_end - timedelta(days=30))
-            query_str = (
-                f'"{company}" after:{chunk_start.strftime("%Y-%m-%d")} '
-                f'before:{chunk_end.strftime("%Y-%m-%d")}'
-            )
-            chunk_items = fetch_google_news_chunk(
-                session=session,
-                company=company,
-                query_str=query_str,
-                timeout=timeout,
-                hl=hl,
-                gl=gl,
-                ceid=ceid,
-                max_items=35,
-            )
-            collected.extend(chunk_items)
-            chunk_end = chunk_start
-            time.sleep(0.25)
+        for term in query_terms:
+            chunk_end = today_date + timedelta(days=1)
+            while chunk_end > cutoff_365:
+                chunk_start = max(cutoff_365, chunk_end - timedelta(days=30))
+                query_str = (
+                    f'"{term}" after:{chunk_start.strftime("%Y-%m-%d")} '
+                    f'before:{chunk_end.strftime("%Y-%m-%d")}'
+                )
+                chunk_items = fetch_google_news_chunk(
+                    session=session,
+                    company=company,
+                    query_str=query_str,
+                    timeout=timeout,
+                    hl=hl,
+                    gl=gl,
+                    ceid=ceid,
+                    max_items=35,
+                )
+                collected.extend(chunk_items)
+                chunk_end = chunk_start
+                time.sleep(0.25)
     else:
-        query_str = f'"{company}" when:7d'
-        collected.extend(
-            fetch_google_news_chunk(
-                session=session,
-                company=company,
-                query_str=query_str,
-                timeout=timeout,
-                hl=hl,
-                gl=gl,
-                ceid=ceid,
-                max_items=50,
+        for term in query_terms:
+            query_str = f'"{term}" when:7d'
+            collected.extend(
+                fetch_google_news_chunk(
+                    session=session,
+                    company=company,
+                    query_str=query_str,
+                    timeout=timeout,
+                    hl=hl,
+                    gl=gl,
+                    ceid=ceid,
+                    max_items=50,
+                )
             )
-        )
 
     # Filter out dates outside [today - 365d, today + 1d]
     valid: list[dict] = []
@@ -528,17 +557,18 @@ def merge_and_prune_archive(
         if url_key:
             seen_urls.add(url_key)
         seen_titles.add(title_key)
-        merged.append(
-            {
-                "title": str(art.get("title", "")).strip(),
-                "url": str(art.get("url", "")).strip(),
-                "source": str(art.get("source", "")).strip() or "구글뉴스",
-                "published_at": pub,
-                "category": art.get("category") if art.get("category") in CATEGORIES else classify_category(str(art.get("title", ""))),
-                "collected_at": str(art.get("collected_at") or pub),
-                "is_new": False,
-            }
-        )
+        rec = {
+            "title": str(art.get("title", "")).strip(),
+            "url": str(art.get("url", "")).strip(),
+            "source": str(art.get("source", "")).strip() or "구글뉴스",
+            "published_at": pub,
+            "category": art.get("category") if art.get("category") in CATEGORIES else classify_category(str(art.get("title", ""))),
+            "collected_at": str(art.get("collected_at") or pub),
+            "is_new": False,
+        }
+        if art.get("sub_tag"):
+            rec["sub_tag"] = str(art["sub_tag"]).strip()
+        merged.append(rec)
 
     # 2. Add genuinely new incoming articles
     newly_added_titles: set[str] = set()
@@ -555,17 +585,18 @@ def merge_and_prune_archive(
             seen_urls.add(url_key)
         seen_titles.add(title_key)
         newly_added_titles.add(title_key)
-        merged.append(
-            {
-                "title": str(art.get("title", "")).strip(),
-                "url": str(art.get("url", "")).strip(),
-                "source": str(art.get("source", "")).strip() or "구글뉴스",
-                "published_at": pub,
-                "category": art.get("category") if art.get("category") in CATEGORIES else classify_category(str(art.get("title", ""))),
-                "collected_at": today_str,
-                "is_new": True,
-            }
-        )
+        rec = {
+            "title": str(art.get("title", "")).strip(),
+            "url": str(art.get("url", "")).strip(),
+            "source": str(art.get("source", "")).strip() or "구글뉴스",
+            "published_at": pub,
+            "category": art.get("category") if art.get("category") in CATEGORIES else classify_category(str(art.get("title", ""))),
+            "collected_at": today_str,
+            "is_new": True,
+        }
+        if art.get("sub_tag"):
+            rec["sub_tag"] = str(art["sub_tag"]).strip()
+        merged.append(rec)
 
     merged.sort(key=lambda x: (x["published_at"], x["title"]), reverse=True)
     return merged, newly_added_titles
@@ -745,10 +776,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Collect past 365 days in 30-day date chunks (initial or manual backfill)",
     )
+    parser.add_argument(
+        "--company",
+        type=str,
+        default="",
+        help="Optional single target company name to collect (others retain existing archive)",
+    )
     return parser.parse_args(argv)
 
 
-def run(backfill: bool = False) -> int:
+def run(backfill: bool = False, only_company: str = "") -> int:
     load_dotenv(ROOT_DIR / ".env")
     config = load_config()
     collector_cfg = config.get("collectors", {})
@@ -789,22 +826,31 @@ def run(backfill: bool = False) -> int:
         if not isinstance(existing_list, list):
             existing_list = []
 
-        incoming = collect_for_company(
-            session=session,
-            company=company,
-            today_date=today_date,
-            backfill=backfill,
-            timeout=timeout,
-            hl=hl,
-            gl=gl,
-            ceid=ceid,
-        )
+        if only_company and company != only_company:
+            incoming = []
+        else:
+            incoming = collect_for_company(
+                session=session,
+                company=company,
+                today_date=today_date,
+                backfill=backfill,
+                timeout=timeout,
+                hl=hl,
+                gl=gl,
+                ceid=ceid,
+            )
 
         merged, newly_added_titles = merge_and_prune_archive(
             existing_articles=existing_list,
             incoming_articles=incoming,
             today_date=today_date,
         )
+        # Ensure existing articles for sub-tag companies carry sub_tag
+        if company in COMPANY_SUB_TAG_RULES:
+            for art in merged:
+                if not art.get("sub_tag"):
+                    detected = _detect_sub_tag(company, art["title"], "")
+                    art["sub_tag"] = detected or company
         new_archive_companies[company] = merged
 
         today_new_count = len(newly_added_titles)
@@ -860,8 +906,9 @@ def run(backfill: bool = False) -> int:
                 )
 
             # Frontend article shape
-            clean_articles = [
-                {
+            clean_articles = []
+            for a in bucket_articles:
+                item_out = {
                     "title": a["title"],
                     "url": a["url"],
                     "source": a["source"],
@@ -869,8 +916,9 @@ def run(backfill: bool = False) -> int:
                     "category": a["category"],
                     "is_new": bool(a.get("is_new", False)),
                 }
-                for a in bucket_articles
-            ]
+                if a.get("sub_tag"):
+                    item_out["sub_tag"] = a["sub_tag"]
+                clean_articles.append(item_out)
 
             periods_out[period_key] = {
                 "label": period_label,
@@ -882,15 +930,16 @@ def run(backfill: bool = False) -> int:
                 "articles": clean_articles,
             }
 
-        output_companies.append(
-            {
-                "name": company,
-                "today_new_count": today_new_count,
-                "latest_published_at": latest_published_at,
-                "counts": counts_out,
-                "periods": periods_out,
-            }
-        )
+        company_out = {
+            "name": company,
+            "today_new_count": today_new_count,
+            "latest_published_at": latest_published_at,
+            "counts": counts_out,
+            "periods": periods_out,
+        }
+        if company in COMPANY_SCOPE_LABELS:
+            company_out["scope_label"] = COMPANY_SCOPE_LABELS[company]
+        output_companies.append(company_out)
         logger.info(
             "[%s] Archive=%d | New=%d | 1m=%d, 3m=%d, 6m=%d, 1y=%d",
             company,
@@ -925,4 +974,4 @@ def run(backfill: bool = False) -> int:
 
 if __name__ == "__main__":
     args = parse_args()
-    raise SystemExit(run(backfill=args.backfill))
+    raise SystemExit(run(backfill=args.backfill, only_company=args.company.strip()))
