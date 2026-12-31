@@ -1,9 +1,9 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2026-12-31T18:26:04+09:00",
+  "last_checked_at": "2026-12-31T19:32:08+09:00",
   "last_updated_at": "2026-12-31",
-  "count": 51,
+  "count": 53,
   "items": [
     {
       "id": "news-f669524fcfe0",
@@ -59,6 +59,24 @@
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5Xb1JEVmktY2gtanJPRjdJWWlLS2NxSHBxOURkME1VZXpTQlZvWEJKclNZT2pMeDFzbG53eTVhaEFmaV9WeWViSG9lbURjZWJ5WW8tVXlsT0g2OEhscmM0?oc=5"
     },
     {
+      "id": "news-88a973412c49",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "전자신문",
+      "date": "2026-12-30",
+      "added_at": "2026-12-31",
+      "title": "쿠팡풀필먼트서비스, 청년 물류 인재 육성",
+      "summary": "쿠팡풀필먼트서비스가 일하며 학위도 딸 수 있는 청년 물류 인재 육성 프로그램을 진행한다. 원문에서는 쿠팡풀필먼트서비스의 청년 물류 인재 육성 계획을 다루고 있다.",
+      "tags": [
+        "쿠팡풀필먼트서비스",
+        "물류인재",
+        "청년육성"
+      ],
+      "job_impact": "청년 인재 육성 및 현장 근무 연계 프로그램은 물류 센터 운영의 현장 인력 수급과 장기 근속률 관리에 직접적인 영향을 미치며, 안정적인 현장 운영 인프라 구축의 핵심 지표가 된다.",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE12R2dhRmEwSm9TLWNOcGs4MkotOGFMdVlWWVkwUjRxNV9veV9MY0ZTbWJ2XzY0eUJRbGwwdkUtUm5JTUtDOUpvQkZrMERTQQ?oc=5"
+    },
+    {
       "id": "news-723716ddc4be",
       "category": "C",
       "sector": "편의점·콜드체인",
@@ -111,6 +129,24 @@
       ],
       "job_impact": "현대차그룹의 피지컬 AI 물류 공략에 따른 현장 운영 프로세스 변화를 모니터링하고, 향후 센터 운영 및 자동화 설비 도입 시 생산성과 SLA 관점에서 대응 전략을 수립해야 합니다.",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1uUVN5YTUweEh5SVVNdlJ1bEh0bzNHZ1AzbnhFUEdZTGN6YjdWRFJ4TC1hWG5DbnZVQXB4UkM5UUxjNHVWczRFM1M5T0xEZ3ZZLUYxVmxwZDdkSHFCXzVMZ3Ftb0Q?oc=5"
+    },
+    {
+      "id": "news-74347a521e9b",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "물류신문",
+      "date": "2026-12-29",
+      "added_at": "2026-12-31",
+      "title": "JLL코리아, 여주·이천 물류센터 25만㎡ 관리한다",
+      "summary": "JLL코리아가 여주와 이천 지역의 25만㎡ 규모 물류센터 관리를 맡게 되었다. 이번 관리를 통해 해당 지역의 물류센터 운영 및 관리 체계에 변화가 예상된다.",
+      "tags": [
+        "JLL코리아",
+        "물류센터",
+        "여주이천"
+      ],
+      "job_impact": "대규모 물류센터 자산 관리 확장에 따른 센터 운영 효율화, 시설 유지보수, 그리고 임대차 및 공간 최적화 관리 역량이 중요한 SLA 관리 지표로 작용할 것이다.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE53emxzbElXYWRFdTB1RnhfWG90WC1laUFVLWRod0hCRlNWRjBDSnJQc0E2MURsQmRXODFMZnRsZkhPRXZSdG5RTXYtRjVaUGZlME1hSmJpNzlwVmdHaEFQVHVhb0FaOHJJaG9F?oc=5"
     },
     {
       "id": "news-f0f8748622e5",
