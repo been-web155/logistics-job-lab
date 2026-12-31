@@ -191,6 +191,72 @@ body.is-evening .scene-svg .dark-only {
   50% { opacity: 0.28; }
 }
 
+/* 천체·구름·강수 시그니처 기반 자연스러운 교차 전환 */
+.scene-svg .sky-cel-motion {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.68s ease;
+}
+
+.scene-svg .sky-cel-motion.is-entering {
+  transform: translateY(26px) scale(0.92);
+  opacity: 0;
+}
+
+.scene-svg .sky-cel-motion.is-exiting {
+  transform: translateY(28px) scale(0.91);
+  opacity: 0;
+  transition: transform 0.68s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.65s ease;
+}
+
+.scene-svg .sky-clouds-batch {
+  transition: transform 0.76s ease, opacity 0.76s ease;
+}
+
+.scene-svg .sky-clouds-batch.is-entering {
+  transform: translateX(22px);
+  opacity: 0;
+}
+
+.scene-svg .sky-clouds-batch.is-exiting {
+  transform: translateX(-22px);
+  opacity: 0;
+}
+
+.scene-svg .sky-precip-batch {
+  transition: transform 0.95s ease-out, opacity 0.78s ease;
+}
+
+.scene-svg .sky-precip-batch.is-entering-rain {
+  opacity: 0;
+}
+
+.scene-svg .sky-precip-batch.is-entering-snow {
+  transform: translateY(-26px);
+  opacity: 0;
+}
+
+.scene-svg .sky-precip-batch.is-exiting {
+  opacity: 0;
+  transition: opacity 0.78s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-svg .sky-cel-motion,
+  .scene-svg .sky-clouds-batch,
+  .scene-svg .sky-precip-batch {
+    transition: opacity 0.4s ease !important;
+  }
+
+  .scene-svg .sky-cel-motion.is-entering,
+  .scene-svg .sky-cel-motion.is-exiting,
+  .scene-svg .sky-clouds-batch.is-entering,
+  .scene-svg .sky-clouds-batch.is-exiting,
+  .scene-svg .sky-precip-batch.is-entering-snow {
+    transform: none !important;
+  }
+}
+
 @media (max-width: 640px) {
   .intro-brand-area {
     top: 5.5%;

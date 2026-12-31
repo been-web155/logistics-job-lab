@@ -435,6 +435,7 @@
 
   function applyTheme() {
     const now = new Date();
+    const prevEvening = state.isEvening;
     const isEvening = computeIsEvening(state.settings.themeMode, now);
     state.isEvening = isEvening;
 
@@ -464,6 +465,10 @@
     }
 
     updateWeatherStatusUi();
+
+    if (state.stage === 1 && sceneState.W > 0 && prevEvening !== isEvening) {
+      syncSkyLayers(false);
+    }
   }
 
   // ==================== 1-Point Perspective Intro Scene ====================
@@ -500,10 +505,15 @@
     apronZNear: 2.35,
     apronZFar: 5.55,
     vehicles: [],
-    clouds: [],
-    precip: [],
-    sunGroup: null,
-    sunRaysEl: null,
+    skySeq: 0,
+    celestialSig: "",
+    cloudsSig: "",
+    precipSig: "",
+    activeCelestial: null, // { group, motionEl, clipEl, sunRaysEl }
+    cloudBatches: [], // [{ group, items }]
+    activeCloudBatch: null,
+    precipBatches: [], // [{ group, kind, items }]
+    activePrecipBatch: null,
     sunAngle: 0,
     sunSpinSpeed: 6,
     lightningTimer: 2.4,
@@ -658,27 +668,73 @@
     }
   }
 
-  function renderCelestialLayer() {
+  function syncCelestialLayer(immediate = false) {
     if (!els.layerCelestial || !els.sceneDefs) return;
-    els.layerCelestial.innerHTML = "";
-    els.sceneDefs.innerHTML = "";
-    sceneState.sunGroup = null;
-    sceneState.sunRaysEl = null;
-
     const { W, H, isMobile } = sceneState;
     if (W <= 0 || H <= 0) return;
 
     const cond = state.settings.weatherEnabled ? state.weather.condition : "clear";
     const temp = state.settings.weatherEnabled ? state.weather.temp : 16;
+    const isEvening = state.isEvening;
     const showBody = cond === "clear" || cond === "partly";
+    const moon = getMoonPhaseInfo(new Date());
+    const sig = `${isEvening ? "dark" : "day"}|${cond}|${Math.round(temp)}|${moon.name}|${moon.illumPct}|${W}x${H}`;
+
+    if (!immediate && sig === sceneState.celestialSig) return;
+    sceneState.celestialSig = sig;
+
+    const hadPrevious = Boolean(sceneState.activeCelestial);
+
+    // 기존 천체 퇴장 (즉시 모드가 아니면 아래로 지며 페이드아웃)
+    if (sceneState.activeCelestial) {
+      const prev = sceneState.activeCelestial;
+      sceneState.activeCelestial = null;
+      if (immediate) {
+        prev.group.remove();
+        if (prev.clipEl) prev.clipEl.remove();
+      } else {
+        prev.group.dataset.exiting = "1";
+        prev.motionEl.classList.remove("is-entering");
+        prev.motionEl.style.transitionDelay = "0s";
+        prev.motionEl.classList.add("is-exiting");
+        setTimeout(() => {
+          prev.group.remove();
+          if (prev.clipEl) prev.clipEl.remove();
+        }, 780);
+      }
+    } else if (immediate) {
+      els.layerCelestial.innerHTML = "";
+      els.sceneDefs.innerHTML = "";
+    }
 
     const celestialX = isMobile ? W * 0.80 : W * 0.82;
     const celestialY = isMobile ? H * 0.14 : H * 0.16;
 
-    // --- 낮 천체: 기온 연동 4톤 해 (점선 없음) ---
-    if (showBody) {
+    // 표시할 천체/별이 전혀 없는 경우(예: 흐림/비/눈/번개)
+    const hasStars = isEvening && cond === "clear";
+    if (!showBody && !hasStars) {
+      return;
+    }
+
+    const seq = ++sceneState.skySeq;
+    const outerGroup = svgEl("g", {
+      transform: `translate(${celestialX.toFixed(1)}, ${celestialY.toFixed(1)})`,
+      "data-sky-seq": String(seq),
+    });
+    const motionEl = svgEl("g", {
+      class: immediate ? "sky-cel-motion" : "sky-cel-motion is-entering",
+    });
+    if (!immediate && hadPrevious) {
+      motionEl.style.transitionDelay = "0.1s";
+    }
+
+    let clipEl = null;
+    let sunRaysEl = null;
+
+    if (!isEvening && showBody) {
+      // --- 낮 천체: 기온 연동 4톤 해 (점선 없음, 로컬 원점 (0, 0) 기준) ---
       const clampedTemp = Math.max(-5, Math.min(35, temp));
-      const tNorm = (clampedTemp + 5) / 40; // 0 (-5°C) ~ 1 (35°C)
+      const tNorm = (clampedTemp + 5) / 40;
       const baseR = isMobile ? 16 : 22;
       const sunR = baseR + tNorm * (isMobile ? 14 : 20);
       const rayCount =
@@ -686,16 +742,15 @@
       const rayLen = (isMobile ? 8 : 11) + tNorm * (isMobile ? 10 : 15);
       sceneState.sunSpinSpeed = 4 + tNorm * 14;
 
-      const dayGroup = svgEl("g", { class: "day-only" });
-      const raysGroup = svgEl("g", {
-        transform: `translate(${celestialX.toFixed(1)}, ${celestialY.toFixed(1)})`,
+      sunRaysEl = svgEl("g", {
+        transform: `rotate(${sceneState.sunAngle.toFixed(2)})`,
       });
 
       for (let i = 0; i < rayCount; i++) {
         const ang = (i / rayCount) * Math.PI * 2;
         const r1 = sunR + 5;
         const r2 = sunR + 5 + rayLen;
-        raysGroup.appendChild(
+        sunRaysEl.appendChild(
           svgEl("line", {
             x1: (Math.cos(ang) * r1).toFixed(1),
             y1: (Math.sin(ang) * r1).toFixed(1),
@@ -706,232 +761,314 @@
           })
         );
       }
-      dayGroup.appendChild(raysGroup);
+      motionEl.appendChild(sunRaysEl);
 
-      // 태양 디스크 (실선, 점선 없음)
-      dayGroup.appendChild(
+      motionEl.appendChild(
         svgEl("circle", {
-          cx: celestialX.toFixed(1),
-          cy: celestialY.toFixed(1),
+          cx: "0",
+          cy: "0",
           r: sunR.toFixed(1),
           class: "tone-surface",
           stroke: "#111111",
           "stroke-width": "2.4",
         })
       );
-      dayGroup.appendChild(
+      motionEl.appendChild(
         svgEl("circle", {
-          cx: celestialX.toFixed(1),
-          cy: celestialY.toFixed(1),
+          cx: "0",
+          cy: "0",
           r: (sunR * 0.68).toFixed(1),
           class: "tone-shade",
           stroke: "#111111",
           "stroke-width": "1.3",
         })
       );
-
-      els.layerCelestial.appendChild(dayGroup);
-      sceneState.sunGroup = dayGroup;
-      sceneState.sunRaysEl = raysGroup;
-    }
-
-    // --- 다크 천체: 실제 달 위상 + 4각 별 5개 (점선 없음) ---
-    const darkGroup = svgEl("g", { class: "dark-only" });
-
-    if (cond === "clear") {
-      const starCoords = isMobile
-        ? [
-            [0.52, 0.08, 5, "star-twinkle"],
-            [0.64, 0.19, 4, "star-twinkle-2"],
-            [0.88, 0.07, 4.5, "star-twinkle-3"],
-            [0.72, 0.09, 3.5, "star-twinkle"],
-            [0.91, 0.22, 4, "star-twinkle-2"],
-          ]
-        : [
-            [0.44, 0.10, 5.5, "star-twinkle"],
-            [0.57, 0.18, 4.5, "star-twinkle-2"],
-            [0.70, 0.09, 5, "star-twinkle-3"],
-            [0.90, 0.11, 4.5, "star-twinkle"],
-            [0.93, 0.24, 5, "star-twinkle-2"],
-          ];
-      for (const [fx, fy, sz, cls] of starCoords) {
-        const sx = W * fx;
-        const sy = H * fy;
-        const inner = sz * 0.28;
-        const d = `M ${sx} ${sy - sz} L ${sx + inner} ${sy - inner} L ${sx + sz} ${sy} L ${sx + inner} ${sy + inner} L ${sx} ${sy + sz} L ${sx - inner} ${sy + inner} L ${sx - sz} ${sy} L ${sx - inner} ${sy - inner} Z`;
-        darkGroup.appendChild(
-          svgEl("path", {
-            d,
-            fill: "#FFFBEB",
-            stroke: "#111111",
-            "stroke-width": "1.1",
-            class: cls,
-          })
-        );
-      }
-    }
-
-    if (showBody) {
-      const moon = getMoonPhaseInfo(new Date());
-      const moonR = isMobile ? 22 : 28;
-      const mx = celestialX;
-      const my = celestialY;
-
-      if (moon.illum < 0.04) {
-        // 삭: 점선 없는 얇은 실선 원만 은은하게 표시
-        darkGroup.appendChild(
-          svgEl("circle", {
-            cx: mx.toFixed(1),
-            cy: my.toFixed(1),
-            r: moonR.toFixed(1),
-            fill: "none",
-            stroke: "#111111",
-            "stroke-width": "1.5",
-            "stroke-opacity": "0.28",
-          })
-        );
-      } else {
-        const clipId = "moon-lit-clip";
-        const clipPath = svgEl("clipPath", { id: clipId });
-
-        // 달 위상 경로 생성 (waxing: 오른쪽 점등, waning: 왼쪽 점등)
-        const waxing = moon.phase <= 0.5;
-        const rx = Math.abs(Math.cos(2 * Math.PI * moon.phase)) * moonR;
-        const outerSweep = waxing ? 1 : 0;
-        let innerSweep;
-        if (waxing) {
-          innerSweep = moon.phase < 0.25 ? 0 : 1;
-        } else {
-          innerSweep = moon.phase < 0.75 ? 1 : 0;
+    } else if (isEvening) {
+      // --- 다크 천체: 별 5개 + 실제 달 위상 (점선 없음, 로컬 원점 (0, 0) 기준) ---
+      if (hasStars) {
+        const starCoords = isMobile
+          ? [
+              [0.52, 0.08, 5, "star-twinkle"],
+              [0.64, 0.19, 4, "star-twinkle-2"],
+              [0.88, 0.07, 4.5, "star-twinkle-3"],
+              [0.72, 0.09, 3.5, "star-twinkle"],
+              [0.91, 0.22, 4, "star-twinkle-2"],
+            ]
+          : [
+              [0.44, 0.10, 5.5, "star-twinkle"],
+              [0.57, 0.18, 4.5, "star-twinkle-2"],
+              [0.70, 0.09, 5, "star-twinkle-3"],
+              [0.90, 0.11, 4.5, "star-twinkle"],
+              [0.93, 0.24, 5, "star-twinkle-2"],
+            ];
+        for (const [fx, fy, sz, cls] of starCoords) {
+          const sx = W * fx - celestialX;
+          const sy = H * fy - celestialY;
+          const inner = sz * 0.28;
+          const d = `M ${sx.toFixed(1)} ${(sy - sz).toFixed(1)} L ${(sx + inner).toFixed(1)} ${(sy - inner).toFixed(1)} L ${(sx + sz).toFixed(1)} ${sy.toFixed(1)} L ${(sx + inner).toFixed(1)} ${(sy + inner).toFixed(1)} L ${sx.toFixed(1)} ${(sy + sz).toFixed(1)} L ${(sx - inner).toFixed(1)} ${(sy + inner).toFixed(1)} L ${(sx - sz).toFixed(1)} ${sy.toFixed(1)} L ${(sx - inner).toFixed(1)} ${(sy - inner).toFixed(1)} Z`;
+          motionEl.appendChild(
+            svgEl("path", {
+              d,
+              fill: "#FFFBEB",
+              stroke: "#111111",
+              "stroke-width": "1.1",
+              class: cls,
+            })
+          );
         }
-        const litPathD = [
-          `M ${mx.toFixed(1)} ${(my - moonR).toFixed(1)}`,
-          `A ${moonR} ${moonR} 0 0 ${outerSweep} ${mx.toFixed(1)} ${(my + moonR).toFixed(1)}`,
-          `A ${Math.max(0.5, rx).toFixed(2)} ${moonR} 0 0 ${innerSweep} ${mx.toFixed(1)} ${(my - moonR).toFixed(1)}`,
-          "Z",
-        ].join(" ");
+      }
 
-        clipPath.appendChild(svgEl("path", { d: litPathD }));
-        els.sceneDefs.appendChild(clipPath);
+      if (showBody) {
+        const moonR = isMobile ? 22 : 28;
+        if (moon.illum < 0.04) {
+          // 삭: 점선 없는 얇은 실선 원만 은은하게 표시
+          motionEl.appendChild(
+            svgEl("circle", {
+              cx: "0",
+              cy: "0",
+              r: moonR.toFixed(1),
+              fill: "none",
+              stroke: "#111111",
+              "stroke-width": "1.5",
+              "stroke-opacity": "0.28",
+            })
+          );
+        } else {
+          const clipId = `moon-lit-clip-${seq}`;
+          clipEl = svgEl("clipPath", { id: clipId });
 
-        // 은은한 어두운 면 실선 윤곽 (점선 없음)
-        darkGroup.appendChild(
-          svgEl("circle", {
-            cx: mx.toFixed(1),
-            cy: my.toFixed(1),
-            r: moonR.toFixed(1),
-            fill: "none",
-            stroke: "#111111",
-            "stroke-width": "1.2",
-            "stroke-opacity": "0.22",
-          })
-        );
+          const waxing = moon.phase <= 0.5;
+          const rx = Math.abs(Math.cos(2 * Math.PI * moon.phase)) * moonR;
+          const outerSweep = waxing ? 1 : 0;
+          let innerSweep;
+          if (waxing) {
+            innerSweep = moon.phase < 0.25 ? 0 : 1;
+          } else {
+            innerSweep = moon.phase < 0.75 ? 1 : 0;
+          }
+          const litPathD = [
+            `M 0 ${(-moonR).toFixed(1)}`,
+            `A ${moonR} ${moonR} 0 0 ${outerSweep} 0 ${moonR.toFixed(1)}`,
+            `A ${Math.max(0.5, rx).toFixed(2)} ${moonR} 0 0 ${innerSweep} 0 ${(-moonR).toFixed(1)}`,
+            "Z",
+          ].join(" ");
 
-        // 밝은 면 + 크레이터 음영 클리핑
-        const litGroup = svgEl("g", { "clip-path": `url(#${clipId})` });
-        litGroup.appendChild(
-          svgEl("circle", {
-            cx: mx.toFixed(1),
-            cy: my.toFixed(1),
-            r: moonR.toFixed(1),
-            class: "tone-surface",
-          })
-        );
-        // 크레이터 음영
-        litGroup.appendChild(
-          svgEl("circle", {
-            cx: (mx + moonR * 0.28).toFixed(1),
-            cy: (my - moonR * 0.22).toFixed(1),
-            r: (moonR * 0.19).toFixed(1),
-            class: "tone-shade",
-          })
-        );
-        litGroup.appendChild(
-          svgEl("circle", {
-            cx: (mx - moonR * 0.22).toFixed(1),
-            cy: (my + moonR * 0.25).toFixed(1),
-            r: (moonR * 0.15).toFixed(1),
-            class: "tone-shade",
-          })
-        );
-        litGroup.appendChild(
-          svgEl("circle", {
-            cx: (mx + moonR * 0.12).toFixed(1),
-            cy: (my + moonR * 0.34).toFixed(1),
-            r: (moonR * 0.10).toFixed(1),
-            class: "tone-shade",
-          })
-        );
-        darkGroup.appendChild(litGroup);
+          clipEl.appendChild(svgEl("path", { d: litPathD }));
+          els.sceneDefs.appendChild(clipEl);
 
-        // 밝은 면 테두리 실선
-        darkGroup.appendChild(
-          svgEl("path", {
-            d: litPathD,
-            fill: "none",
-            stroke: "#111111",
-            "stroke-width": "2.2",
-          })
-        );
+          motionEl.appendChild(
+            svgEl("circle", {
+              cx: "0",
+              cy: "0",
+              r: moonR.toFixed(1),
+              fill: "none",
+              stroke: "#111111",
+              "stroke-width": "1.2",
+              "stroke-opacity": "0.22",
+            })
+          );
+
+          const litGroup = svgEl("g", { "clip-path": `url(#${clipId})` });
+          litGroup.appendChild(
+            svgEl("circle", {
+              cx: "0",
+              cy: "0",
+              r: moonR.toFixed(1),
+              class: "tone-surface",
+            })
+          );
+          litGroup.appendChild(
+            svgEl("circle", {
+              cx: (moonR * 0.28).toFixed(1),
+              cy: (-moonR * 0.22).toFixed(1),
+              r: (moonR * 0.19).toFixed(1),
+              class: "tone-shade",
+            })
+          );
+          litGroup.appendChild(
+            svgEl("circle", {
+              cx: (-moonR * 0.22).toFixed(1),
+              cy: (moonR * 0.25).toFixed(1),
+              r: (moonR * 0.15).toFixed(1),
+              class: "tone-shade",
+            })
+          );
+          litGroup.appendChild(
+            svgEl("circle", {
+              cx: (moonR * 0.12).toFixed(1),
+              cy: (moonR * 0.34).toFixed(1),
+              r: (moonR * 0.10).toFixed(1),
+              class: "tone-shade",
+            })
+          );
+          motionEl.appendChild(litGroup);
+
+          motionEl.appendChild(
+            svgEl("path", {
+              d: litPathD,
+              fill: "none",
+              stroke: "#111111",
+              "stroke-width": "2.2",
+            })
+          );
+        }
       }
     }
 
-    els.layerCelestial.appendChild(darkGroup);
+    outerGroup.appendChild(motionEl);
+    els.layerCelestial.appendChild(outerGroup);
+
+    const entry = { group: outerGroup, motionEl, clipEl, sunRaysEl };
+    sceneState.activeCelestial = entry;
+
+    if (!immediate) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!outerGroup.isConnected || outerGroup.dataset.exiting === "1") return;
+          motionEl.classList.remove("is-entering");
+        });
+      });
+    }
   }
 
-  function renderCloudsAndPrecip() {
-    if (!els.layerClouds || !els.layerPrecip || !els.layerLightning) return;
-    els.layerClouds.innerHTML = "";
-    els.layerPrecip.innerHTML = "";
-    els.layerLightning.innerHTML = "";
-    sceneState.clouds = [];
-    sceneState.precip = [];
-
+  function syncCloudsLayer(immediate = false) {
+    if (!els.layerClouds) return;
     const { W, H, isMobile } = sceneState;
     if (W <= 0 || H <= 0) return;
 
     const cond = state.settings.weatherEnabled ? state.weather.condition : "clear";
+    const sig = `${cond}|${W}x${H}`;
+    if (!immediate && sig === sceneState.cloudsSig) return;
+    sceneState.cloudsSig = sig;
 
-    // 구름: partly / cloudy / rain / snow / thunder
-    if (cond !== "clear") {
-      const cloudCount = cond === "partly" ? 2 : cond === "cloudy" ? 4 : 5;
-      for (let i = 0; i < cloudCount; i++) {
-        const cw = (isMobile ? 96 : 145) + (i % 3) * 26;
-        const ch = Math.round(cw * 0.34);
-        const cx = ((i + 0.3) / cloudCount) * W;
-        const cy = H * (0.07 + (i % 3) * 0.065);
-        const speed = 7 + (i % 3) * 4;
-
-        const g = svgEl("g", { transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})` });
-        const d = `M 0 ${ch} H ${cw} V ${ch * 0.52} H ${cw * 0.82} V ${ch * 0.22} H ${cw * 0.56} V 0 H ${cw * 0.28} V ${ch * 0.32} H ${cw * 0.12} V ${ch * 0.55} H 0 Z`;
-        g.appendChild(
-          svgEl("path", {
-            d,
-            class: cond === "thunder" || cond === "rain" ? "tone-shade" : "tone-surface",
-            stroke: "#111111",
-            "stroke-width": "2",
-          })
-        );
-        g.appendChild(
-          svgEl("rect", {
-            x: "2",
-            y: (ch * 0.74).toFixed(1),
-            width: (cw - 4).toFixed(1),
-            height: (ch * 0.24).toFixed(1),
-            class: cond === "thunder" ? "tone-deep" : "tone-shade",
-          })
-        );
-        els.layerClouds.appendChild(g);
-        sceneState.clouds.push({ el: g, x: cx, y: cy, w: cw, speed });
-      }
+    if (immediate) {
+      els.layerClouds.innerHTML = "";
+      sceneState.cloudBatches = [];
+      sceneState.activeCloudBatch = null;
+    } else if (sceneState.activeCloudBatch) {
+      const prev = sceneState.activeCloudBatch;
+      sceneState.activeCloudBatch = null;
+      prev.group.dataset.exiting = "1";
+      prev.group.classList.remove("is-entering");
+      prev.group.classList.add("is-exiting");
+      setTimeout(() => {
+        prev.group.remove();
+        sceneState.cloudBatches = sceneState.cloudBatches.filter((b) => b !== prev);
+      }, 860);
     }
 
-    // 비 / 천둥번개: 얇은 사선 빗줄기
-    if (cond === "rain" || cond === "thunder") {
+    if (cond === "clear") return;
+
+    const seq = ++sceneState.skySeq;
+    const batchGroup = svgEl("g", {
+      class: immediate ? "sky-clouds-batch" : "sky-clouds-batch is-entering",
+      "data-sky-seq": String(seq),
+    });
+    const items = [];
+    const cloudCount = cond === "partly" ? 2 : cond === "cloudy" ? 4 : 5;
+
+    for (let i = 0; i < cloudCount; i++) {
+      const cw = (isMobile ? 96 : 145) + (i % 3) * 26;
+      const ch = Math.round(cw * 0.34);
+      const cx = ((i + 0.3) / cloudCount) * W;
+      const cy = H * (0.07 + (i % 3) * 0.065);
+      const speed = 7 + (i % 3) * 4;
+
+      const g = svgEl("g", { transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})` });
+      const d = `M 0 ${ch} H ${cw} V ${ch * 0.52} H ${cw * 0.82} V ${ch * 0.22} H ${cw * 0.56} V 0 H ${cw * 0.28} V ${ch * 0.32} H ${cw * 0.12} V ${ch * 0.55} H 0 Z`;
+      g.appendChild(
+        svgEl("path", {
+          d,
+          class: cond === "thunder" || cond === "rain" ? "tone-shade" : "tone-surface",
+          stroke: "#111111",
+          "stroke-width": "2",
+        })
+      );
+      g.appendChild(
+        svgEl("rect", {
+          x: "2",
+          y: (ch * 0.74).toFixed(1),
+          width: (cw - 4).toFixed(1),
+          height: (ch * 0.24).toFixed(1),
+          class: cond === "thunder" ? "tone-deep" : "tone-shade",
+        })
+      );
+      batchGroup.appendChild(g);
+      items.push({ el: g, x: cx, y: cy, w: cw, speed });
+    }
+
+    els.layerClouds.appendChild(batchGroup);
+    const batch = { group: batchGroup, items };
+    sceneState.cloudBatches.push(batch);
+    sceneState.activeCloudBatch = batch;
+
+    if (!immediate) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!batchGroup.isConnected || batchGroup.dataset.exiting === "1") return;
+          batchGroup.classList.remove("is-entering");
+        });
+      });
+    }
+  }
+
+  function syncPrecipLayer(immediate = false) {
+    if (!els.layerPrecip || !els.layerLightning) return;
+    const { W, H, isMobile } = sceneState;
+    if (W <= 0 || H <= 0) return;
+
+    const cond = state.settings.weatherEnabled ? state.weather.condition : "clear";
+    const kind =
+      cond === "rain" || cond === "thunder" ? "rain" : cond === "snow" ? "snow" : "none";
+    const sig = `${cond}|${W}x${H}`;
+    if (!immediate && sig === sceneState.precipSig) return;
+    sceneState.precipSig = sig;
+
+    if (cond !== "thunder") {
+      els.layerLightning.innerHTML = "";
+      sceneState.lightningFlash = 0;
+    }
+
+    if (immediate) {
+      els.layerPrecip.innerHTML = "";
+      sceneState.precipBatches = [];
+      sceneState.activePrecipBatch = null;
+    } else if (sceneState.activePrecipBatch) {
+      const prev = sceneState.activePrecipBatch;
+      sceneState.activePrecipBatch = null;
+      prev.group.dataset.exiting = "1";
+      prev.group.classList.remove("is-entering-rain", "is-entering-snow");
+      prev.group.classList.add("is-exiting");
+      setTimeout(() => {
+        prev.group.remove();
+        sceneState.precipBatches = sceneState.precipBatches.filter((b) => b !== prev);
+      }, 880);
+    }
+
+    if (kind === "none") return;
+
+    const seq = ++sceneState.skySeq;
+    const instantDist = immediate || state.settings.isPaused;
+    const enterCls =
+      instantDist
+        ? "sky-precip-batch"
+        : kind === "rain"
+          ? "sky-precip-batch is-entering-rain"
+          : "sky-precip-batch is-entering-snow";
+    const batchGroup = svgEl("g", {
+      class: enterCls,
+      "data-sky-seq": String(seq),
+    });
+    const items = [];
+
+    if (kind === "rain") {
       const count = isMobile ? 24 : 34;
       for (let i = 0; i < count; i++) {
-        const x = Math.random() * W;
-        const y = Math.random() * H;
+        const x = Math.random() * (W + 60);
+        // 전환 입장 시 위쪽 구간(-0.55H ~ +0.35H)에서 쏟아져 내려옴
+        const y = instantDist
+          ? Math.random() * H
+          : -0.55 * H + Math.random() * (0.9 * H);
         const len = 14 + Math.random() * 14;
         const speed = 360 + Math.random() * 160;
         const line = svgEl("line", {
@@ -943,13 +1080,10 @@
           "stroke-width": "1.3",
           "stroke-opacity": "0.58",
         });
-        els.layerPrecip.appendChild(line);
-        sceneState.precip.push({ type: "rain", el: line, x, y, len, speed });
+        batchGroup.appendChild(line);
+        items.push({ type: "rain", el: line, x, y, len, speed });
       }
-    }
-
-    // 눈: 천천히 흔들리는 4톤 원형 눈송이
-    if (cond === "snow") {
+    } else if (kind === "snow") {
       const count = isMobile ? 22 : 30;
       for (let i = 0; i < count; i++) {
         const x = Math.random() * W;
@@ -965,15 +1099,34 @@
           stroke: "#111111",
           "stroke-width": "1.2",
         });
-        els.layerPrecip.appendChild(c);
-        sceneState.precip.push({ type: "snow", el: c, x, y, r, speed, phase });
+        batchGroup.appendChild(c);
+        items.push({ type: "snow", el: c, x, y, r, speed, phase });
       }
+    }
+
+    els.layerPrecip.appendChild(batchGroup);
+    const batch = { group: batchGroup, kind, items };
+    sceneState.precipBatches.push(batch);
+    sceneState.activePrecipBatch = batch;
+
+    if (!instantDist) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!batchGroup.isConnected || batchGroup.dataset.exiting === "1") return;
+          batchGroup.classList.remove("is-entering-rain", "is-entering-snow");
+        });
+      });
     }
   }
 
-  function rebuildWeatherLayers() {
-    renderCelestialLayer();
-    renderCloudsAndPrecip();
+  function syncSkyLayers(immediate = false) {
+    syncCelestialLayer(immediate);
+    syncCloudsLayer(immediate);
+    syncPrecipLayer(immediate);
+  }
+
+  function rebuildWeatherLayers(immediate = false) {
+    syncSkyLayers(immediate);
   }
 
   function renderRoadAndApron() {
@@ -1641,7 +1794,7 @@
     // 기존 동적 차량/그림자/빔 제거
     for (const v of sceneState.vehicles) {
       v.el.remove();
-      v.shadowEl.remove();
+      v.shadowWrap.remove();
       if (v.beamEl) v.beamEl.remove();
     }
     sceneState.vehicles = [];
@@ -1661,11 +1814,14 @@
       const g = svgEl("g", { class: "scene-vehicle" });
       g.innerHTML = buildVehicleInnerSvg(spec.type);
 
+      // CSS --shadow-opacity 전환과 충돌하지 않도록 래퍼 <g>에 fade 적용
+      const shadowWrap = svgEl("g", { class: "vehicle-shadow-wrap" });
       const shadowEl = svgEl("polygon", {
         fill: "#111111",
         "fill-opacity": "var(--shadow-opacity)",
       });
-      els.layerShadows.appendChild(shadowEl);
+      shadowWrap.appendChild(shadowEl);
+      els.layerShadows.appendChild(shadowWrap);
 
       let beamEl = null;
       if (spec.dir === -1) {
@@ -1682,6 +1838,7 @@
       sceneState.vehicles.push({
         ...spec,
         el: g,
+        shadowWrap,
         shadowEl,
         beamEl,
         currentLayer: targetLayer,
@@ -1734,7 +1891,7 @@
       const s3 = projectWorld(v.laneX + halfW * 0.92, 0, zBack);
       const s4 = projectWorld(v.laneX - halfW * 0.92, 0, zBack);
       v.shadowEl.setAttribute("points", pts([s1, s2, s3, s4]));
-      v.shadowEl.style.opacity = fade.toFixed(3);
+      v.shadowWrap.style.opacity = fade.toFixed(3);
 
       // 다가오는 차 전방 사다리꼴 헤드라이트 빔 (다크 모드)
       if (v.beamEl) {
@@ -1778,8 +1935,7 @@
 
     els.sceneSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
-    renderCelestialLayer();
-    renderCloudsAndPrecip();
+    syncSkyLayers(true);
     renderRoadAndApron();
     renderStreetlightsAndGantry();
     renderHubCenter();
@@ -1809,51 +1965,51 @@
     // 차량 주행 업데이트
     updatePerspectiveVehicles(dt);
 
-    // 태양 햇살 부드러운 회전
-    if (sceneState.sunRaysEl && !state.settings.isPaused) {
+    // 태양 햇살 부드러운 회전 (로컬 원점 (0, 0) 기준)
+    const activeSunRays = sceneState.activeCelestial?.sunRaysEl;
+    if (activeSunRays && !state.settings.isPaused) {
       sceneState.sunAngle = (sceneState.sunAngle + sceneState.sunSpinSpeed * dt) % 360;
-      const cx = sceneState.isMobile ? sceneState.W * 0.80 : sceneState.W * 0.82;
-      const cy = sceneState.isMobile ? sceneState.H * 0.14 : sceneState.H * 0.16;
-      sceneState.sunRaysEl.setAttribute(
-        "transform",
-        `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${sceneState.sunAngle.toFixed(2)})`
-      );
+      activeSunRays.setAttribute("transform", `rotate(${sceneState.sunAngle.toFixed(2)})`);
     }
 
-    // 구름 이동
-    if (sceneState.clouds.length > 0 && !state.settings.isPaused) {
-      for (const cl of sceneState.clouds) {
-        cl.x += cl.speed * dt;
-        if (cl.x > sceneState.W + 40) cl.x = -cl.w - 30;
-        cl.el.setAttribute("transform", `translate(${cl.x.toFixed(1)}, ${cl.y.toFixed(1)})`);
+    // 구름 이동 (퇴장 중인 배치도 페이드아웃 동안 드리프트 유지)
+    if (sceneState.cloudBatches.length > 0 && !state.settings.isPaused) {
+      for (const batch of sceneState.cloudBatches) {
+        for (const cl of batch.items) {
+          cl.x += cl.speed * dt;
+          if (cl.x > sceneState.W + 40) cl.x = -cl.w - 30;
+          cl.el.setAttribute("transform", `translate(${cl.x.toFixed(1)}, ${cl.y.toFixed(1)})`);
+        }
       }
     }
 
-    // 비 / 눈 애니메이션
-    if (sceneState.precip.length > 0 && !state.settings.isPaused) {
+    // 비 / 눈 애니메이션 (퇴장 중인 배치도 계속 떨어지며 페이드아웃)
+    if (sceneState.precipBatches.length > 0 && !state.settings.isPaused) {
       const { W, H } = sceneState;
-      for (const p of sceneState.precip) {
-        if (p.type === "rain") {
-          p.y += p.speed * dt;
-          p.x -= p.speed * 0.22 * dt;
-          if (p.y > H + 20) {
-            p.y = -20;
-            p.x = Math.random() * (W + 80);
+      for (const batch of sceneState.precipBatches) {
+        for (const p of batch.items) {
+          if (p.type === "rain") {
+            p.y += p.speed * dt;
+            p.x -= p.speed * 0.22 * dt;
+            if (p.y > H + 20) {
+              p.y = -20;
+              p.x = Math.random() * (W + 80);
+            }
+            p.el.setAttribute("x1", p.x.toFixed(1));
+            p.el.setAttribute("y1", p.y.toFixed(1));
+            p.el.setAttribute("x2", (p.x - p.len * 0.22).toFixed(1));
+            p.el.setAttribute("y2", (p.y + p.len).toFixed(1));
+          } else if (p.type === "snow") {
+            p.phase += dt * 1.6;
+            p.y += p.speed * dt;
+            p.x += Math.sin(p.phase) * 18 * dt;
+            if (p.y > H + 12) {
+              p.y = -12;
+              p.x = Math.random() * W;
+            }
+            p.el.setAttribute("cx", p.x.toFixed(1));
+            p.el.setAttribute("cy", p.y.toFixed(1));
           }
-          p.el.setAttribute("x1", p.x.toFixed(1));
-          p.el.setAttribute("y1", p.y.toFixed(1));
-          p.el.setAttribute("x2", (p.x - p.len * 0.22).toFixed(1));
-          p.el.setAttribute("y2", (p.y + p.len).toFixed(1));
-        } else if (p.type === "snow") {
-          p.phase += dt * 1.6;
-          p.y += p.speed * dt;
-          p.x += Math.sin(p.phase) * 18 * dt;
-          if (p.y > H + 12) {
-            p.y = -12;
-            p.x = Math.random() * W;
-          }
-          p.el.setAttribute("cx", p.x.toFixed(1));
-          p.el.setAttribute("cy", p.y.toFixed(1));
         }
       }
     }
