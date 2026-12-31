@@ -1,14 +1,24 @@
 /* LogiScope - 3-Stage Yellow & Black Flat Swiss-Grid Theme (Zero Radius / Zero Shadow) */
 
 :root {
-  --yellow: #FACC15;
-  --black: #111111;
+  --bg-color: #FACC15;
+  --ink-color: #111111;
+  --yellow: var(--bg-color);
+  --black: var(--ink-color);
   --white: #FFFFFF;
   --surface: #FFFBEB;
   --muted: #404040;
   --border-light: #D4D4D4;
   --font-sans: "Pretendard Variable", "Pretendard", "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+}
+
+:root.is-evening,
+body.is-evening {
+  --bg-color: #D4AD37;
+  --ink-color: #111111;
+  --yellow: var(--bg-color);
+  --black: var(--ink-color);
 }
 
 *,
@@ -24,12 +34,13 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background-color: var(--yellow);
-  color: var(--black);
+  background-color: var(--bg-color);
+  color: var(--ink-color);
   font-family: var(--font-sans);
   line-height: 1.55;
   word-break: keep-all;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.6s ease;
 }
 
 body[data-stage="3"] {
@@ -56,141 +67,132 @@ a {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background-color: var(--yellow);
-  color: var(--black);
+  background-color: var(--bg-color);
+  color: var(--ink-color);
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(28px, 6vw, 64px);
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
   cursor: pointer;
   user-select: none;
   outline: none;
+  transition: background-color 0.6s ease;
 }
 
-.intro-top {
+.intro-brand-area {
+  position: relative;
+  z-index: 2;
+  width: 55%;
+  padding-left: clamp(28px, 7vw, 96px);
+  padding-right: 16px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
 }
 
 .intro-wordmark {
   margin: 0;
   display: flex;
   flex-direction: column;
-  font-size: clamp(56px, 11vw, 136px);
+  font-size: clamp(56px, 10.5vw, 136px);
   font-weight: 900;
   line-height: 0.92;
   letter-spacing: -0.04em;
-  color: var(--black);
+  color: var(--ink-color);
 }
 
 .wordmark-line {
   display: block;
 }
 
-.intro-bottom {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  padding: 0 clamp(68px, 11vw, 128px) 0 0;
-  border-bottom: 3px solid var(--black);
-}
-
-.truck-fleet {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: clamp(16px, 5vw, 76px);
-  width: 100%;
-  max-width: 680px;
-}
-
-.truck-svg {
-  width: clamp(118px, 28vw, 260px);
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-
-.truck-wheel {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wheel-spin-ccw 1.35s linear infinite;
-}
-
-.truck-body {
-  animation: truck-idle-bounce 0.5s ease-in-out infinite;
-}
-
-.truck-body-delayed {
-  animation-delay: -0.25s;
-}
-
-.road-flowers {
+.highway-wrapper {
   position: absolute;
-  right: clamp(8px, 2.2vw, 24px);
+  top: 0;
   bottom: 0;
-  display: flex;
-  align-items: flex-end;
+  right: clamp(32px, 8vw, 120px);
+  width: clamp(220px, 26vw, 340px);
+  overflow: hidden;
   pointer-events: none;
 }
 
-.flowers-svg {
-  width: clamp(44px, 7.5vw, 84px);
-  height: auto;
+.highway-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: block;
+}
+
+.vehicle-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vehicle-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.vehicle-svg {
+  display: block;
+  width: 100%;
+  height: auto;
   overflow: visible;
 }
 
-.flower-stem {
-  transform-box: fill-box;
-  transform-origin: bottom center;
+.vehicle-svg .v-body {
+  fill: var(--bg-color);
+  transition: fill 0.6s ease;
 }
 
-.flower-stem-lg {
-  animation: flower-sway 3.1s ease-in-out infinite;
+.vehicle-svg .v-headlight-lens {
+  fill: var(--bg-color);
+  transition: fill 0.45s ease;
 }
 
-.flower-stem-sm {
-  animation: flower-sway 2.6s ease-in-out -0.9s infinite;
+.vehicle-svg .v-taillight {
+  fill: none;
+  transition: fill 0.45s ease;
 }
 
-@keyframes wheel-spin-ccw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(-360deg);
-  }
+.vehicle-svg .v-beam {
+  fill: #FFFBEB;
+  opacity: 0;
+  transition: opacity 0.45s ease;
 }
 
-@keyframes truck-idle-bounce {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-1.5px);
-  }
+body.is-evening .vehicle-svg .v-headlight-lens {
+  fill: #FFFBEB;
 }
 
-@keyframes flower-sway {
-  0%,
-  100% {
-    transform: rotate(-2.5deg);
-  }
-  50% {
-    transform: rotate(2.5deg);
-  }
+body.is-evening .vehicle-svg .v-taillight {
+  fill: #111111;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .truck-wheel,
-  .truck-body,
-  .flower-stem {
-    animation: none !important;
+body.is-evening .vehicle-svg .v-beam {
+  opacity: 0.34;
+}
+
+@media (max-width: 640px) {
+  .intro-brand-area {
+    width: 56%;
+    padding-left: 20px;
+    padding-right: 8px;
+  }
+
+  .intro-wordmark {
+    font-size: clamp(40px, 12vw, 58px);
+  }
+
+  .highway-wrapper {
+    width: 150px;
+    right: 4%;
   }
 }
 
@@ -199,14 +201,15 @@ a {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
+  transition: background-color 0.6s ease;
 }
 
 .menu-trigger-btn {
   width: 52px;
   height: 52px;
   border: 2px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-size: 28px;
   font-weight: 700;
@@ -221,7 +224,7 @@ a {
 .menu-trigger-btn:hover,
 .menu-trigger-btn:focus-visible {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
   outline: none;
 }
 
@@ -253,11 +256,12 @@ a {
   bottom: 0;
   width: min(380px, 100vw);
   z-index: 150;
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   border-left: 2px solid var(--black);
   display: flex;
   flex-direction: column;
+  transition: background-color 0.6s ease;
 }
 
 .menu-panel-header {
@@ -282,7 +286,7 @@ a {
   width: 34px;
   height: 34px;
   border: 2px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-family: var(--font-mono);
   font-size: 14px;
@@ -302,7 +306,7 @@ a {
   width: 40px;
   height: 40px;
   border: 2px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-size: 18px;
   font-weight: 800;
@@ -315,7 +319,7 @@ a {
 .menu-close-btn:hover,
 .menu-close-btn:focus-visible {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
   outline: none;
 }
 
@@ -329,7 +333,7 @@ a {
 .menu-section-btn {
   width: 100%;
   text-align: left;
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   border: none;
   border-bottom: 2px solid var(--black);
@@ -345,7 +349,7 @@ a {
 .menu-section-btn:focus-visible,
 .menu-section-btn.active {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
   outline: none;
 }
 
@@ -417,7 +421,7 @@ a {
 .menu-util-btn {
   height: 48px;
   border: none;
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-size: 13.5px;
   font-weight: 800;
@@ -429,9 +433,10 @@ a {
 }
 
 .menu-util-btn:hover,
-.menu-util-btn:focus-visible {
+.menu-util-btn:focus-visible,
+.menu-util-btn.active {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
   outline: none;
 }
 
@@ -448,8 +453,9 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   border-bottom: 2px solid var(--black);
+  transition: background-color 0.6s ease;
 }
 
 .header-inner {
@@ -476,7 +482,7 @@ a {
   width: 36px;
   height: 36px;
   border: 2px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-family: var(--font-mono);
   font-size: 15px;
@@ -488,7 +494,7 @@ a {
 
 .brand-logo:hover .brand-mark {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 .brand-text {
@@ -533,7 +539,7 @@ a {
   width: 28px;
   height: 28px;
   border: 1.5px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-size: 12px;
   font-weight: 800;
@@ -545,7 +551,7 @@ a {
 
 .search-clear:hover {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 /* Main */
@@ -558,7 +564,7 @@ a {
 }
 
 .status-notice {
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   border: 2px solid var(--black);
   padding: 18px 20px;
   text-align: center;
@@ -589,7 +595,7 @@ a {
   width: 32px;
   height: 32px;
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
   font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 900;
@@ -609,7 +615,7 @@ a {
   height: 34px;
   padding: 0 14px;
   border: 2px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-size: 13px;
   font-weight: 800;
@@ -618,7 +624,7 @@ a {
 
 .flat-btn:hover {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 .mini-tabs {
@@ -643,7 +649,7 @@ a {
 .mini-tab:hover,
 .mini-tab.active {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 /* Filter Panel */
@@ -690,11 +696,11 @@ a {
 
 .chip:hover {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 .chip.active {
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-weight: 900;
 }
@@ -757,7 +763,7 @@ a {
   align-items: center;
   padding: 2px 8px;
   border: 1.5px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-size: 12px;
   font-weight: 800;
@@ -768,7 +774,7 @@ a {
   align-items: center;
   padding: 2px 8px;
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
   font-size: 12px;
   font-weight: 800;
 }
@@ -778,7 +784,7 @@ a {
   align-items: center;
   padding: 2px 7px;
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 800;
@@ -815,7 +821,7 @@ a {
 
 .action-btn:hover {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 .action-btn.active-read {
@@ -824,7 +830,7 @@ a {
 }
 
 .action-btn.active-star {
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-weight: 900;
 }
@@ -839,7 +845,7 @@ a {
 }
 
 .article-title a:hover {
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
 }
 
 .article-summary {
@@ -863,7 +869,7 @@ a {
   display: inline-block;
   font-size: 12px;
   font-weight: 900;
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   padding: 1px 6px;
   margin-right: 8px;
@@ -900,7 +906,7 @@ a {
   font-weight: 800;
   padding: 4px 10px;
   border: 1.5px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   display: inline-flex;
   align-items: center;
@@ -909,7 +915,7 @@ a {
 
 .source-link:hover {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 .source-link-list {
@@ -974,12 +980,12 @@ a {
 
 .speech-toggle-btn.active {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 .speech-toggle-btn:hover {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 .copy-speech-btn {
@@ -1129,7 +1135,7 @@ a {
 
 .speech-row:hover .callout-tag {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 /* 모바일 전용 인라인 태그 (데스크톱 숨김) */
@@ -1188,7 +1194,7 @@ a {
     justify-content: center;
     padding: 1px 5px;
     background-color: var(--black);
-    color: var(--yellow);
+    color: var(--bg-color);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 900;
@@ -1224,7 +1230,7 @@ a {
 }
 
 .speech-refs-list a:hover {
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
 }
 
 .speech-refs-meta {
@@ -1236,8 +1242,9 @@ a {
 /* Footer */
 .site-footer {
   border-top: 2px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   margin-top: auto;
+  transition: background-color 0.6s ease;
 }
 
 .footer-inner {
@@ -1293,27 +1300,96 @@ a {
     top: 16px;
     right: 16px;
   }
+}
 
-  .intro-bottom {
-    padding-right: 60px;
+/* ==================== 설정 화면 ==================== */
+.settings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-card {
+  border: 2px solid var(--ink-color);
+  background-color: var(--white);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink-color);
+}
+
+.settings-card-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.settings-btn-group {
+  display: grid;
+  border: 2px solid var(--ink-color);
+  background-color: var(--white);
+}
+
+.settings-btn-group-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.settings-btn-group-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.settings-opt-btn {
+  height: 44px;
+  border: none;
+  border-right: 2px solid var(--ink-color);
+  background-color: var(--white);
+  color: var(--ink-color);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 8px;
+  transition: background-color 0.25s ease;
+}
+
+.settings-opt-btn:last-child {
+  border-right: none;
+}
+
+.settings-opt-btn:hover,
+.settings-opt-btn:focus-visible,
+.settings-opt-btn.active {
+  background-color: var(--ink-color);
+  color: var(--bg-color);
+  outline: none;
+}
+
+.settings-status-line {
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink-color);
+  background-color: var(--bg-color);
+  color: var(--ink-color);
+  font-size: 13px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  transition: background-color 0.6s ease;
+}
+
+@media (max-width: 768px) {
+  .settings-card {
+    padding: 16px;
   }
 
-  .truck-fleet {
-    gap: 10px;
-  }
-
-  .truck-svg {
-    flex: 0 1 130px;
-    width: min(30vw, 130px);
-    min-width: 0;
-  }
-
-  .road-flowers {
-    right: 6px;
-  }
-
-  .flowers-svg {
-    width: 42px;
+  .settings-opt-btn {
+    font-size: 13px;
   }
 }
 
@@ -1343,7 +1419,7 @@ a {
   align-items: center;
   padding: 2px 8px;
   border: 1.5px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-size: 12px;
   font-weight: 800;
@@ -1370,7 +1446,7 @@ a {
 
 .company-card:hover,
 .company-card:focus-visible {
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   outline: none;
 }
 
@@ -1417,7 +1493,7 @@ a {
 
 .company-new-badge.has-new {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 .company-new-badge.no-new {
@@ -1497,7 +1573,7 @@ a {
 .company-period-tab:focus-visible,
 .company-period-tab.active {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
   outline: none;
 }
 
@@ -1543,7 +1619,7 @@ a {
   font-weight: 800;
   padding: 2px 7px;
   border: 1.5px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
 }
 
@@ -1563,7 +1639,7 @@ a {
 }
 
 .company-bar-item.active {
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
 }
 
 .company-bar-top {
@@ -1684,7 +1760,7 @@ a {
   align-items: center;
   padding: 1px 6px;
   border: 1px solid var(--black);
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
   color: var(--black);
   font-size: 11px;
   font-weight: 800;
@@ -1705,7 +1781,7 @@ a {
 
 .company-sub-tag.is-primary {
   background-color: var(--black);
-  color: var(--yellow);
+  color: var(--bg-color);
 }
 
 .company-article-title-wrap {
@@ -1726,7 +1802,7 @@ a {
 }
 
 .company-article-link:hover {
-  background-color: var(--yellow);
+  background-color: var(--bg-color);
 }
 
 .company-load-more-wrap {

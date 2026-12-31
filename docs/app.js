@@ -47,7 +47,15 @@
   const STORAGE_KEYS = {
     read: "logistics_lab_read_ids",
     starred: "logistics_lab_starred_ids",
+    settings: "logiscope_settings_v1",
   };
+
+  const THEME_COLORS = {
+    day: "#FACC15",
+    dark: "#D4AD37",
+  };
+
+  const VALID_SPEEDS = [0.45, 1, 1.9];
 
   const state = {
     data: null,
@@ -56,7 +64,7 @@
     showSpeechAnnotations: true,
     stage: 1, // 1: 인트로 | 2: 대기 | 3: 콘텐츠
     menuOpen: false,
-    view: "detail", // "detail" | "search" | "speech" | "company" (3단계 내 뷰)
+    view: "detail", // "detail" | "search" | "speech" | "company" | "settings" (3단계 내 뷰)
     lastNonSearchView: "detail",
     activeCategory: "A",
     sectorFilter: "전체",
@@ -68,13 +76,23 @@
     activeCompanyPeriod: "1m",
     companyCategoryFilter: "전체",
     companyVisibleCount: COMPANY_PAGE_SIZE,
+    settings: {
+      themeMode: "auto", // "auto" | "day" | "dark"
+      isPaused: false,
+      speedMult: 1,
+    },
+    isEvening: false,
     readIds: new Set(),
     starredIds: new Set(),
   };
 
   // DOM references
   const els = {
+    themeColorMeta: document.getElementById("themeColorMeta"),
     stageIntro: document.getElementById("stageIntro"),
+    highwayWrapper: document.getElementById("highwayWrapper"),
+    highwaySvg: document.getElementById("highway-svg"),
+    vehicleLayer: document.getElementById("vehicleLayer"),
     stageStandby: document.getElementById("stageStandby"),
     stageContent: document.getElementById("stageContent"),
     standbyMenuBtn: document.getElementById("standbyMenuBtn"),
@@ -85,8 +103,13 @@
     menuBrandBtn: document.getElementById("menuBrandBtn"),
     menuCloseBtn: document.getElementById("menuCloseBtn"),
     sideMenuNav: document.getElementById("sideMenuNav"),
-    menuStandbyBtn: document.getElementById("menuStandbyBtn"),
     menuIntroBtn: document.getElementById("menuIntroBtn"),
+    menuSettingsBtn: document.getElementById("menuSettingsBtn"),
+    settingsView: document.getElementById("settingsView"),
+    settingsThemeGroup: document.getElementById("settingsThemeGroup"),
+    settingsThemeStatus: document.getElementById("settingsThemeStatus"),
+    settingsMotionGroup: document.getElementById("settingsMotionGroup"),
+    settingsSpeedGroup: document.getElementById("settingsSpeedGroup"),
     searchInput: document.getElementById("searchInput"),
     searchClearBtn: document.getElementById("searchClearBtn"),
     statusNotice: document.getElementById("statusNotice"),
@@ -155,6 +178,454 @@
     } catch {
       // ignore quota/private mode errors
     }
+  }
+
+  function loadSettings() {
+    const prefersReduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const defaults = {
+      themeMode: "auto",
+      isPaused: prefersReduced,
+      speedMult: 1,
+    };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.settings);
+      if (!raw) return defaults;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return defaults;
+      const themeMode = ["auto", "day", "dark"].includes(parsed.themeMode)
+        ? parsed.themeMode
+        : "auto";
+      const isPaused =
+        typeof parsed.isPaused === "boolean" ? parsed.isPaused : defaults.isPaused;
+      const speedNum = Number(parsed.speedMult);
+      const speedMult = VALID_SPEEDS.includes(speedNum) ? speedNum : 1;
+      return { themeMode, isPaused, speedMult };
+    } catch {
+      return defaults;
+    }
+  }
+
+  function saveSettings() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+    } catch {
+      // ignore quota/private mode errors
+    }
+  }
+
+  // ==================== Global Day / Dark Mode ====================
+  function computeIsEvening(mode, nowDate) {
+    if (mode === "dark") return true;
+    if (mode === "day") return false;
+    const hour = nowDate.getHours();
+    return hour >= 18 || hour < 6;
+  }
+
+  function applyTheme() {
+    const now = new Date();
+    const isEvening = computeIsEvening(state.settings.themeMode, now);
+    state.isEvening = isEvening;
+
+    document.documentElement.classList.toggle("is-evening", isEvening);
+    document.body.classList.toggle("is-evening", isEvening);
+
+    if (els.themeColorMeta) {
+      els.themeColorMeta.setAttribute(
+        "content",
+        isEvening ? THEME_COLORS.dark : THEME_COLORS.day
+      );
+    }
+
+    if (els.settingsThemeStatus) {
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const modeLabel = isEvening
+        ? `다크 모드 (${THEME_COLORS.dark})`
+        : `낮 모드 (${THEME_COLORS.day})`;
+      if (state.settings.themeMode === "auto") {
+        els.settingsThemeStatus.textContent = `자동 · 현재 ${modeLabel} / 기준 시각 ${hh}:${mm}`;
+      } else if (state.settings.themeMode === "day") {
+        els.settingsThemeStatus.textContent = `낮 · ${modeLabel} 고정 / 기준 시각 ${hh}:${mm}`;
+      } else {
+        els.settingsThemeStatus.textContent = `다크 · ${modeLabel} 고정 / 기준 시각 ${hh}:${mm}`;
+      }
+    }
+  }
+
+  // ==================== Intro Vertical 2-Lane Highway ====================
+  const VEHICLE_TEMPLATES = {
+    boxTruck: {
+      aspect: 2.25,
+      svg: `
+        <svg class="vehicle-svg" viewBox="0 0 100 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon class="v-beam" points="16,12 2,-56 42,-56 32,12" />
+          <polygon class="v-beam" points="68,12 58,-56 98,-56 84,12" />
+          <!-- 사이드미러 및 지지대 -->
+          <path d="M16 32 H6 V42 H12" stroke="#111111" stroke-width="2.2" stroke-linejoin="miter" />
+          <path d="M84 32 H94 V42 H88" stroke="#111111" stroke-width="2.2" stroke-linejoin="miter" />
+          <!-- 운전석 캡 (곡선 범퍼 + 랩어라운드 앞유리) -->
+          <path class="v-body" d="M22 10 C32 4 68 4 78 10 C84 14 85 22 85 32 V56 H15 V32 C15 22 16 14 22 10 Z" stroke="#111111" stroke-width="2.6" />
+          <!-- 곡선 헤드라이트 하우징 + 내부 렌즈 -->
+          <path class="v-headlight-lens" d="M18 14 C21 10 28 8 33 9 L31 15 C26 15 21 16 18 19 Z" stroke="#111111" stroke-width="1.8" />
+          <path class="v-headlight-lens" d="M82 14 C79 10 72 8 67 9 L69 15 C74 15 79 16 82 19 Z" stroke="#111111" stroke-width="1.8" />
+          <!-- 보닛 주름선 -->
+          <path d="M34 12 C35 19 36 22 36 25" stroke="#111111" stroke-width="1.5" />
+          <path d="M66 12 C65 19 64 22 64 25" stroke="#111111" stroke-width="1.5" />
+          <!-- 랩어라운드 앞유리 + 와이퍼 -->
+          <path d="M20 26 C34 21 66 21 80 26 L77 39 C64 36 36 36 23 39 Z" stroke="#111111" stroke-width="2.1" />
+          <line x1="34" y1="25" x2="46" y2="31" stroke="#111111" stroke-width="1.5" />
+          <line x1="56" y1="25" x2="68" y2="31" stroke="#111111" stroke-width="1.5" />
+          <!-- 캡 루프 윤곽 -->
+          <path d="M24 44 C38 42 62 42 76 44 V53 H24 Z" stroke="#111111" stroke-width="1.5" />
+          <!-- 캡-적재함 연결부 -->
+          <rect x="34" y="56" width="32" height="7" fill="#111111" />
+          <!-- 박스 적재함 + 지붕 주름(리브) -->
+          <path class="v-body" d="M12 63 H88 V214 C88 218 85 220 80 220 H20 C15 220 12 218 12 214 Z" stroke="#111111" stroke-width="2.8" />
+          <line x1="20" y1="74" x2="80" y2="74" stroke="#111111" stroke-width="1.6" />
+          <line x1="20" y1="96" x2="80" y2="96" stroke="#111111" stroke-width="1.4" />
+          <line x1="20" y1="118" x2="80" y2="118" stroke="#111111" stroke-width="1.4" />
+          <line x1="20" y1="140" x2="80" y2="140" stroke="#111111" stroke-width="1.4" />
+          <line x1="20" y1="162" x2="80" y2="162" stroke="#111111" stroke-width="1.4" />
+          <line x1="20" y1="184" x2="80" y2="184" stroke="#111111" stroke-width="1.4" />
+          <line x1="20" y1="206" x2="80" y2="206" stroke="#111111" stroke-width="1.6" />
+          <line x1="17" y1="68" x2="17" y2="214" stroke="#111111" stroke-width="1.3" />
+          <line x1="83" y1="68" x2="83" y2="214" stroke="#111111" stroke-width="1.3" />
+          <!-- 후미등 -->
+          <rect class="v-taillight" x="16" y="215" width="16" height="5" stroke="#111111" stroke-width="1.6" />
+          <rect class="v-taillight" x="68" y="215" width="16" height="5" stroke="#111111" stroke-width="1.6" />
+        </svg>
+      `,
+    },
+    heavyCargoTruck: {
+      aspect: 2.85,
+      svg: `
+        <svg class="vehicle-svg" viewBox="0 0 100 285" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon class="v-beam" points="16,12 0,-64 42,-64 33,12" />
+          <polygon class="v-beam" points="67,12 58,-64 100,-64 84,12" />
+          <!-- 대형 트랙터 와이드 미러 -->
+          <path d="M15 30 H4 V44 H11" stroke="#111111" stroke-width="2.4" />
+          <path d="M85 30 H96 V44 H89" stroke="#111111" stroke-width="2.4" />
+          <!-- 트랙터 캡 -->
+          <path class="v-body" d="M21 10 C32 4 68 4 79 10 C85 15 86 24 86 35 V66 H14 V35 C14 24 15 15 21 10 Z" stroke="#111111" stroke-width="2.8" />
+          <path class="v-headlight-lens" d="M17 14 C21 10 27 8 33 9 L31 16 C25 16 20 17 17 20 Z" stroke="#111111" stroke-width="1.8" />
+          <path class="v-headlight-lens" d="M83 14 C79 10 73 8 67 9 L69 16 C75 16 80 17 83 20 Z" stroke="#111111" stroke-width="1.8" />
+          <!-- 그릴/보닛 주름선 -->
+          <path d="M35 10 V22 M50 9 V21 M65 10 V22" stroke="#111111" stroke-width="1.5" />
+          <!-- 랩어라운드 앞유리 + 와이퍼 -->
+          <path d="M19 25 C34 20 66 20 81 25 L78 40 C65 36 35 36 22 40 Z" stroke="#111111" stroke-width="2.2" />
+          <line x1="32" y1="24" x2="45" y2="32" stroke="#111111" stroke-width="1.6" />
+          <line x1="56" y1="24" x2="69" y2="32" stroke="#111111" stroke-width="1.6" />
+          <!-- 슬리퍼 캡 루프 에어디플렉터 -->
+          <path d="M24 46 C38 43 62 43 76 46 V61 H24 Z" stroke="#111111" stroke-width="1.7" />
+          <line x1="30" y1="53" x2="70" y2="53" stroke="#111111" stroke-width="1.3" />
+          <!-- 커플러 연결부 -->
+          <rect x="28" y="66" width="44" height="10" fill="#111111" />
+          <!-- 대형 컨테이너/트레일러 -->
+          <path class="v-body" d="M10 76 H90 V274 C90 278 87 280 82 280 H18 C13 280 10 278 10 274 Z" stroke="#111111" stroke-width="2.8" />
+          <rect x="16" y="83" width="68" height="189" stroke="#111111" stroke-width="1.6" />
+          <!-- 컨테이너 세로 패널 및 가로 리브 -->
+          <line x1="38" y1="83" x2="38" y2="272" stroke="#111111" stroke-width="1.3" />
+          <line x1="62" y1="83" x2="62" y2="272" stroke="#111111" stroke-width="1.3" />
+          <line x1="16" y1="115" x2="84" y2="115" stroke="#111111" stroke-width="1.4" />
+          <line x1="16" y1="147" x2="84" y2="147" stroke="#111111" stroke-width="1.4" />
+          <line x1="16" y1="179" x2="84" y2="179" stroke="#111111" stroke-width="1.4" />
+          <line x1="16" y1="211" x2="84" y2="211" stroke="#111111" stroke-width="1.4" />
+          <line x1="16" y1="243" x2="84" y2="243" stroke="#111111" stroke-width="1.4" />
+          <!-- 후미등 -->
+          <rect class="v-taillight" x="15" y="275" width="18" height="5" stroke="#111111" stroke-width="1.6" />
+          <rect class="v-taillight" x="67" y="275" width="18" height="5" stroke="#111111" stroke-width="1.6" />
+        </svg>
+      `,
+    },
+    deliveryTruck: {
+      aspect: 1.9,
+      svg: `
+        <svg class="vehicle-svg" viewBox="0 0 100 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon class="v-beam" points="18,12 4,-50 42,-50 34,12" />
+          <polygon class="v-beam" points="66,12 58,-50 96,-50 82,12" />
+          <!-- 사이드미러 -->
+          <path d="M18 34 H8 V43 H14" stroke="#111111" stroke-width="2.1" />
+          <path d="M82 34 H92 V43 H86" stroke="#111111" stroke-width="2.1" />
+          <!-- 컴팩트 배송 탑차 캡 -->
+          <path class="v-body" d="M24 10 C35 5 65 5 76 10 C82 14 83 22 83 32 V56 H17 V32 C17 22 18 14 24 10 Z" stroke="#111111" stroke-width="2.5" />
+          <path class="v-headlight-lens" d="M20 14 C23 11 29 9 34 10 L32 16 C27 16 23 17 20 20 Z" stroke="#111111" stroke-width="1.7" />
+          <path class="v-headlight-lens" d="M80 14 C77 11 71 9 66 10 L68 16 C73 16 77 17 80 20 Z" stroke="#111111" stroke-width="1.7" />
+          <!-- 랩어라운드 앞유리 + 와이퍼 -->
+          <path d="M22 26 C35 21 65 21 78 26 L75 39 C63 36 37 36 25 39 Z" stroke="#111111" stroke-width="2" />
+          <line x1="34" y1="25" x2="45" y2="31" stroke="#111111" stroke-width="1.4" />
+          <line x1="56" y1="25" x2="67" y2="31" stroke="#111111" stroke-width="1.4" />
+          <!-- 탑차 적재함 -->
+          <path class="v-body" d="M14 58 H86 V180 C86 184 83 186 78 186 H22 C17 186 14 184 14 180 Z" stroke="#111111" stroke-width="2.6" />
+          <path d="M21 65 H79 V179 H21 Z" stroke="#111111" stroke-width="1.5" />
+          <line x1="21" y1="90" x2="79" y2="90" stroke="#111111" stroke-width="1.4" />
+          <line x1="21" y1="116" x2="79" y2="116" stroke="#111111" stroke-width="1.4" />
+          <line x1="21" y1="142" x2="79" y2="142" stroke="#111111" stroke-width="1.4" />
+          <line x1="21" y1="168" x2="79" y2="168" stroke="#111111" stroke-width="1.4" />
+          <line x1="50" y1="65" x2="50" y2="179" stroke="#111111" stroke-width="1.2" />
+          <!-- 후미등 -->
+          <rect class="v-taillight" x="18" y="181" width="15" height="5" stroke="#111111" stroke-width="1.5" />
+          <rect class="v-taillight" x="67" y="181" width="15" height="5" stroke="#111111" stroke-width="1.5" />
+        </svg>
+      `,
+    },
+    sedan: {
+      aspect: 1.72,
+      svg: `
+        <svg class="vehicle-svg" viewBox="0 0 100 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon class="v-beam" points="19,14 5,-48 41,-48 34,14" />
+          <polygon class="v-beam" points="66,14 59,-48 95,-48 81,14" />
+          <!-- 사이드미러 및 지지대 -->
+          <path d="M16 56 L7 59 L9 65 L16 62" stroke="#111111" stroke-width="2" />
+          <path d="M84 56 L93 59 L91 65 L84 62" stroke="#111111" stroke-width="2" />
+          <!-- 유선형 승용차 차체 (베지어 곡선) -->
+          <path class="v-body" d="M26 10 C38 4 62 4 74 10 C83 15 86 30 85 52 L84 128 C84 148 80 160 72 165 C60 169 40 169 28 165 C20 160 16 148 16 128 L15 52 C14 30 17 15 26 10 Z" stroke="#111111" stroke-width="2.5" />
+          <!-- 곡선 헤드라이트 + 내부 렌즈 -->
+          <path class="v-headlight-lens" d="M20 17 C24 11 30 9 36 10 L33 17 C28 18 23 20 19 24 Z" stroke="#111111" stroke-width="1.7" />
+          <path class="v-headlight-lens" d="M80 17 C76 11 70 9 64 10 L67 17 C72 18 77 20 81 24 Z" stroke="#111111" stroke-width="1.7" />
+          <!-- 보닛 주름선 -->
+          <path d="M31 19 C33 32 34 42 32 50" stroke="#111111" stroke-width="1.4" />
+          <path d="M69 19 C67 32 66 42 68 50" stroke="#111111" stroke-width="1.4" />
+          <!-- 랩어라운드 앞유리 -->
+          <path d="M22 52 C35 45 65 45 78 52 L73 72 C61 68 39 68 27 72 Z" stroke="#111111" stroke-width="2.1" />
+          <!-- 루프 + B/C 필러 -->
+          <path d="M27 72 L26 116 L74 116 L73 72" stroke="#111111" stroke-width="1.8" />
+          <line x1="17" y1="90" x2="26" y2="90" stroke="#111111" stroke-width="1.7" />
+          <line x1="74" y1="90" x2="83" y2="90" stroke="#111111" stroke-width="1.7" />
+          <line x1="18" y1="116" x2="26" y2="112" stroke="#111111" stroke-width="1.7" />
+          <line x1="82" y1="116" x2="74" y2="112" stroke="#111111" stroke-width="1.7" />
+          <!-- 뒷유리 -->
+          <path d="M26 116 C39 120 61 120 74 116 L77 137 C64 142 36 142 23 137 Z" stroke="#111111" stroke-width="2" />
+          <!-- 트렁크 라인 & 후미등 -->
+          <path d="M24 152 C38 156 62 156 76 152" stroke="#111111" stroke-width="1.4" />
+          <path class="v-taillight" d="M21 158 C26 162 32 164 38 164 L36 159 C30 159 25 157 21 154 Z" stroke="#111111" stroke-width="1.6" />
+          <path class="v-taillight" d="M79 158 C74 162 68 164 62 164 L64 159 C70 159 75 157 79 154 Z" stroke="#111111" stroke-width="1.6" />
+        </svg>
+      `,
+    },
+    suvVan: {
+      aspect: 1.88,
+      svg: `
+        <svg class="vehicle-svg" viewBox="0 0 100 188" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon class="v-beam" points="17,13 3,-52 41,-52 33,13" />
+          <polygon class="v-beam" points="67,13 59,-52 97,-52 83,13" />
+          <!-- 사이드미러 및 지지대 -->
+          <path d="M15 48 L6 51 L8 58 L15 55" stroke="#111111" stroke-width="2.1" />
+          <path d="M85 48 L94 51 L92 58 L85 55" stroke="#111111" stroke-width="2.1" />
+          <!-- SUV/밴 차체 -->
+          <path class="v-body" d="M22 10 C34 4 66 4 78 10 C85 15 86 28 86 48 V168 C86 177 82 182 74 183 H26 C18 182 14 177 14 168 V48 C14 28 15 15 22 10 Z" stroke="#111111" stroke-width="2.6" />
+          <!-- 곡선 헤드라이트 + 내부 렌즈 -->
+          <path class="v-headlight-lens" d="M18 16 C22 11 28 9 34 10 L32 16 C26 17 22 19 18 22 Z" stroke="#111111" stroke-width="1.7" />
+          <path class="v-headlight-lens" d="M82 16 C78 11 72 9 66 10 L68 16 C74 17 78 19 82 22 Z" stroke="#111111" stroke-width="1.7" />
+          <!-- 보닛 주름선 -->
+          <path d="M30 16 C31 28 32 36 31 44" stroke="#111111" stroke-width="1.5" />
+          <path d="M70 16 C69 28 68 36 69 44" stroke="#111111" stroke-width="1.5" />
+          <!-- 랩어라운드 앞유리 -->
+          <path d="M20 46 C35 40 65 40 80 46 L76 66 C63 62 37 62 24 66 Z" stroke="#111111" stroke-width="2.1" />
+          <!-- 루프 랙 레일 + B/C 필러 -->
+          <path d="M24 66 V154 H76 V66" stroke="#111111" stroke-width="1.7" />
+          <line x1="30" y1="74" x2="30" y2="148" stroke="#111111" stroke-width="2" />
+          <line x1="70" y1="74" x2="70" y2="148" stroke="#111111" stroke-width="2" />
+          <line x1="30" y1="96" x2="70" y2="96" stroke="#111111" stroke-width="1.3" />
+          <line x1="30" y1="126" x2="70" y2="126" stroke="#111111" stroke-width="1.3" />
+          <line x1="15" y1="92" x2="24" y2="92" stroke="#111111" stroke-width="1.7" />
+          <line x1="76" y1="92" x2="85" y2="92" stroke="#111111" stroke-width="1.7" />
+          <line x1="15" y1="132" x2="24" y2="132" stroke="#111111" stroke-width="1.7" />
+          <line x1="76" y1="132" x2="85" y2="132" stroke="#111111" stroke-width="1.7" />
+          <!-- 뒷유리 -->
+          <path d="M23 154 H77 L80 171 C66 174 34 174 20 171 Z" stroke="#111111" stroke-width="2" />
+          <!-- 후미등 -->
+          <rect class="v-taillight" x="17" y="177" width="16" height="5" stroke="#111111" stroke-width="1.6" />
+          <rect class="v-taillight" x="67" y="177" width="16" height="5" stroke="#111111" stroke-width="1.6" />
+        </svg>
+      `,
+    },
+  };
+
+  const LANE_CONFIGS = [
+    {
+      // 왼쪽 차선: 위 -> 아래 (+Y, 180deg)
+      dir: 1,
+      rotateDeg: 180,
+      baseSpeed: 54,
+      types: ["heavyCargoTruck", "sedan", "boxTruck", "suvVan", "deliveryTruck", "boxTruck"],
+    },
+    {
+      // 오른쪽 차선: 아래 -> 위 (-Y, 0deg)
+      dir: -1,
+      rotateDeg: 0,
+      baseSpeed: 64,
+      types: ["boxTruck", "suvVan", "heavyCargoTruck", "deliveryTruck", "sedan", "heavyCargoTruck"],
+    },
+  ];
+
+  const highwayState = {
+    rafId: null,
+    lastTs: 0,
+    width: 0,
+    height: 0,
+    vehicles: [],
+    resizeRafId: null,
+  };
+
+  function drawHighwayLines(width, height) {
+    if (!els.highwaySvg || width <= 0 || height <= 0) return;
+    const svgNs = "http://www.w3.org/2000/svg";
+    els.highwaySvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    els.highwaySvg.innerHTML = "";
+
+    const addLine = (x1, y1, x2, y2, strokeWidth, dashArray = "") => {
+      const line = document.createElementNS(svgNs, "line");
+      line.setAttribute("x1", String(x1));
+      line.setAttribute("y1", String(y1));
+      line.setAttribute("x2", String(x2));
+      line.setAttribute("y2", String(y2));
+      line.setAttribute("stroke", "#111111");
+      line.setAttribute("stroke-width", String(strokeWidth));
+      if (dashArray) {
+        line.setAttribute("stroke-dasharray", dashArray);
+      }
+      els.highwaySvg.appendChild(line);
+    };
+
+    // 좌측 갓길 이중 실선
+    addLine(6, 0, 6, height, 2.4);
+    addLine(13, 0, 13, height, 2.4);
+    // 우측 갓길 이중 실선
+    addLine(width - 13, 0, width - 13, height, 2.4);
+    addLine(width - 6, 0, width - 6, height, 2.4);
+    // 중앙 단일 점선
+    addLine(width / 2, 0, width / 2, height, 2.8, "22 18");
+  }
+
+  function applyVehicleTransforms() {
+    for (const v of highwayState.vehicles) {
+      v.el.style.transform = `translate3d(${v.x}px, ${v.y.toFixed(2)}px, 0) rotate(${v.rotateDeg}deg)`;
+    }
+  }
+
+  function buildHighwayScene() {
+    if (!els.highwayWrapper || !els.highwaySvg || !els.vehicleLayer) return;
+    const width = els.highwayWrapper.clientWidth;
+    const height = els.highwayWrapper.clientHeight;
+    if (width <= 0 || height <= 0) return;
+
+    highwayState.width = width;
+    highwayState.height = height;
+    drawHighwayLines(width, height);
+
+    els.vehicleLayer.innerHTML = "";
+    highwayState.vehicles = [];
+
+    const innerLeft = 15;
+    const innerWidth = Math.max(80, width - 30);
+    const laneWidth = innerWidth / 2;
+    const vehWidth = Math.max(34, Math.min(82, Math.round(laneWidth * 0.56)));
+    const gap = Math.max(78, Math.round(vehWidth * 1.5));
+
+    LANE_CONFIGS.forEach((laneCfg, laneIdx) => {
+      const laneCenterX = innerLeft + laneWidth * (laneIdx + 0.5);
+      const x = Math.round(laneCenterX - vehWidth / 2);
+      let cursorY = laneIdx === 0 ? -40 : 30;
+
+      laneCfg.types.forEach((typeKey) => {
+        const tpl = VEHICLE_TEMPLATES[typeKey];
+        if (!tpl) return;
+        const vehHeight = Math.round(vehWidth * tpl.aspect);
+        const div = document.createElement("div");
+        div.className = "vehicle-item";
+        div.style.width = `${vehWidth}px`;
+        div.style.height = `${vehHeight}px`;
+        div.innerHTML = tpl.svg;
+        els.vehicleLayer.appendChild(div);
+
+        highwayState.vehicles.push({
+          el: div,
+          laneIdx,
+          dir: laneCfg.dir,
+          rotateDeg: laneCfg.rotateDeg,
+          baseSpeed: laneCfg.baseSpeed,
+          x,
+          y: cursorY,
+          width: vehWidth,
+          height: vehHeight,
+          gap,
+        });
+        cursorY += vehHeight + gap;
+      });
+    });
+
+    applyVehicleTransforms();
+  }
+
+  function stopHighwayAnimation() {
+    if (highwayState.rafId !== null) {
+      cancelAnimationFrame(highwayState.rafId);
+      highwayState.rafId = null;
+    }
+    highwayState.lastTs = 0;
+  }
+
+  function tickHighway(ts) {
+    if (state.stage !== 1) {
+      stopHighwayAnimation();
+      return;
+    }
+
+    if (!highwayState.lastTs) {
+      highwayState.lastTs = ts;
+    }
+    const dt = Math.min(0.05, Math.max(0, (ts - highwayState.lastTs) / 1000));
+    highwayState.lastTs = ts;
+
+    if (!state.settings.isPaused && highwayState.vehicles.length > 0) {
+      const H = highwayState.height;
+      const mult = state.settings.speedMult;
+
+      for (const v of highwayState.vehicles) {
+        v.y += v.dir * v.baseSpeed * mult * dt;
+      }
+
+      // 화면 밖 차량을 같은 차선 끝 차량 뒤로 무한 루프 재배치
+      for (let laneIdx = 0; laneIdx < LANE_CONFIGS.length; laneIdx++) {
+        const laneVehicles = highwayState.vehicles.filter((v) => v.laneIdx === laneIdx);
+        const dir = LANE_CONFIGS[laneIdx].dir;
+        for (const v of laneVehicles) {
+          if (dir === 1 && v.y > H + 110) {
+            let minY = Infinity;
+            for (const other of laneVehicles) {
+              if (other !== v && other.y < minY) minY = other.y;
+            }
+            v.y = Math.min(-v.height - v.gap, minY - v.height - v.gap);
+          } else if (dir === -1 && v.y + v.height < -110) {
+            let maxBottom = -Infinity;
+            for (const other of laneVehicles) {
+              const bottom = other.y + other.height;
+              if (other !== v && bottom > maxBottom) maxBottom = bottom;
+            }
+            v.y = Math.max(H + v.gap, maxBottom + v.gap);
+          }
+        }
+      }
+
+      applyVehicleTransforms();
+    }
+
+    highwayState.rafId = requestAnimationFrame(tickHighway);
+  }
+
+  function startHighwayIfIntro() {
+    if (state.stage !== 1) return;
+    if (!els.stageIntro || !els.highwayWrapper || !els.highwaySvg || !els.vehicleLayer) return;
+
+    stopHighwayAnimation();
+    requestAnimationFrame(() => {
+      if (state.stage !== 1) return;
+      buildHighwayScene();
+      highwayState.lastTs = 0;
+      highwayState.rafId = requestAnimationFrame(tickHighway);
+    });
   }
 
   // ==================== Formatting & Security ====================
@@ -256,6 +727,12 @@
     els.stageStandby.hidden = stageNum !== 2;
     els.stageContent.hidden = stageNum !== 3;
 
+    if (stageNum !== 1) {
+      stopHighwayAnimation();
+    } else {
+      startHighwayIfIntro();
+    }
+
     if (stageNum !== 3) {
       setMenuOpen(false);
     }
@@ -313,6 +790,7 @@
         state.stage === 3 &&
         state.view !== "speech" &&
         state.view !== "company" &&
+        state.view !== "settings" &&
         state.activeCategory === code;
       const countText = `${Number(cat.count || 0)}건`;
       const updatedText = cat.last_updated_at
@@ -363,6 +841,13 @@
         <span class="menu-section-arrow" aria-hidden="true">→</span>
       </button>
     `;
+
+    if (els.menuSettingsBtn) {
+      els.menuSettingsBtn.classList.toggle(
+        "active",
+        state.stage === 3 && state.view === "settings"
+      );
+    }
   }
 
   function buildMiniTabsHtml(activeCode) {
@@ -954,11 +1439,41 @@
     }
   }
 
+  function renderSettingsView() {
+    if (els.settingsThemeGroup) {
+      els.settingsThemeGroup.querySelectorAll("[data-theme-mode]").forEach((btn) => {
+        const active = btn.dataset.themeMode === state.settings.themeMode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+    if (els.settingsMotionGroup) {
+      els.settingsMotionGroup.querySelectorAll("[data-motion-paused]").forEach((btn) => {
+        const pausedVal = btn.dataset.motionPaused === "true";
+        const active = pausedVal === state.settings.isPaused;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+    if (els.settingsSpeedGroup) {
+      els.settingsSpeedGroup.querySelectorAll("[data-speed-mult]").forEach((btn) => {
+        const speedVal = Number(btn.dataset.speedMult);
+        const active = speedVal === state.settings.speedMult;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+    applyTheme();
+  }
+
   function syncContentViews() {
     els.detailView.hidden = state.view !== "detail";
     els.searchView.hidden = state.view !== "search";
     els.speechView.hidden = state.view !== "speech";
     els.companyView.hidden = state.view !== "company";
+    if (els.settingsView) {
+      els.settingsView.hidden = state.view !== "settings";
+    }
 
     if (state.view === "detail") {
       renderMiniTabs();
@@ -970,6 +1485,8 @@
       renderSpeechView();
     } else if (state.view === "company") {
       renderCompanyView();
+    } else if (state.view === "settings") {
+      renderSettingsView();
     }
   }
 
@@ -1020,6 +1537,17 @@
     state.companyCategoryFilter = "전체";
     state.companyVisibleCount = COMPANY_PAGE_SIZE;
     renderCompanyView();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function openSettingsSection() {
+    state.searchQuery = "";
+    els.searchInput.value = "";
+    els.searchClearBtn.hidden = true;
+    state.view = "settings";
+    state.lastNonSearchView = "settings";
+    setMenuOpen(false);
+    setStage(3);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
@@ -1119,11 +1647,59 @@
       renderCompanyDetailStage();
     });
 
-    // 브랜드 / 대기 / 인트로 이동
+    // 브랜드 / 인트로 / 설정 이동
     els.brandIntroBtn.addEventListener("click", () => setStage(1));
     els.menuBrandBtn.addEventListener("click", () => setStage(1));
     els.menuIntroBtn.addEventListener("click", () => setStage(1));
-    els.menuStandbyBtn.addEventListener("click", () => setStage(2));
+    if (els.menuSettingsBtn) {
+      els.menuSettingsBtn.addEventListener("click", () => openSettingsSection());
+    }
+
+    // 설정 화면 인터랙션
+    if (els.settingsThemeGroup) {
+      els.settingsThemeGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-theme-mode]");
+        if (!btn) return;
+        state.settings.themeMode = btn.dataset.themeMode;
+        saveSettings();
+        renderSettingsView();
+      });
+    }
+    if (els.settingsMotionGroup) {
+      els.settingsMotionGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-motion-paused]");
+        if (!btn) return;
+        state.settings.isPaused = btn.dataset.motionPaused === "true";
+        saveSettings();
+        renderSettingsView();
+      });
+    }
+    if (els.settingsSpeedGroup) {
+      els.settingsSpeedGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-speed-mult]");
+        if (!btn) return;
+        const speedNum = Number(btn.dataset.speedMult);
+        if (VALID_SPEEDS.includes(speedNum)) {
+          state.settings.speedMult = speedNum;
+          saveSettings();
+          renderSettingsView();
+        }
+      });
+    }
+
+    // 창 크기 변경 시 인트로 도로·차량 안전 재계산
+    window.addEventListener("resize", () => {
+      if (state.stage !== 1) return;
+      if (highwayState.resizeRafId !== null) {
+        cancelAnimationFrame(highwayState.resizeRafId);
+      }
+      highwayState.resizeRafId = requestAnimationFrame(() => {
+        highwayState.resizeRafId = null;
+        if (state.stage === 1) {
+          buildHighwayScene();
+        }
+      });
+    });
 
     // ESC로 우측 메뉴 닫기
     document.addEventListener("keydown", (e) => {
@@ -1215,6 +1791,9 @@
   async function init() {
     state.readIds = loadSet(STORAGE_KEYS.read);
     state.starredIds = loadSet(STORAGE_KEYS.starred);
+    state.settings = loadSettings();
+    applyTheme();
+    setInterval(() => applyTheme(), 30000);
     bindEvents();
     setStage(1);
 
