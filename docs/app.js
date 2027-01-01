@@ -441,6 +441,12 @@
 
     document.documentElement.classList.toggle("is-evening", isEvening);
     document.body.classList.toggle("is-evening", isEvening);
+    const themeAttr = isEvening ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", themeAttr);
+    document.body.setAttribute("data-theme", themeAttr);
+    document.documentElement.style.backgroundColor = isEvening
+      ? THEME_COLORS.dark
+      : THEME_COLORS.day;
 
     if (els.themeColorMeta) {
       els.themeColorMeta.setAttribute(
@@ -2117,11 +2123,17 @@
     sceneState.rafId = requestAnimationFrame(tickIntroScene);
   }
 
-  function startHighwayIfIntro() {
+  function startHighwayIfIntro(syncBuild = false) {
     if (state.stage !== 1) return;
     if (!els.stageIntro || !els.sceneSvg) return;
 
     stopHighwayAnimation();
+    if (syncBuild) {
+      buildIntroScene();
+      sceneState.lastTs = 0;
+      sceneState.rafId = requestAnimationFrame(tickIntroScene);
+      return;
+    }
     requestAnimationFrame(() => {
       if (state.stage !== 1) return;
       buildIntroScene();
@@ -2222,7 +2234,7 @@
   }
 
   // ==================== 3-Stage & Side Menu Control ====================
-  function setStage(stageNum) {
+  function setStage(stageNum, syncIntro = false) {
     state.stage = stageNum;
     document.body.setAttribute("data-stage", String(stageNum));
     els.stageIntro.hidden = stageNum !== 1;
@@ -2232,7 +2244,7 @@
     if (stageNum !== 1) {
       stopHighwayAnimation();
     } else {
-      startHighwayIfIntro();
+      startHighwayIfIntro(syncIntro);
     }
 
     if (stageNum !== 3) {
@@ -3329,7 +3341,14 @@
     applyTheme();
     setInterval(() => applyTheme(), 30000);
     bindEvents();
-    setStage(1);
+    setStage(1, true);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.documentElement.classList.remove("is-preload");
+        document.body.classList.remove("is-preload");
+        document.documentElement.setAttribute("data-theme-ready", "true");
+      });
+    });
     fetchOpenMeteoWeather(false);
 
     try {

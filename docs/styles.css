@@ -35,6 +35,15 @@ body.is-evening {
   --black: var(--ink-color);
 }
 
+html.is-preload,
+html.is-preload *,
+body.is-preload,
+body.is-preload *,
+html[data-theme-ready="false"],
+html[data-theme-ready="false"] * {
+  transition: none !important;
+}
+
 *,
 *::before,
 *::after {
