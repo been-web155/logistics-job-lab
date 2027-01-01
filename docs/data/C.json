@@ -1,9 +1,9 @@
 {
   "category": "C",
   "name": "최근 이슈",
-  "last_checked_at": "2027-01-01T19:00:57+09:00",
+  "last_checked_at": "2027-01-01T19:15:22+09:00",
   "last_updated_at": "2027-01-01",
-  "count": 57,
+  "count": 58,
   "items": [
     {
       "id": "news-da81a2878b29",
@@ -22,6 +22,24 @@
       ],
       "job_impact": "자율주행 트럭의 택배 유상운송 도입에 따라 향후 간선 수송 및 배차 운영 프로세스의 효율성 제고와 운송 원가 구조 변화에 대한 실무적 대응이 필요합니다.",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5KNkRaRFBpcm9EZ04tZWc5Y19KQmFydHdQRXY2WEx1RkQ3REFJV2N4cTBaWllmbWtCSjcwVDhFenVoUDVLcmFDdl9QUmR3bmQySFc4d2hSOXJaM0hHZlE?oc=5"
+    },
+    {
+      "id": "news-b958e30afaf6",
+      "category": "C",
+      "sector": "택배·3PL",
+      "source_type": "news",
+      "source_name": "SK브로드밴드 회사소개",
+      "date": "2026-12-31",
+      "added_at": "2027-01-01",
+      "title": "인주~염치 고속도로 개통",
+      "summary": "인주~염치 고속도로 개통으로 인해 물류 및 산업 발전이 기대되고 있다. 인주~염치 고속도로 개통은 관련 지역의 물류 환경에 변화를 가져올 것으로 전망된다.",
+      "tags": [
+        "고속도로개통",
+        "물류인프라",
+        "수송물류"
+      ],
+      "job_impact": "고속도로 개통에 따른 수송 경로 변경과 배차 효율성 제고를 검토하고, 물류비 절감 및 운송 시간 단축 관점의 운영 전략 수립이 필요합니다.",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE41RkpvUVVWdjRiU0lMNVA2SUNvaFpTOEphQWVSNzQ3ZHJfUVJiMFhqQ1BGY2paTlRXemVnQzFWS3ppbVJYOWZlVnQxV3ZCaHpQMGtnV0c2MUJqYWp6UkM3UjVXSXRvV2k4SVBQTkJjNE8?oc=5"
     },
     {
       "id": "news-c7337305ea7c",
