@@ -607,9 +607,9 @@
     );
   }
 
-  // 5종 3D 입체 4톤 차량 렌더링 (정면/후면 + 측면 차체·창문·휠 + 루프 모두 투영)
+  // 5종 3D 입체 4톤 차량 렌더링 (정면/후면 + 측면 차체·창문·휠 + 루프 모두 투영, 부분 클리핑 없이 원래 비율 유지)
   function buildVehicle3DStr(v) {
-    const z0 = Math.max(0.45, v.z);
+    const z0 = v.z;
     const scaleM = sceneState.isMobile ? 0.78 : 1.0;
     const sw = Math.max(1.0, Math.min(2.0, (sceneState.focal / z0) * 0.016));
     const swThin = Math.max(0.8, sw * 0.72);
@@ -621,8 +621,8 @@
       const x0 = v.laneX - hw;
       const x1 = v.laneX + hw;
       const sideX = sideSign > 0 ? x1 : x0;
-      const zCabEnd = z0 + 0.48 * scaleM;
-      const zRear = z0 + 1.68 * scaleM;
+      const zCabEnd = z0 + 0.40 * scaleM;
+      const zRear = z0 + 1.36 * scaleM;
 
       // 타이어 (전면 좌/우 + 측면 전/후 휠)
       out += quad3D([x0 + 0.02, 0, z0], [x0 + hw * 0.34, 0, z0], [x0 + hw * 0.34, 0.24 * scaleM, z0], [x0 + 0.02, 0.24 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
@@ -716,7 +716,7 @@
       const x0 = v.laneX - hw;
       const x1 = v.laneX + hw;
       const sideX = sideSign > 0 ? x1 : x0;
-      const zRear = z0 + 1.05 * scaleM;
+      const zRear = z0 + 0.90 * scaleM;
 
       // 타이어
       out += quad3D([x0 + 0.02, 0, z0], [x0 + hw * 0.34, 0, z0], [x0 + hw * 0.34, 0.18 * scaleM, z0], [x0 + 0.02, 0.18 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
@@ -764,8 +764,8 @@
       const x0 = v.laneX - hw;
       const x1 = v.laneX + hw;
       const sideX = sideSign > 0 ? x1 : x0;
-      const zBoxEnd = z0 + 1.24 * scaleM;
-      const zFront = z0 + 1.70 * scaleM;
+      const zBoxEnd = z0 + 0.98 * scaleM;
+      const zFront = z0 + 1.36 * scaleM;
 
       // 앞쪽 운전석 캡 (멀리 있으므로 먼저 그림)
       out += boxStr(x0 + 0.03 * scaleM, x1 - 0.03 * scaleM, 0.22 * scaleM, 0.96 * scaleM, zBoxEnd, zFront, {
@@ -820,7 +820,7 @@
       const x0 = v.laneX - hw;
       const x1 = v.laneX + hw;
       const sideX = sideSign > 0 ? x1 : x0;
-      const zFront = z0 + 1.15 * scaleM;
+      const zFront = z0 + 0.96 * scaleM;
 
       // 후면 타이어
       out += quad3D([x0 + 0.02, 0, z0], [x0 + hw * 0.34, 0, z0], [x0 + hw * 0.34, 0.20 * scaleM, z0], [x0 + 0.02, 0.20 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
@@ -861,7 +861,7 @@
     const x0 = v.laneX - hw;
     const x1 = v.laneX + hw;
     const sideX = sideSign > 0 ? x1 : x0;
-    const zFront = z0 + 1.05 * scaleM;
+    const zFront = z0 + 0.90 * scaleM;
 
     out += quad3D([x0 + 0.02, 0, z0], [x0 + hw * 0.34, 0, z0], [x0 + hw * 0.34, 0.18 * scaleM, z0], [x0 + 0.02, 0.18 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
     out += quad3D([x1 - hw * 0.34, 0, z0], [x1 - 0.02, 0, z0], [x1 - 0.02, 0.18 * scaleM, z0], [x1 - hw * 0.34, 0.18 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
@@ -2070,12 +2070,12 @@
     const laneOffset = sceneState.roadHalfW * 0.5;
     const laneSpecs = [
       // 왼쪽 차선: 다가오는 차 3대 (z 감소)
-      { laneX: -laneOffset, dir: -1, speed: 1.55, type: "frontTruck", z: 2.2 },
-      { laneX: -laneOffset, dir: -1, speed: 1.55, type: "frontSedan", z: 6.2 },
+      { laneX: -laneOffset, dir: -1, speed: 1.55, type: "frontTruck", z: 2.5 },
+      { laneX: -laneOffset, dir: -1, speed: 1.55, type: "frontSedan", z: 6.4 },
       { laneX: -laneOffset, dir: -1, speed: 1.55, type: "frontTruck", z: 10.4 },
       // 오른쪽 차선: 멀어지는 차 3대 (z 증가)
-      { laneX: laneOffset, dir: 1, speed: 1.72, type: "rearTruck", z: 1.6 },
-      { laneX: laneOffset, dir: 1, speed: 1.72, type: "rearSedan", z: 5.4 },
+      { laneX: laneOffset, dir: 1, speed: 1.72, type: "rearTruck", z: 2.2 },
+      { laneX: laneOffset, dir: 1, speed: 1.72, type: "rearSedan", z: 5.8 },
       { laneX: laneOffset, dir: 1, speed: 1.72, type: "rearVan", z: 9.6 },
     ];
 
@@ -2117,19 +2117,34 @@
   }
 
   function updatePerspectiveVehicles(dt) {
-    const { zNear, zFar, gantryZ } = sceneState;
+    const { zFar, gantryZ } = sceneState;
+    // 근경/원경 안전 경계: 끝단 진입·퇴장 시 부분 클리핑이나 길이 늘어짐 없이 차량 전체가 원래 비율로 페이드
+    const zNearExit = 1.35;
+    const zNearFadeSpan = 0.85;
+    const zFarFadeSpan = 2.6;
     const mult = state.settings.isPaused ? 0 : state.settings.speedMult;
 
     for (const v of sceneState.vehicles) {
       if (dt > 0 && mult > 0) {
-        // 원근 속도감 보정: 멀수록 z 변화 자연스럽게
         v.z += v.dir * v.speed * mult * dt;
-        if (v.dir === -1 && v.z < zNear - 0.12) {
+        if (v.dir === -1 && v.z < zNearExit) {
           v.z = zFar;
         } else if (v.dir === 1 && v.z > zFar) {
-          v.z = zNear - 0.05;
+          v.z = zNearExit;
         }
       }
+
+      // 안전 경계 밖에서는 즉시 숨김 (부분 클리핑/스트레칭 차단)
+      if (v.z <= zNearExit + 0.005 || v.z >= zFar - 0.005) {
+        v.el.style.display = "none";
+        v.shadowWrap.style.display = "none";
+        if (v.beamEl) v.beamEl.style.display = "none";
+        continue;
+      }
+
+      v.el.style.display = "";
+      v.shadowWrap.style.display = "";
+      if (v.beamEl) v.beamEl.style.display = "";
 
       // 갠트리 기준 원거리/근거리 레이어 전환 (갠트리 밑 통과)
       const desiredLayer = v.z > gantryZ ? els.layerFar : els.layerNear;
@@ -2138,9 +2153,10 @@
         v.currentLayer = desiredLayer;
       }
 
-      // 지평선 부근 차량 + 그림자 + 빔 동시 페이드아웃
-      const fadeSpan = 2.6;
-      const fade = Math.max(0, Math.min(1, (zFar - v.z) / fadeSpan));
+      // 근경·원경 양쪽 끝단 전체 차량 단위 부드러운 페이드아웃/인
+      const nearFade = Math.max(0, Math.min(1, (v.z - zNearExit) / zNearFadeSpan));
+      const farFade = Math.max(0, Math.min(1, (zFar - v.z) / zFarFadeSpan));
+      const fade = nearFade * farFade;
 
       v.el.innerHTML = buildVehicle3DStr(v);
       v.el.style.opacity = fade.toFixed(3);
@@ -2149,8 +2165,8 @@
       const scaleM = sceneState.isMobile ? 0.78 : 1.0;
       const isTruck = v.type.includes("Truck");
       const halfW = (isTruck ? 0.50 : 0.42) * scaleM;
-      const vLen = (isTruck ? 1.70 : 1.12) * scaleM;
-      const zFront = Math.max(0.40, v.z - 0.08);
+      const vLen = (isTruck ? 1.38 : 0.94) * scaleM;
+      const zFront = v.z - 0.04;
       const zBack = v.z + vLen;
       const s1 = projectWorld(v.laneX - halfW, 0, zFront);
       const s2 = projectWorld(v.laneX + halfW, 0, zFront);
@@ -2161,11 +2177,11 @@
 
       // 다가오는 차 전방 사다리꼴 헤드라이트 빔 (다크 모드)
       if (v.beamEl) {
-        const bNearZ = Math.max(0.32, v.z - 1.35);
-        const b1 = projectWorld(v.laneX - halfW * 0.72, 0.06, Math.max(0.45, v.z));
-        const b2 = projectWorld(v.laneX + halfW * 0.72, 0.06, Math.max(0.45, v.z));
-        const b3 = projectWorld(v.laneX + halfW * 1.65, 0, bNearZ);
-        const b4 = projectWorld(v.laneX - halfW * 1.65, 0, bNearZ);
+        const bNearZ = Math.max(0.95, v.z - 0.95);
+        const b1 = projectWorld(v.laneX - halfW * 0.72, 0.06, v.z);
+        const b2 = projectWorld(v.laneX + halfW * 0.72, 0.06, v.z);
+        const b3 = projectWorld(v.laneX + halfW * 1.55, 0, bNearZ);
+        const b4 = projectWorld(v.laneX - halfW * 1.55, 0, bNearZ);
         v.beamEl.setAttribute("points", pts([b1, b2, b3, b4]));
         v.beamEl.style.opacity = fade.toFixed(3);
       }
