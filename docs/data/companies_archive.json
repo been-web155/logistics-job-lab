@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 19:22 KST",
+  "updated_at": "2027-01-01 19:31 KST",
   "retention_days": 365,
   "target_companies": [
     "롯데글로벌로지스",
@@ -1692,6 +1692,15 @@
         "category": "기술·AI·자동화",
         "collected_at": "2026-12-31",
         "is_new": false
+      },
+      {
+        "title": "한국투자證 \"CJ대한통운, 브랜드 확장으로 이익 개선 기대⋯매수 기회\"",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1hRVh4Vk1XSWNMclRySFNSRExjVC0zQnc2VTh0TkZnQkVva1I3UGc2S3phR0FPWmdEZmlxTGFDTUhWSXMtZ3lpbnd3SHNaWDlNazUtUg?oc=5",
+        "source": "이투데이",
+        "published_at": "2026-12-28",
+        "category": "인프라·센터",
+        "collected_at": "2027-01-01",
+        "is_new": true
       },
       {
         "title": "택배 경쟁 넘어 글로벌 물류로…CJ대한통운의 3년 성장 승부수",
