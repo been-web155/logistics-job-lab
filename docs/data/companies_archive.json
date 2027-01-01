@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 07:21 KST",
+  "updated_at": "2027-01-01 19:00 KST",
   "retention_days": 365,
   "target_companies": [
     "롯데글로벌로지스",
@@ -1484,6 +1484,15 @@
         "published_at": "2027-01-01",
         "category": "ESG·채용·기타",
         "collected_at": "2027-01-01",
+        "is_new": false
+      },
+      {
+        "title": "CJ대한통운 '오네' 유출···써모스코리아, 회사 시스템과 무관",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPNDRLckJCREItTmRZREphSmx3d0pXRWVLR1RVYmpMUHBtVjgtVDhydXY0aXpJaXp1dFNmb3ZlT2dVMGFhRW5GZHdmVVpwRjFEa2ZnYTU4bEVBN1JDWno0REx6bW9zUVo0STlF?oc=5",
+        "source": "내외경제TV",
+        "published_at": "2027-01-01",
+        "category": "ESG·채용·기타",
+        "collected_at": "2027-01-01",
         "is_new": true
       },
       {
@@ -1628,7 +1637,7 @@
         "published_at": "2026-12-30",
         "category": "ESG·채용·기타",
         "collected_at": "2027-01-01",
-        "is_new": true
+        "is_new": false
       },
       {
         "title": "CJ대한통운 평택 야적장서 근로자 숨져…선적 대기 차량서 발견",
@@ -1664,7 +1673,7 @@
         "published_at": "2026-12-29",
         "category": "ESG·채용·기타",
         "collected_at": "2027-01-01",
-        "is_new": true
+        "is_new": false
       },
       {
         "title": "한투증권 \"CJ대한통운, 내년 두 자릿수 성장 기대\"",
@@ -1754,7 +1763,7 @@
         "published_at": "2026-12-28",
         "category": "ESG·채용·기타",
         "collected_at": "2027-01-01",
-        "is_new": true
+        "is_new": false
       },
       {
         "title": "CJ대한통운, 본사 옮긴다… 내년 CJ제일제당센터 입주",
@@ -1835,7 +1844,7 @@
         "published_at": "2026-12-28",
         "category": "ESG·채용·기타",
         "collected_at": "2027-01-01",
-        "is_new": true
+        "is_new": false
       },
       {
         "title": "CJ대한통운, 10년 기술투자 수익성으로…내년 영업익 5400억 제시",
@@ -1862,7 +1871,7 @@
         "published_at": "2026-12-28",
         "category": "ESG·채용·기타",
         "collected_at": "2027-01-01",
-        "is_new": true
+        "is_new": false
       },
       {
         "title": "CJ대한통운 자동화로 연간 500억원 절감…물류 혁신에 주가 뛸까",
@@ -5628,6 +5637,16 @@
       }
     ],
     "BGF로지스": [
+      {
+        "title": "희망브리지-BGF리테일, 진도 기름유출 제주 방제 현장에 간식 5418점 긴급 지원",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWU2h2blZRRUZZOWk4bHhsbENEX0ZwQWxPdWx1N2VpZnozYl9FZ3UySEFObFZvT3N2NzJyS3MzVjFiRWJOTy11X1Zvc2I1VGk5U0stT2hGZE9hUm01VFJ6VHZmcDhvMXpncDdN?oc=5",
+        "source": "비즈월드",
+        "published_at": "2027-01-01",
+        "category": "ESG·채용·기타",
+        "collected_at": "2027-01-01",
+        "is_new": true,
+        "sub_tag": "BGF리테일"
+      },
       {
         "title": "[유통가 오늘] 이랜드ㆍBGF리테일ㆍGS샵ㆍ홈앤쇼핑",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xRWtGNmZnZmtHYndhSmJhaE9HM2Vwd1BWZkItZElhbm1JNTlaRlJ2U2hSeXVFdURQb2s3dUtRWngxRGczRlR6SXYtNy14WUZUU3VDOHdrc05raEF2aE1fSzluUmRDZndDTERv?oc=5",

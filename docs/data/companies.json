@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 07:21 KST",
+  "updated_at": "2027-01-01 19:00 KST",
   "schedule_note": "매일 06:50 자동 갱신",
   "categories": [
     "실적·재무",
@@ -3366,23 +3366,23 @@
     },
     {
       "name": "CJ대한통운",
-      "today_new_count": 6,
+      "today_new_count": 1,
       "latest_published_at": "2027-01-01",
       "counts": {
-        "1m": 83,
-        "3m": 150,
-        "6m": 252,
-        "1y": 461
+        "1m": 84,
+        "3m": 151,
+        "6m": 253,
+        "1y": 462
       },
       "periods": {
         "1m": {
           "label": "1개월",
           "days": 30,
-          "count": 83,
+          "count": 84,
           "summary_lines": [
-            "CJ대한통운 평택 포승야적장 사업장에서 40대 근로자가 사망하는 사고가 발생하여 경찰과 고용노동부가 조사를 진행하고 있다.",
-            "CJ대한통운은 내년 10월 종로 사옥을 떠나 중구 CJ제일제당센터로 본사를 이전하여 경영 효율화를 추진할 예정이다.",
-            "증권가에서는 물류기술 경쟁력과 초격차를 바탕으로 CJ대한통운이 향후 두 자릿수 이익 성장을 거둘 것으로 기대하고 있다."
+            "CJ대한통운의 평택 포승야적장 사업장에서 40대 근로자가 사망하는 사고가 발생하여 안전관리 및 중대재해처벌법 적용 여부가 도마에 올랐다.",
+            "CJ대한통운은 내년 10월 종로 사옥을 떠나 중구 CJ제일제당센터로 본사를 이전하며 계열사 협력 강화와 경영 효율화를 추진한다.",
+            "증권가에서는 물류기술 경쟁력과 초격차 확보를 바탕으로 CJ대한통운이 향후 두 자릿수 이익 성장을 거둘 것이라는 전망을 내놓았다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -3390,13 +3390,21 @@
             "인프라·센터": 4,
             "기술·AI·자동화": 14,
             "서비스·영업": 10,
-            "ESG·채용·기타": 46
+            "ESG·채용·기타": 47
           },
           "articles": [
             {
               "title": "평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZW1mQk55bFdKUFJhVnotRnhoYklibXYyTzFXMUNOeXU4cG9vaDBhQ2NVMGIxbXN0QjRUQWNpaUdNOHJlNTZ2OXprVW5ScmpJRHphR1ROM1MxM2ZYeHp0RUNIU19iMVUzbEN1cF9B?oc=5",
               "source": "국제뉴스",
+              "published_at": "2027-01-01",
+              "category": "ESG·채용·기타",
+              "is_new": false
+            },
+            {
+              "title": "CJ대한통운 '오네' 유출···써모스코리아, 회사 시스템과 무관",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPNDRLckJCREItTmRZREphSmx3d0pXRWVLR1RVYmpMUHBtVjgtVDhydXY0aXpJaXp1dFNmb3ZlT2dVMGFhRW5GZHdmVVpwRjFEa2ZnYTU4bEVBN1JDWno0REx6bW9zUVo0STlF?oc=5",
+              "source": "내외경제TV",
               "published_at": "2027-01-01",
               "category": "ESG·채용·기타",
               "is_new": true
@@ -3527,7 +3535,7 @@
               "source": "팝콘뉴스",
               "published_at": "2026-12-30",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운 평택 야적장서 근로자 숨져…선적 대기 차량서 발견",
@@ -3559,7 +3567,7 @@
               "source": "포인트데일리",
               "published_at": "2026-12-29",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "한투증권 \"CJ대한통운, 내년 두 자릿수 성장 기대\"",
@@ -3639,7 +3647,7 @@
               "source": "비즈트리뷴",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운, 본사 옮긴다… 내년 CJ제일제당센터 입주",
@@ -3711,7 +3719,7 @@
               "source": "이투데이",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운, 10년 기술투자 수익성으로…내년 영업익 5400억 제시",
@@ -3735,7 +3743,7 @@
               "source": "재경일보",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운 자동화로 연간 500억원 절감…물류 혁신에 주가 뛸까",
@@ -4062,26 +4070,34 @@
         "3m": {
           "label": "분기",
           "days": 90,
-          "count": 150,
+          "count": 151,
           "summary_lines": [
-            "CJ대한통운은 평택 포승야적장 사망 사고와 관련하여 중대재해처벌법 적용 여부와 안전관리 실태 조사를 받았다.",
-            "증권가에서는 물류기술 초격차와 경쟁력을 바탕으로 내년 두 자릿수 이익 성장을 거둘 것이라는 전망을 내놓았다.",
-            "내년 10월 종로 시대를 마무리하고 중구 CJ제일제당센터로 본사를 이전하여 경영 효율화와 계열사 협력을 강화한다.",
-            "장애인체육 발전과 일자리 창출 공로를 인정받아 서울시장 표창을 2년 연속으로 수상하는 성과도 거두었다."
+            "최근 분기 기준 CJ대한통운 관련 실제 수집 기사는 총 151건이며, ESG·채용·기타 64건, 서비스·영업 26건, 실적·재무 22건 순으로 비중이 높습니다.",
+            "[ESG·채용·기타] 평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사 (국제뉴스, 2027-01-01)",
+            "[실적·재무] [THE COMPASS] ‘FCF 적자’에 배당 바꾼 CJ대한통운…투자·환원 병행 시험대 (한국금융신문, 2026-12-30)",
+            "[서비스·영업] CJ대한통운, 본사 이전으로 경영 효율화…계열사 협력 강화 (글로벌이코노믹, 2026-12-30)"
           ],
-          "summary_source": "gemini",
+          "summary_source": "fallback",
           "category_counts": {
             "실적·재무": 22,
             "인프라·센터": 17,
             "기술·AI·자동화": 22,
             "서비스·영업": 26,
-            "ESG·채용·기타": 63
+            "ESG·채용·기타": 64
           },
           "articles": [
             {
               "title": "평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZW1mQk55bFdKUFJhVnotRnhoYklibXYyTzFXMUNOeXU4cG9vaDBhQ2NVMGIxbXN0QjRUQWNpaUdNOHJlNTZ2OXprVW5ScmpJRHphR1ROM1MxM2ZYeHp0RUNIU19iMVUzbEN1cF9B?oc=5",
               "source": "국제뉴스",
+              "published_at": "2027-01-01",
+              "category": "ESG·채용·기타",
+              "is_new": false
+            },
+            {
+              "title": "CJ대한통운 '오네' 유출···써모스코리아, 회사 시스템과 무관",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPNDRLckJCREItTmRZREphSmx3d0pXRWVLR1RVYmpMUHBtVjgtVDhydXY0aXpJaXp1dFNmb3ZlT2dVMGFhRW5GZHdmVVpwRjFEa2ZnYTU4bEVBN1JDWno0REx6bW9zUVo0STlF?oc=5",
+              "source": "내외경제TV",
               "published_at": "2027-01-01",
               "category": "ESG·채용·기타",
               "is_new": true
@@ -4212,7 +4228,7 @@
               "source": "팝콘뉴스",
               "published_at": "2026-12-30",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운 평택 야적장서 근로자 숨져…선적 대기 차량서 발견",
@@ -4244,7 +4260,7 @@
               "source": "포인트데일리",
               "published_at": "2026-12-29",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "한투증권 \"CJ대한통운, 내년 두 자릿수 성장 기대\"",
@@ -4324,7 +4340,7 @@
               "source": "비즈트리뷴",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운, 본사 옮긴다… 내년 CJ제일제당센터 입주",
@@ -4396,7 +4412,7 @@
               "source": "이투데이",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운, 10년 기술투자 수익성으로…내년 영업익 5400억 제시",
@@ -4420,7 +4436,7 @@
               "source": "재경일보",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운 자동화로 연간 500억원 절감…물류 혁신에 주가 뛸까",
@@ -5283,11 +5299,12 @@
         "6m": {
           "label": "반기",
           "days": 180,
-          "count": 252,
+          "count": 253,
           "summary_lines": [
-            "CJ대한통운은 평택 포승야적장에서 발생한 40대 근로자 사망 사고와 관련하여 중대재해처벌법 적용 여부와 산재 조사를 받고 있다.",
-            "내년 10월 종로를 떠나 중구 CJ제일제당센터로 본사를 이전하며 계열사 간 협력 강화와 경영 효율화를 추진하고 있다.",
-            "물류기술 초격차와 글로벌 시장 공략을 바탕으로 향후 두 자릿수 이익 성장을 이룰 것이라는 증권가의 기대가 제기되었다."
+            "CJ대한통운은 내년 10월에 종로를 떠나 중구 CJ제일제당센터로 본사를 이전하며 경영 효율화와 계열사 협력을 강화할 계획이다.",
+            "평택 포승야적장 사업장에서 40대 근로자 사망 사고가 발생하여 경찰 수사와 중대재해처벌법 적용 여부 등에 대한 조사가 진행되고 있다.",
+            "물류기술 초격차와 글로벌 시장 공략 및 택배단가 전략을 통해 내년 두 자릿수 이익 성장을 거둘 것이라는 증권가 기대가 제기되었다.",
+            "장애인체육 발전과 일자리 창출 공로를 인정받아 서울시장 표창을 2년 연속으로 수상하는 등 ESG 경영 성과도 함께 나타났다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -5295,13 +5312,21 @@
             "인프라·센터": 27,
             "기술·AI·자동화": 39,
             "서비스·영업": 70,
-            "ESG·채용·기타": 81
+            "ESG·채용·기타": 82
           },
           "articles": [
             {
               "title": "평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZW1mQk55bFdKUFJhVnotRnhoYklibXYyTzFXMUNOeXU4cG9vaDBhQ2NVMGIxbXN0QjRUQWNpaUdNOHJlNTZ2OXprVW5ScmpJRHphR1ROM1MxM2ZYeHp0RUNIU19iMVUzbEN1cF9B?oc=5",
               "source": "국제뉴스",
+              "published_at": "2027-01-01",
+              "category": "ESG·채용·기타",
+              "is_new": false
+            },
+            {
+              "title": "CJ대한통운 '오네' 유출···써모스코리아, 회사 시스템과 무관",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPNDRLckJCREItTmRZREphSmx3d0pXRWVLR1RVYmpMUHBtVjgtVDhydXY0aXpJaXp1dFNmb3ZlT2dVMGFhRW5GZHdmVVpwRjFEa2ZnYTU4bEVBN1JDWno0REx6bW9zUVo0STlF?oc=5",
+              "source": "내외경제TV",
               "published_at": "2027-01-01",
               "category": "ESG·채용·기타",
               "is_new": true
@@ -5432,7 +5457,7 @@
               "source": "팝콘뉴스",
               "published_at": "2026-12-30",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운 평택 야적장서 근로자 숨져…선적 대기 차량서 발견",
@@ -5464,7 +5489,7 @@
               "source": "포인트데일리",
               "published_at": "2026-12-29",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "한투증권 \"CJ대한통운, 내년 두 자릿수 성장 기대\"",
@@ -5544,7 +5569,7 @@
               "source": "비즈트리뷴",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운, 본사 옮긴다… 내년 CJ제일제당센터 입주",
@@ -5616,7 +5641,7 @@
               "source": "이투데이",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운, 10년 기술투자 수익성으로…내년 영업익 5400억 제시",
@@ -5640,7 +5665,7 @@
               "source": "재경일보",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운 자동화로 연간 500억원 절감…물류 혁신에 주가 뛸까",
@@ -7319,9 +7344,9 @@
         "1y": {
           "label": "1년",
           "days": 365,
-          "count": 461,
+          "count": 462,
           "summary_lines": [
-            "최근 1년 기준 CJ대한통운 관련 실제 수집 기사는 총 461건이며, 서비스·영업 156건, ESG·채용·기타 135건, 기술·AI·자동화 65건 순으로 비중이 높습니다.",
+            "최근 1년 기준 CJ대한통운 관련 실제 수집 기사는 총 462건이며, 서비스·영업 156건, ESG·채용·기타 136건, 기술·AI·자동화 65건 순으로 비중이 높습니다.",
             "[ESG·채용·기타] 평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사 (국제뉴스, 2027-01-01)",
             "[실적·재무] [THE COMPASS] ‘FCF 적자’에 배당 바꾼 CJ대한통운…투자·환원 병행 시험대 (한국금융신문, 2026-12-30)",
             "[서비스·영업] CJ대한통운, 본사 이전으로 경영 효율화…계열사 협력 강화 (글로벌이코노믹, 2026-12-30)"
@@ -7332,13 +7357,21 @@
             "인프라·센터": 48,
             "기술·AI·자동화": 65,
             "서비스·영업": 156,
-            "ESG·채용·기타": 135
+            "ESG·채용·기타": 136
           },
           "articles": [
             {
               "title": "평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZW1mQk55bFdKUFJhVnotRnhoYklibXYyTzFXMUNOeXU4cG9vaDBhQ2NVMGIxbXN0QjRUQWNpaUdNOHJlNTZ2OXprVW5ScmpJRHphR1ROM1MxM2ZYeHp0RUNIU19iMVUzbEN1cF9B?oc=5",
               "source": "국제뉴스",
+              "published_at": "2027-01-01",
+              "category": "ESG·채용·기타",
+              "is_new": false
+            },
+            {
+              "title": "CJ대한통운 '오네' 유출···써모스코리아, 회사 시스템과 무관",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPNDRLckJCREItTmRZREphSmx3d0pXRWVLR1RVYmpMUHBtVjgtVDhydXY0aXpJaXp1dFNmb3ZlT2dVMGFhRW5GZHdmVVpwRjFEa2ZnYTU4bEVBN1JDWno0REx6bW9zUVo0STlF?oc=5",
+              "source": "내외경제TV",
               "published_at": "2027-01-01",
               "category": "ESG·채용·기타",
               "is_new": true
@@ -7469,7 +7502,7 @@
               "source": "팝콘뉴스",
               "published_at": "2026-12-30",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운 평택 야적장서 근로자 숨져…선적 대기 차량서 발견",
@@ -7501,7 +7534,7 @@
               "source": "포인트데일리",
               "published_at": "2026-12-29",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "한투증권 \"CJ대한통운, 내년 두 자릿수 성장 기대\"",
@@ -7581,7 +7614,7 @@
               "source": "비즈트리뷴",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운, 본사 옮긴다… 내년 CJ제일제당센터 입주",
@@ -7653,7 +7686,7 @@
               "source": "이투데이",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운, 10년 기술투자 수익성으로…내년 영업익 5400억 제시",
@@ -7677,7 +7710,7 @@
               "source": "재경일보",
               "published_at": "2026-12-28",
               "category": "ESG·채용·기타",
-              "is_new": true
+              "is_new": false
             },
             {
               "title": "CJ대한통운 자동화로 연간 500억원 절감…물류 혁신에 주가 뛸까",
@@ -11029,23 +11062,24 @@
     },
     {
       "name": "BGF로지스",
-      "today_new_count": 0,
-      "latest_published_at": "2026-12-31",
+      "today_new_count": 1,
+      "latest_published_at": "2027-01-01",
       "counts": {
-        "1m": 52,
-        "3m": 94,
-        "6m": 171,
-        "1y": 274
+        "1m": 53,
+        "3m": 95,
+        "6m": 172,
+        "1y": 275
       },
       "periods": {
         "1m": {
           "label": "1개월",
           "days": 30,
-          "count": 52,
+          "count": 53,
           "summary_lines": [
-            "제공된 기사 목록에는 BGF로지스에 관한 내용이 직접적으로 포함되어 있지 않으며 모회사인 BGF리테일 관련 뉴스만 확인된다.",
-            "BGF리테일은 최근 점포 관리 앱 해킹으로 인한 개인정보 유출 사고가 발생하여 전사 보안 체계를 재점검하고 있다.",
-            "증권가는 BGF리테일의 4분기 영업이익 증가 전망과 함께 실적 안정성이 부각되며 양호한 주가 흐름을 보일 것으로 분석했다."
+            "BGF리테일은 연차를 파괴하고 직급을 간소화하는 인사 개편을 단행하여 성과주의 조직문화를 반영하였다.",
+            "점포 관리 앱인 CU스쿨의 해킹 사고로 점주와 근무자 등 4만여 명의 개인정보가 유출되어 보안 체계가 도마에 올랐다.",
+            "희망브리지와 함께 제주 해안 기름유출 방제 현장에 간식과 구호물품을 긴급 지원하며 ESG 활동을 전개했다.",
+            "증권가에서는 실적 안정성과 영업이익 증가 전망을 바탕으로 주가 흐름이 양호할 것이라는 분석을 내놓았다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -11053,9 +11087,18 @@
             "인프라·센터": 3,
             "기술·AI·자동화": 7,
             "서비스·영업": 7,
-            "ESG·채용·기타": 32
+            "ESG·채용·기타": 33
           },
           "articles": [
+            {
+              "title": "희망브리지-BGF리테일, 진도 기름유출 제주 방제 현장에 간식 5418점 긴급 지원",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWU2h2blZRRUZZOWk4bHhsbENEX0ZwQWxPdWx1N2VpZnozYl9FZ3UySEFObFZvT3N2NzJyS3MzVjFiRWJOTy11X1Zvc2I1VGk5U0stT2hGZE9hUm01VFJ6VHZmcDhvMXpncDdN?oc=5",
+              "source": "비즈월드",
+              "published_at": "2027-01-01",
+              "category": "ESG·채용·기타",
+              "is_new": true,
+              "sub_tag": "BGF리테일"
+            },
             {
               "title": "[유통가 오늘] 이랜드ㆍBGF리테일ㆍGS샵ㆍ홈앤쇼핑",
               "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xRWtGNmZnZmtHYndhSmJhaE9HM2Vwd1BWZkItZElhbm1JNTlaRlJ2U2hSeXVFdURQb2s3dUtRWngxRGczRlR6SXYtNy14WUZUU3VDOHdrc05raEF2aE1fSzluUmRDZndDTERv?oc=5",
@@ -11529,11 +11572,11 @@
         "3m": {
           "label": "분기",
           "days": 90,
-          "count": 94,
+          "count": 95,
           "summary_lines": [
-            "BGF리테일은 제33회 기업혁신대상에서 발주 및 물류 혁신을 인정받아 대통령상을 수상하였으며, 양산시와 함께 진행한 편의점 연계 자살예방 캠페인으로 국무총리상을 받았다.",
-            "점포 관리 앱인 CU스쿨에서 한 달 사이 두 차례 개인정보 유출 사고가 발생하면서 점주와 근무자 등 4만 8천여 명의 정보가 노출되어 전사 보안 체계 재점검에 나섰다.",
-            "증권가에서는 4분기 영업이익 증가 전망과 함께 편의점 업황이 바닥을 다지고 있으며 실적 안정성과 내년 영업이익 성장에 대한 기대를 나타냈다."
+            "BGF리테일은 연차를 파괴하고 직급을 간소화하는 성과주의 중심의 파격적인 인사 개편을 단행했다.",
+            "점포 관리 앱 해킹 사고로 점주와 근무자 등 4만여 명의 개인정보가 유출되며 보안 관리 체계가 도마 위에 올랐다.",
+            "희망브리지와 함께 제주 기름유출 방제 현장에 긴급 구호물품과 간식을 지원하는 등 사회공헌 활동을 펼쳤다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -11541,9 +11584,18 @@
             "인프라·센터": 3,
             "기술·AI·자동화": 7,
             "서비스·영업": 13,
-            "ESG·채용·기타": 53
+            "ESG·채용·기타": 54
           },
           "articles": [
+            {
+              "title": "희망브리지-BGF리테일, 진도 기름유출 제주 방제 현장에 간식 5418점 긴급 지원",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWU2h2blZRRUZZOWk4bHhsbENEX0ZwQWxPdWx1N2VpZnozYl9FZ3UySEFObFZvT3N2NzJyS3MzVjFiRWJOTy11X1Zvc2I1VGk5U0stT2hGZE9hUm01VFJ6VHZmcDhvMXpncDdN?oc=5",
+              "source": "비즈월드",
+              "published_at": "2027-01-01",
+              "category": "ESG·채용·기타",
+              "is_new": true,
+              "sub_tag": "BGF리테일"
+            },
             {
               "title": "[유통가 오늘] 이랜드ㆍBGF리테일ㆍGS샵ㆍ홈앤쇼핑",
               "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xRWtGNmZnZmtHYndhSmJhaE9HM2Vwd1BWZkItZElhbm1JNTlaRlJ2U2hSeXVFdURQb2s3dUtRWngxRGczRlR6SXYtNy14WUZUU3VDOHdrc05raEF2aE1fSzluUmRDZndDTERv?oc=5",
@@ -12395,11 +12447,11 @@
         "6m": {
           "label": "반기",
           "days": 180,
-          "count": 171,
+          "count": 172,
           "summary_lines": [
-            "비지에프리테일은 제33회 기업혁신대상에서 발주 및 물류 혁신을 인정받아 대통령상을 수상했다.",
-            "점포 관리 앱인 씨유스쿨의 해킹 사고로 인하여 대규모 개인정보 유출 문제가 불거졌다.",
-            "증권가에서는 실적 안정성을 바탕으로 향후 영업이익 증가와 주가 강세를 전망했다."
+            "BGF리테일은 연이은 CU스쿨 해킹 사고로 점주와 근무자 등 4만여 명의 개인정보가 유출되며 보안 관리 체계가 도마에 올랐다.",
+            "희망브리지와 함께 제주 기름유출 방제 현장 및 진도 유조선 사고 지역에 긴급 구호물품과 식음료를 지원하며 ESG 활동을 펼쳤다.",
+            "직급 간소화와 연차 파괴 등 성과주의를 반영한 인사 개편을 단행하고 양산시와 함께 자살예방 캠페인으로 국무총리상을 수상했다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -12407,9 +12459,18 @@
             "인프라·센터": 21,
             "기술·AI·자동화": 12,
             "서비스·영업": 34,
-            "ESG·채용·기타": 73
+            "ESG·채용·기타": 74
           },
           "articles": [
+            {
+              "title": "희망브리지-BGF리테일, 진도 기름유출 제주 방제 현장에 간식 5418점 긴급 지원",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWU2h2blZRRUZZOWk4bHhsbENEX0ZwQWxPdWx1N2VpZnozYl9FZ3UySEFObFZvT3N2NzJyS3MzVjFiRWJOTy11X1Zvc2I1VGk5U0stT2hGZE9hUm01VFJ6VHZmcDhvMXpncDdN?oc=5",
+              "source": "비즈월드",
+              "published_at": "2027-01-01",
+              "category": "ESG·채용·기타",
+              "is_new": true,
+              "sub_tag": "BGF리테일"
+            },
             {
               "title": "[유통가 오늘] 이랜드ㆍBGF리테일ㆍGS샵ㆍ홈앤쇼핑",
               "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xRWtGNmZnZmtHYndhSmJhaE9HM2Vwd1BWZkItZElhbm1JNTlaRlJ2U2hSeXVFdURQb2s3dUtRWngxRGczRlR6SXYtNy14WUZUU3VDOHdrc05raEF2aE1fSzluUmRDZndDTERv?oc=5",
@@ -13954,9 +14015,11 @@
         "1y": {
           "label": "1년",
           "days": 365,
-          "count": 274,
+          "count": 275,
           "summary_lines": [
-            "제공된 기사 목록에는 BGF로지스 단독 동향이 포함되어 있지 않으며 관련 내용이 존재하지 않는다."
+            "BGF리테일은 연이은 해킹 사고로 점포 관리 앱 CU스쿨 등에서 대규모 개인정보가 유출되면서 보안 관리 체계가 도마 위에 올랐다.",
+            "증권가는 BGF리테일의 4분기 영업이익 증가를 전망하며 실적 안정성과 내년도 성장에 대한 긍정적인 분석을 내놓았다.",
+            "BGF리테일은 양산시와의 자살예방 캠페인으로 국무총리상을 수상하고 제주 기름유출 방제 현장에 구호물품을 긴급 지원했다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -13964,9 +14027,18 @@
             "인프라·센터": 27,
             "기술·AI·자동화": 14,
             "서비스·영업": 46,
-            "ESG·채용·기타": 131
+            "ESG·채용·기타": 132
           },
           "articles": [
+            {
+              "title": "희망브리지-BGF리테일, 진도 기름유출 제주 방제 현장에 간식 5418점 긴급 지원",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWU2h2blZRRUZZOWk4bHhsbENEX0ZwQWxPdWx1N2VpZnozYl9FZ3UySEFObFZvT3N2NzJyS3MzVjFiRWJOTy11X1Zvc2I1VGk5U0stT2hGZE9hUm01VFJ6VHZmcDhvMXpncDdN?oc=5",
+              "source": "비즈월드",
+              "published_at": "2027-01-01",
+              "category": "ESG·채용·기타",
+              "is_new": true,
+              "sub_tag": "BGF리테일"
+            },
             {
               "title": "[유통가 오늘] 이랜드ㆍBGF리테일ㆍGS샵ㆍ홈앤쇼핑",
               "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xRWtGNmZnZmtHYndhSmJhaE9HM2Vwd1BWZkItZElhbm1JNTlaRlJ2U2hSeXVFdURQb2s3dUtRWngxRGczRlR6SXYtNy14WUZUU3VDOHdrc05raEF2aE1fSzluUmRDZndDTERv?oc=5",
