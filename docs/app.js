@@ -53,7 +53,7 @@
 
   const THEME_COLORS = {
     day: "#FACC15",
-    dark: "#D4AD37",
+    dark: "#AD8A26",
   };
 
   const VALID_SPEEDS = [0.5, 1, 1.75];
@@ -500,10 +500,15 @@
     camH: 2.3,
     zNear: 1.0,
     zFar: 13.5,
-    gantryZ: 3.35,
+    gantryZ: 8.8,
     roadHalfW: 2.25,
-    apronZNear: 2.35,
-    apronZFar: 5.55,
+    hubZNear: 2.97,
+    hubZFar: 7.83,
+    hubRightX: -4.7,
+    hubLeftX: -8.5,
+    hubCanopyReach: 0.62,
+    apronZNear: 2.82,
+    apronZFar: 7.98,
     vehicles: [],
     skySeq: 0,
     celestialSig: "",
@@ -563,9 +568,11 @@
           <line x1="-24" y1="-22" x2="24" y2="-22" stroke="#111111" stroke-width="1.4" />
           <!-- 범퍼 -->
           <rect class="tone-deep" x="-43" y="-16" width="86" height="7" stroke="#111111" stroke-width="2.2" />
-          <!-- 헤드라이트 -->
+          <!-- 헤드라이트 + 다크 모드 평면 글로우 -->
           <rect class="tone-window" x="-37" y="-29" width="10" height="9" stroke="#111111" stroke-width="1.8" />
           <rect class="tone-window" x="27" y="-29" width="10" height="9" stroke="#111111" stroke-width="1.8" />
+          <rect class="dark-only" x="-41" y="-32" width="18" height="15" fill="#FFFBEB" fill-opacity="0.40" />
+          <rect class="dark-only" x="23" y="-32" width="18" height="15" fill="#FFFBEB" fill-opacity="0.40" />
           <rect class="dark-only" x="-36" y="-28" width="8" height="7" fill="#FFFBEB" />
           <rect class="dark-only" x="28" y="-28" width="8" height="7" fill="#FFFBEB" />
         `;
@@ -588,9 +595,11 @@
           <!-- 그릴 -->
           <rect class="tone-deep" x="-16" y="-24" width="32" height="9" stroke="#111111" stroke-width="1.6" />
           <line x1="-16" y1="-19.5" x2="16" y2="-19.5" stroke="#111111" stroke-width="1.3" />
-          <!-- 헤드라이트 -->
+          <!-- 헤드라이트 + 다크 모드 평면 글로우 -->
           <rect class="tone-window" x="-34" y="-26" width="13" height="7" stroke="#111111" stroke-width="1.7" />
           <rect class="tone-window" x="21" y="-26" width="13" height="7" stroke="#111111" stroke-width="1.7" />
+          <rect class="dark-only" x="-38" y="-29" width="21" height="13" fill="#FFFBEB" fill-opacity="0.40" />
+          <rect class="dark-only" x="17" y="-29" width="21" height="13" fill="#FFFBEB" fill-opacity="0.40" />
           <rect class="dark-only" x="-33" y="-25" width="11" height="5" fill="#FFFBEB" />
           <rect class="dark-only" x="22" y="-25" width="11" height="5" fill="#FFFBEB" />
         `;
@@ -613,9 +622,11 @@
           <line x1="22" y1="-109" x2="22" y2="-21" stroke="#111111" stroke-width="2" />
           <!-- 하단 범퍼 / 언더런 바 -->
           <rect class="tone-deep" x="-42" y="-18" width="84" height="8" stroke="#111111" stroke-width="2.2" />
-          <!-- 후미등 -->
+          <!-- 후미등 + 다크 모드 평면 글로우 -->
           <rect class="tone-deep" x="-39" y="-17" width="14" height="6" stroke="#111111" stroke-width="1.6" />
           <rect class="tone-deep" x="25" y="-17" width="14" height="6" stroke="#111111" stroke-width="1.6" />
+          <rect class="dark-only" x="-43" y="-20" width="22" height="12" fill="#FB7185" fill-opacity="0.32" />
+          <rect class="dark-only" x="21" y="-20" width="22" height="12" fill="#FB7185" fill-opacity="0.32" />
           <rect class="dark-only" x="-38" y="-16" width="12" height="4" fill="#FB7185" />
           <rect class="dark-only" x="26" y="-16" width="12" height="4" fill="#FB7185" />
         `;
@@ -638,9 +649,11 @@
           <!-- 번호판 & 도어 라인 -->
           <rect class="tone-shade" x="-14" y="-36" width="28" height="11" stroke="#111111" stroke-width="1.6" />
           <rect class="tone-deep" x="-38" y="-18" width="76" height="7" stroke="#111111" stroke-width="2" />
-          <!-- 후미등 -->
+          <!-- 후미등 + 다크 모드 평면 글로우 -->
           <rect class="tone-deep" x="-35" y="-41" width="9" height="18" stroke="#111111" stroke-width="1.6" />
           <rect class="tone-deep" x="26" y="-41" width="9" height="18" stroke="#111111" stroke-width="1.6" />
+          <rect class="dark-only" x="-39" y="-44" width="17" height="24" fill="#FB7185" fill-opacity="0.32" />
+          <rect class="dark-only" x="22" y="-44" width="17" height="24" fill="#FB7185" fill-opacity="0.32" />
           <rect class="dark-only" x="-34" y="-40" width="7" height="16" fill="#FB7185" />
           <rect class="dark-only" x="27" y="-40" width="7" height="16" fill="#FB7185" />
         `;
@@ -659,9 +672,11 @@
           <!-- 트렁크 본체 -->
           <rect class="tone-surface" x="-37" y="-34" width="74" height="24" stroke="#111111" stroke-width="2.4" />
           <rect class="tone-shade" x="-12" y="-24" width="24" height="8" stroke="#111111" stroke-width="1.5" />
-          <!-- 후미등 -->
+          <!-- 후미등 + 다크 모드 평면 글로우 -->
           <rect class="tone-deep" x="-34" y="-28" width="14" height="7" stroke="#111111" stroke-width="1.6" />
           <rect class="tone-deep" x="20" y="-28" width="14" height="7" stroke="#111111" stroke-width="1.6" />
+          <rect class="dark-only" x="-38" y="-31" width="22" height="13" fill="#FB7185" fill-opacity="0.32" />
+          <rect class="dark-only" x="16" y="-31" width="22" height="13" fill="#FB7185" fill-opacity="0.32" />
           <rect class="dark-only" x="-33" y="-27" width="12" height="5" fill="#FB7185" />
           <rect class="dark-only" x="21" y="-27" width="12" height="5" fill="#FB7185" />
         `;
@@ -1135,11 +1150,11 @@
     const { zNear, zFar, roadHalfW, apronZNear, apronZFar } = sceneState;
 
     // 1. HUB 01 콘크리트 진입로(에이프런) — 도로 좌측 갓길과 연결 (차량 레이어 아래)
-    const hubRightX = -roadHalfW - 2.35;
-    const ap1 = projectWorld(hubRightX - 0.15, 0, apronZNear);
-    const ap2 = projectWorld(-roadHalfW - 0.18, 0, apronZNear);
-    const ap3 = projectWorld(-roadHalfW - 0.18, 0, apronZFar);
-    const ap4 = projectWorld(hubRightX - 0.15, 0, apronZFar);
+    const hubRightX = sceneState.hubRightX;
+    const ap1 = projectWorld(hubRightX - 0.1, 0, apronZNear);
+    const ap2 = projectWorld(-roadHalfW - 0.24, 0, apronZNear);
+    const ap3 = projectWorld(-roadHalfW - 0.24, 0, apronZFar);
+    const ap4 = projectWorld(hubRightX - 0.1, 0, apronZFar);
     els.layerRoad.appendChild(
       svgEl("polygon", {
         points: pts([ap1, ap2, ap3, ap4]),
@@ -1242,20 +1257,17 @@
     if (!els.layerHub) return;
     els.layerHub.innerHTML = "";
 
-    const { roadHalfW, apronZNear, apronZFar, camH, isMobile } = sceneState;
-    const xRight = -roadHalfW - 2.35;
-    const xLeft = xRight - 4.2;
-    const zNearH = sceneState.zFar * 0.22;
-    const zFarH = sceneState.zFar * 0.58;
+    const { hubRightX: xRight, hubLeftX: xLeft, hubZNear: zNearH, hubZFar: zFarH, hubCanopyReach, camH, isMobile } = sceneState;
     const roofRatio = isMobile ? 0.50 : 0.48;
     const wallH = camH * roofRatio;
     const parapetH = camH * (roofRatio + 0.05);
+    const wSpan = xRight - xLeft;
 
-    // 1. 바닥 그림자
-    const sh1 = projectWorld(xLeft - 0.5, 0, zNearH);
-    const sh2 = projectWorld(xRight + 0.55, 0, zNearH);
-    const sh3 = projectWorld(xRight + 0.55, 0, zFarH);
-    const sh4 = projectWorld(xLeft - 0.5, 0, zFarH);
+    // 1. 바닥 그림자 (지면 y = 0에 밀착)
+    const sh1 = projectWorld(xLeft - 0.22, 0, zNearH);
+    const sh2 = projectWorld(xRight + 0.42, 0, zNearH);
+    const sh3 = projectWorld(xRight + 0.42, 0, zFarH);
+    const sh4 = projectWorld(xLeft - 0.22, 0, zFarH);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([sh1, sh2, sh3, sh4]),
@@ -1278,8 +1290,9 @@
       })
     );
 
-    // 우측 3개 로딩 도크 셔터 + 다크 모드 에이프런 빛 번짐 (fill-opacity: 0.22)
+    // 우측 3개 로딩 도크 셔터 + 다크 모드 에이프런 바닥 조명 누출 (#layer-beams, fill-opacity: 0.38)
     const dockSpan = (zFarH - zNearH) / 3;
+    const spillReach = isMobile ? 0.65 : 1.45;
     for (let i = 0; i < 3; i++) {
       const dz1 = zNearH + i * dockSpan + 0.18;
       const dz2 = zNearH + (i + 1) * dockSpan - 0.18;
@@ -1289,20 +1302,20 @@
       const dp3 = projectWorld(xRight, dH, dz2);
       const dp4 = projectWorld(xRight, dH, dz1);
 
-      // 다크 모드 빛 번짐 (fill-opacity="0.22"로 .dark-only opacity:1과 분리)
-      const lightGroup = svgEl("g", { class: "dark-only" });
-      const sp1 = projectWorld(xRight, 0, dz1);
-      const sp2 = projectWorld(xRight + 1.35, 0, dz1 - 0.08);
-      const sp3 = projectWorld(xRight + 1.35, 0, dz2 + 0.08);
-      const sp4 = projectWorld(xRight, 0, dz2);
-      lightGroup.appendChild(
-        svgEl("polygon", {
-          points: pts([sp1, sp2, sp3, sp4]),
-          fill: "#FFFBEB",
-          "fill-opacity": "0.22",
-        })
-      );
-      els.layerHub.appendChild(lightGroup);
+      if (els.layerBeams) {
+        const sp1 = projectWorld(xRight, 0, dz1);
+        const sp2 = projectWorld(xRight + spillReach, 0, dz1 - 0.08);
+        const sp3 = projectWorld(xRight + spillReach, 0, dz2 + 0.08);
+        const sp4 = projectWorld(xRight, 0, dz2);
+        els.layerBeams.appendChild(
+          svgEl("polygon", {
+            points: pts([sp1, sp2, sp3, sp4]),
+            fill: "#FFFBEB",
+            "fill-opacity": "0.38",
+            class: "static-beam",
+          })
+        );
+      }
 
       // 셔터 본체
       els.layerHub.appendChild(
@@ -1339,17 +1352,17 @@
           x2: lampR.x.toFixed(1),
           y2: lampR.y.toFixed(1),
           stroke: "#FFFBEB",
-          "stroke-width": "3",
+          "stroke-width": "3.2",
           class: "dark-only",
         })
       );
     }
 
-    // 경사 캐노피 (로딩 도크 상부)
+    // 경사 캐노피 (도로 좌측 갓길·차선과 충분히 이격)
     const cn1 = projectWorld(xRight, wallH * 0.68, zNearH + 0.06);
     const cn2 = projectWorld(xRight, wallH * 0.68, zFarH - 0.06);
-    const cn3 = projectWorld(xRight + 0.62, wallH * 0.58, zFarH - 0.06);
-    const cn4 = projectWorld(xRight + 0.62, wallH * 0.58, zNearH + 0.06);
+    const cn3 = projectWorld(xRight + hubCanopyReach, wallH * 0.58, zFarH - 0.06);
+    const cn4 = projectWorld(xRight + hubCanopyReach, wallH * 0.58, zNearH + 0.06);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([cn1, cn2, cn3, cn4]),
@@ -1377,10 +1390,10 @@
     for (let i = 0; i < 2; i++) {
       const sz1 = zNearH + 0.45 + i * 1.15;
       const sz2 = sz1 + 0.72;
-      const sk1 = projectWorld(xRight - 1.55, wallH, sz1);
-      const sk2 = projectWorld(xRight - 0.45, wallH, sz1);
-      const sk3 = projectWorld(xRight - 0.45, wallH, sz2);
-      const sk4 = projectWorld(xRight - 1.55, wallH, sz2);
+      const sk1 = projectWorld(xRight - wSpan * 0.38, wallH, sz1);
+      const sk2 = projectWorld(xRight - wSpan * 0.12, wallH, sz1);
+      const sk3 = projectWorld(xRight - wSpan * 0.12, wallH, sz2);
+      const sk4 = projectWorld(xRight - wSpan * 0.38, wallH, sz2);
       els.layerHub.appendChild(
         svgEl("polygon", {
           points: pts([sk1, sk2, sk3, sk4]),
@@ -1392,10 +1405,10 @@
     }
 
     // 태양광 패널 (좌측 지붕)
-    const sol1 = projectWorld(xLeft + 0.45, wallH, zNearH + 0.65);
-    const sol2 = projectWorld(xRight - 1.85, wallH, zNearH + 0.65);
-    const sol3 = projectWorld(xRight - 1.85, wallH, zFarH - 0.45);
-    const sol4 = projectWorld(xLeft + 0.45, wallH, zFarH - 0.45);
+    const sol1 = projectWorld(xLeft + wSpan * 0.10, wallH, zNearH + 0.65);
+    const sol2 = projectWorld(xRight - wSpan * 0.46, wallH, zNearH + 0.65);
+    const sol3 = projectWorld(xRight - wSpan * 0.46, wallH, zFarH - 0.45);
+    const sol4 = projectWorld(xLeft + wSpan * 0.10, wallH, zFarH - 0.45);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([sol1, sol2, sol3, sol4]),
@@ -1405,7 +1418,7 @@
       })
     );
 
-    // 4. 정면 벽 (뷰어 정면)
+    // 4. 정면 벽 (화면 왼쪽 끝에서 잘리지 않게 프레임)
     const fw1 = projectWorld(xLeft, 0, zNearH);
     const fw2 = projectWorld(xRight, 0, zNearH);
     const fw3 = projectWorld(xRight, parapetH, zNearH);
@@ -1436,10 +1449,10 @@
     // 수평 사무실 창문 스트립
     const winBot = wallH * 0.50;
     const winTop = wallH * 0.72;
-    const win1 = projectWorld(xLeft + 0.45, winBot, zNearH);
-    const win2 = projectWorld(xRight - 0.35, winBot, zNearH);
-    const win3 = projectWorld(xRight - 0.35, winTop, zNearH);
-    const win4 = projectWorld(xLeft + 0.45, winTop, zNearH);
+    const win1 = projectWorld(xLeft + wSpan * 0.10, winBot, zNearH);
+    const win2 = projectWorld(xRight - wSpan * 0.10, winBot, zNearH);
+    const win3 = projectWorld(xRight - wSpan * 0.10, winTop, zNearH);
+    const win4 = projectWorld(xLeft + wSpan * 0.10, winTop, zNearH);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([win1, win2, win3, win4]),
@@ -1450,7 +1463,7 @@
     );
     // 창문 멀리언
     for (let m = 1; m <= 3; m++) {
-      const mx = xLeft + 0.45 + ((xRight - 0.35 - (xLeft + 0.45)) * m) / 4;
+      const mx = xLeft + wSpan * (0.10 + (0.80 * m) / 4);
       const m1 = projectWorld(mx, winBot, zNearH);
       const m2 = projectWorld(mx, winTop, zNearH);
       els.layerHub.appendChild(
@@ -1466,10 +1479,10 @@
     }
 
     // 정면 출입문
-    const dr1 = projectWorld(xRight - 1.05, 0, zNearH);
-    const dr2 = projectWorld(xRight - 0.45, 0, zNearH);
-    const dr3 = projectWorld(xRight - 0.45, wallH * 0.36, zNearH);
-    const dr4 = projectWorld(xRight - 1.05, wallH * 0.36, zNearH);
+    const dr1 = projectWorld(xRight - wSpan * 0.28, 0, zNearH);
+    const dr2 = projectWorld(xRight - wSpan * 0.11, 0, zNearH);
+    const dr3 = projectWorld(xRight - wSpan * 0.11, wallH * 0.36, zNearH);
+    const dr4 = projectWorld(xRight - wSpan * 0.28, wallH * 0.36, zNearH);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([dr1, dr2, dr3, dr4]),
@@ -1479,9 +1492,9 @@
       })
     );
 
-    // HUB 01 스텐실 텍스트
-    const hubTextPos = projectWorld(xRight - 1.35, wallH * 0.86, zNearH);
-    const hubFontSize = Math.max(10, Math.min(18, Math.round((fw2.x - fw1.x) * 0.105)));
+    // HUB 01 스텐실 텍스트 (정면 벽 중앙에 온전히 표시)
+    const hubTextPos = projectWorld((xLeft + xRight) / 2, wallH * 0.86, zNearH);
+    const hubFontSize = Math.max(10, Math.min(18, Math.round((fw2.x - fw1.x) * 0.11)));
     els.layerHub.appendChild(
       svgEl(
         "text",
@@ -1499,9 +1512,9 @@
       )
     );
 
-    // 5. 옥상 코너 관제실 (roofH + 0.18) + 안테나 + 점멸 안전등 (#FB7185, 다크 모드)
-    const cxL = xRight - 1.55;
-    const cxR = xRight - 0.25;
+    // 5. 옥상 코너 관제실 (roofH + 0.18) + 안테나 + 항공장애등 & 평면 할로(.beacon-halo, 0.62)
+    const cxL = xRight - wSpan * 0.38;
+    const cxR = xRight - wSpan * 0.06;
     const czN = zNearH + 0.12;
     const czF = zNearH + 1.05;
     const ctrlH = camH * (roofRatio + 0.18);
@@ -1535,10 +1548,11 @@
     );
 
     // 관제실 창문
-    const cw1 = projectWorld(cxL + 0.16, parapetH + (ctrlH - parapetH) * 0.25, czN);
-    const cw2 = projectWorld(cxR - 0.16, parapetH + (ctrlH - parapetH) * 0.25, czN);
-    const cw3 = projectWorld(cxR - 0.16, ctrlH - (ctrlH - parapetH) * 0.22, czN);
-    const cw4 = projectWorld(cxL + 0.16, ctrlH - (ctrlH - parapetH) * 0.22, czN);
+    const ctrlSpan = cxR - cxL;
+    const cw1 = projectWorld(cxL + ctrlSpan * 0.14, parapetH + (ctrlH - parapetH) * 0.25, czN);
+    const cw2 = projectWorld(cxR - ctrlSpan * 0.14, parapetH + (ctrlH - parapetH) * 0.25, czN);
+    const cw3 = projectWorld(cxR - ctrlSpan * 0.14, ctrlH - (ctrlH - parapetH) * 0.22, czN);
+    const cw4 = projectWorld(cxL + ctrlSpan * 0.14, ctrlH - (ctrlH - parapetH) * 0.22, czN);
     els.layerHub.appendChild(
       svgEl("polygon", {
         points: pts([cw1, cw2, cw3, cw4]),
@@ -1548,9 +1562,9 @@
       })
     );
 
-    // 안테나 마스트 & 안전등
-    const antBase = projectWorld(cxR - 0.32, ctrlH, czN + 0.15);
-    const antTop = projectWorld(cxR - 0.32, ctrlH + camH * 0.12, czN + 0.15);
+    // 안테나 마스트 & 항공장애등 + 평면 할로(.beacon-halo)
+    const antBase = projectWorld(cxR - ctrlSpan * 0.24, ctrlH, czN + 0.15);
+    const antTop = projectWorld(cxR - ctrlSpan * 0.24, ctrlH + camH * 0.12, czN + 0.15);
     els.layerHub.appendChild(
       svgEl("line", {
         x1: antBase.x.toFixed(1),
@@ -1567,6 +1581,14 @@
         cy: antTop.y.toFixed(1),
         r: "3.2",
         fill: "#111111",
+      })
+    );
+    els.layerHub.appendChild(
+      svgEl("circle", {
+        cx: antTop.x.toFixed(1),
+        cy: antTop.y.toFixed(1),
+        r: "9.5",
+        class: "dark-only beacon-blink beacon-halo",
       })
     );
     els.layerHub.appendChild(
@@ -1590,27 +1612,32 @@
     els.layerNear.querySelectorAll(".static-prop").forEach((n) => n.remove());
     els.layerBeams.querySelectorAll(".static-beam").forEach((n) => n.remove());
 
-    const { roadHalfW, gantryZ, apronZNear, apronZFar } = sceneState;
-    const poleX = roadHalfW + 0.42;
+    const { roadHalfW, gantryZ, apronZFar, zNear, zFar } = sceneState;
+    const poleX = roadHalfW + 0.55;
     const poleH = 2.45;
-    const lampZList = [1.55, 2.55, 4.15, 6.2, 9.0];
+    // 갠트리(gantryZ=8.8)와 충분한 간격을 두고 배치
+    const lampZList = [1.65, 2.95, 4.75, 6.85, 10.6];
 
     for (const lz of lampZList) {
       const targetLayer = lz > gantryZ ? els.layerFar : els.layerNear;
       const sides = [-1, 1];
       for (const side of sides) {
-        // HUB 01 진입로 구간과 겹치는 좌측 가로등 자동 생략
-        if (side === -1 && lz >= apronZNear - 0.2 && lz <= apronZFar + 0.25) {
+        // 좌측 가로등은 HUB 01 앞/본체/에이프런 구간을 모두 제외하고 HUB 01 뒤쪽 구간에만 배치
+        if (side === -1 && lz <= apronZFar + 0.6) {
+          continue;
+        }
+        // 갠트리(gantryZ)와 겹치지 않도록 버퍼 유지
+        if (Math.abs(lz - gantryZ) < 1.1) {
           continue;
         }
         const bx = side * poleX;
-        const armTipX = side * (roadHalfW - 0.32);
+        const armTipX = side * (roadHalfW - 0.25);
         const pBase = projectWorld(bx, 0, lz);
         const pTop = projectWorld(bx, poleH, lz);
         const pArm = projectWorld(armTipX, poleH + 0.08, lz);
         const sw = Math.max(1.2, Math.min(2.6, pBase.s * 0.018));
 
-        const g = svgEl("g", { class: "static-prop" });
+        const g = svgEl("g", { class: "static-prop", "data-z": lz.toFixed(2) });
         g.appendChild(
           svgEl("line", {
             x1: pBase.x.toFixed(1),
@@ -1646,25 +1673,26 @@
           svgEl("circle", {
             cx: pArm.x.toFixed(1),
             cy: (pArm.y + lampR * 0.5).toFixed(1),
-            r: (lampR * 0.85).toFixed(1),
+            r: (lampR * 0.95).toFixed(1),
             fill: "#FFFBEB",
             class: "dark-only",
           })
         );
         targetLayer.appendChild(g);
 
-        // 다크 모드 가로등 바닥 불빛 빔 (#FFFBEB, fill-opacity: 0.15)
-        const beamL = projectWorld(armTipX - 0.72, 0, lz);
-        const beamR = projectWorld(armTipX + 0.72, 0, lz);
-        const beamG = svgEl("g", { class: "dark-only static-beam" });
-        beamG.appendChild(
+        // 다크 모드 가로등 바닥 불빛 빔 (#FFFBEB, 거리에 따라 0.36 -> 0.24 감쇠)
+        const distNorm = Math.max(0, Math.min(1, (lz - zNear) / (zFar - zNear)));
+        const beamOpacity = (0.36 - distNorm * 0.12).toFixed(2);
+        const beamL = projectWorld(armTipX - 0.78, 0, lz);
+        const beamR = projectWorld(armTipX + 0.78, 0, lz);
+        els.layerBeams.appendChild(
           svgEl("polygon", {
             points: pts([pArm, beamL, beamR]),
             fill: "#FFFBEB",
-            "fill-opacity": "0.15",
+            "fill-opacity": beamOpacity,
+            class: "static-beam",
           })
         );
-        els.layerBeams.appendChild(beamG);
       }
     }
 
@@ -1745,13 +1773,13 @@
       );
     }
 
-    // 원래 시안 표지판 2개 (검은 배경 + 2px 안쪽 밝은 테두리 + 중앙 원형 신호등 1개, 텍스트/매달린 박스 없음)
+    // 원래 시안 표지판 2개 (검은 배경 + 2px 안쪽 밝은 테두리 + 중앙 원형 신호등 + 평면 할로)
     const gLeftX = sceneState.cx - gpRoadHalfW * 0.46;
     const gRightX = sceneState.cx + gpRoadHalfW * 0.46;
-    const sigR = Math.max(1.8, Math.min(4.2, 0.048 * gp.s));
+    const sigR = Math.max(1.8, Math.min(4.2, 0.085 * gp.s));
     const signSpecs = [
-      { cx: gLeftX, sigClass: "signal-green dark-only" },
-      { cx: gRightX, sigClass: "signal-amber dark-only" },
+      { cx: gLeftX, sigClass: "signal-green dark-only", haloClass: "signal-green-halo dark-only" },
+      { cx: gRightX, sigClass: "signal-amber dark-only", haloClass: "signal-amber-halo dark-only" },
     ];
 
     for (const s of signSpecs) {
@@ -1789,6 +1817,15 @@
           "fill-opacity": "0.4",
         })
       );
+      // 다크 모드 LED 평면 할로 (opacity: 0.38)
+      els.layerGantry.appendChild(
+        svgEl("circle", {
+          cx: s.cx.toFixed(1),
+          cy: cy.toFixed(1),
+          r: (sigR * 1.9).toFixed(2),
+          class: s.haloClass,
+        })
+      );
       // 다크 모드 점등 신호등
       els.layerGantry.appendChild(
         svgEl("circle", {
@@ -1810,15 +1847,16 @@
     }
     sceneState.vehicles = [];
 
+    const laneOffset = sceneState.roadHalfW * 0.5;
     const laneSpecs = [
       // 왼쪽 차선: 다가오는 차 3대 (z 감소)
-      { laneX: -1.12, dir: -1, speed: 1.55, type: "frontTruck", z: 2.2 },
-      { laneX: -1.12, dir: -1, speed: 1.55, type: "frontSedan", z: 6.2 },
-      { laneX: -1.12, dir: -1, speed: 1.55, type: "frontTruck", z: 10.4 },
+      { laneX: -laneOffset, dir: -1, speed: 1.55, type: "frontTruck", z: 2.2 },
+      { laneX: -laneOffset, dir: -1, speed: 1.55, type: "frontSedan", z: 6.2 },
+      { laneX: -laneOffset, dir: -1, speed: 1.55, type: "frontTruck", z: 10.4 },
       // 오른쪽 차선: 멀어지는 차 3대 (z 증가)
-      { laneX: 1.12, dir: 1, speed: 1.72, type: "rearTruck", z: 1.6 },
-      { laneX: 1.12, dir: 1, speed: 1.72, type: "rearSedan", z: 5.4 },
-      { laneX: 1.12, dir: 1, speed: 1.72, type: "rearVan", z: 9.6 },
+      { laneX: laneOffset, dir: 1, speed: 1.72, type: "rearTruck", z: 1.6 },
+      { laneX: laneOffset, dir: 1, speed: 1.72, type: "rearSedan", z: 5.4 },
+      { laneX: laneOffset, dir: 1, speed: 1.72, type: "rearVan", z: 9.6 },
     ];
 
     for (const spec of laneSpecs) {
@@ -1838,7 +1876,7 @@
       if (spec.dir === -1) {
         beamEl = svgEl("polygon", {
           fill: "#FFFBEB",
-          "fill-opacity": "0.26",
+          "fill-opacity": "0.46",
         });
         els.layerBeams.appendChild(beamEl);
       }
@@ -1882,7 +1920,7 @@
       }
 
       const p = projectWorld(v.laneX, 0, v.z);
-      const scale = p.s * 0.0145;
+      const scale = p.s * (sceneState.isMobile ? 0.0108 : 0.0145);
       // 지평선 부근 차량 + 그림자 + 빔 동시 페이드아웃
       const fadeSpan = 2.6;
       const fade = Math.max(0, Math.min(1, (zFar - v.z) / fadeSpan));
@@ -1916,12 +1954,19 @@
       }
     }
 
-    // 같은 레이어 내 z 내림차순 정렬 (가까운 차량이 앞에 그려짐)
+    // 같은 레이어 내 가로등 + 차량을 함께 z 내림차순 정렬 (먼 z -> 가까운 z 순)
     const sortLayer = (layerEl) => {
-      const items = sceneState.vehicles
-        .filter((v) => v.currentLayer === layerEl)
-        .sort((a, b) => b.z - a.z);
-      for (const item of items) {
+      const nodes = [];
+      layerEl.querySelectorAll(".static-prop").forEach((el) => {
+        nodes.push({ el, z: Number(el.getAttribute("data-z") || 0) });
+      });
+      for (const v of sceneState.vehicles) {
+        if (v.currentLayer === layerEl) {
+          nodes.push({ el: v.el, z: v.z });
+        }
+      }
+      nodes.sort((a, b) => b.z - a.z);
+      for (const item of nodes) {
         layerEl.appendChild(item.el);
       }
     };
@@ -1938,13 +1983,23 @@
     sceneState.W = W;
     sceneState.H = H;
     sceneState.isMobile = W <= 640;
-    sceneState.cx = sceneState.isMobile ? W * 0.62 : W * 0.64;
+    sceneState.cx = sceneState.isMobile ? W * 0.72 : W * 0.64;
     sceneState.vpY = sceneState.isMobile ? H * 0.34 : H * 0.36;
     sceneState.camH = 2.35;
     sceneState.focal = (H - sceneState.vpY) / sceneState.camH;
-    sceneState.roadHalfW = sceneState.isMobile ? 1.85 : 2.25;
-    sceneState.apronZNear = sceneState.zFar * 0.22 - 0.15;
-    sceneState.apronZFar = sceneState.zFar * 0.58 + 0.15;
+    sceneState.roadHalfW = sceneState.isMobile ? 1.35 : 2.25;
+    sceneState.hubZNear = sceneState.zFar * (sceneState.isMobile ? 0.24 : 0.22);
+    sceneState.hubZFar = sceneState.zFar * 0.58;
+    sceneState.hubRightX = sceneState.isMobile
+      ? -sceneState.roadHalfW - 0.85
+      : -sceneState.roadHalfW - 2.45;
+    sceneState.hubLeftX = sceneState.isMobile
+      ? sceneState.hubRightX - 1.50
+      : sceneState.hubRightX - 3.80;
+    sceneState.hubCanopyReach = sceneState.isMobile ? 0.35 : 0.62;
+    sceneState.apronZNear = sceneState.hubZNear - 0.15;
+    sceneState.apronZFar = sceneState.hubZFar + 0.15;
+    sceneState.gantryZ = 8.8;
 
     els.sceneSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
