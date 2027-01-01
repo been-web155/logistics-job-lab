@@ -541,152 +541,366 @@
     };
   }
 
-  // 5종 4톤 평면 차량 SVG (로컬 좌표계: 원점 (0,0) = 차량 바닥 중심, 기준 폭 ~100)
-  function buildVehicleInnerSvg(type) {
-    switch (type) {
-      case "frontTruck":
-        return `
-          <!-- 타이어 -->
-          <rect x="-41" y="-14" width="13" height="14" fill="#111111" />
-          <rect x="28" y="-14" width="13" height="14" fill="#111111" />
-          <!-- 화물 박스 (상단) -->
-          <rect class="tone-surface" x="-44" y="-114" width="88" height="62" stroke="#111111" stroke-width="2.6" />
-          <rect class="tone-shade" x="-38" y="-108" width="76" height="50" stroke="#111111" stroke-width="1.5" />
-          <!-- 상단 냉동기 유닛 -->
-          <rect class="tone-deep" x="-22" y="-128" width="44" height="14" stroke="#111111" stroke-width="2.2" />
-          <line x1="-12" y1="-128" x2="-12" y2="-114" stroke="#111111" stroke-width="1.5" />
-          <line x1="0" y1="-128" x2="0" y2="-114" stroke="#111111" stroke-width="1.5" />
-          <line x1="12" y1="-128" x2="12" y2="-114" stroke="#111111" stroke-width="1.5" />
-          <!-- 사이드미러 -->
-          <path d="M-40 -52 H-52 V-36 H-44" stroke="#111111" stroke-width="2.4" fill="none" />
-          <path d="M40 -52 H52 V-36 H44" stroke="#111111" stroke-width="2.4" fill="none" />
-          <rect class="tone-deep" x="-54" y="-50" width="7" height="15" stroke="#111111" stroke-width="1.8" />
-          <rect class="tone-deep" x="47" y="-50" width="7" height="15" stroke="#111111" stroke-width="1.8" />
-          <!-- 운전석 캡 -->
-          <rect class="tone-surface" x="-40" y="-64" width="80" height="52" stroke="#111111" stroke-width="2.6" />
-          <!-- 앞유리 + 와이퍼 -->
-          <rect class="tone-window" x="-33" y="-58" width="66" height="23" stroke="#111111" stroke-width="2.1" />
-          <line x1="-22" y1="-35" x2="-8" y2="-45" stroke="#111111" stroke-width="1.8" />
-          <line x1="4" y1="-35" x2="18" y2="-45" stroke="#111111" stroke-width="1.8" />
-          <!-- 라디에이터 그릴 -->
-          <rect class="tone-shade" x="-24" y="-31" width="48" height="13" stroke="#111111" stroke-width="1.8" />
-          <line x1="-24" y1="-26" x2="24" y2="-26" stroke="#111111" stroke-width="1.4" />
-          <line x1="-24" y1="-22" x2="24" y2="-22" stroke="#111111" stroke-width="1.4" />
-          <!-- 범퍼 -->
-          <rect class="tone-deep" x="-43" y="-16" width="86" height="7" stroke="#111111" stroke-width="2.2" />
-          <!-- 헤드라이트 + 다크 모드 평면 글로우 -->
-          <rect class="tone-window" x="-37" y="-29" width="10" height="9" stroke="#111111" stroke-width="1.8" />
-          <rect class="tone-window" x="27" y="-29" width="10" height="9" stroke="#111111" stroke-width="1.8" />
-          <rect class="dark-only" x="-41" y="-32" width="18" height="15" fill="#FFFBEB" fill-opacity="0.40" />
-          <rect class="dark-only" x="23" y="-32" width="18" height="15" fill="#FFFBEB" fill-opacity="0.40" />
-          <rect class="dark-only" x="-36" y="-28" width="8" height="7" fill="#FFFBEB" />
-          <rect class="dark-only" x="28" y="-28" width="8" height="7" fill="#FFFBEB" />
-        `;
-      case "frontSedan":
-        return `
-          <!-- 타이어 -->
-          <rect x="-34" y="-12" width="11" height="12" fill="#111111" />
-          <rect x="23" y="-12" width="11" height="12" fill="#111111" />
-          <!-- 사이드미러 -->
-          <rect class="tone-deep" x="-42" y="-36" width="8" height="6" stroke="#111111" stroke-width="1.8" />
-          <rect class="tone-deep" x="34" y="-36" width="8" height="6" stroke="#111111" stroke-width="1.8" />
-          <!-- 캐빈 루프 -->
-          <polygon class="tone-shade" points="-26,-56 26,-56 34,-34 -34,-34" stroke="#111111" stroke-width="2.4" />
-          <!-- 앞유리 + 와이퍼 -->
-          <polygon class="tone-window" points="-22,-52 22,-52 28,-36 -28,-36" stroke="#111111" stroke-width="1.8" />
-          <line x1="-15" y1="-36" x2="-4" y2="-43" stroke="#111111" stroke-width="1.5" />
-          <line x1="3" y1="-36" x2="14" y2="-43" stroke="#111111" stroke-width="1.5" />
-          <!-- 본체 / 보닛 -->
-          <rect class="tone-surface" x="-37" y="-34" width="74" height="24" stroke="#111111" stroke-width="2.4" />
-          <!-- 그릴 -->
-          <rect class="tone-deep" x="-16" y="-24" width="32" height="9" stroke="#111111" stroke-width="1.6" />
-          <line x1="-16" y1="-19.5" x2="16" y2="-19.5" stroke="#111111" stroke-width="1.3" />
-          <!-- 헤드라이트 + 다크 모드 평면 글로우 -->
-          <rect class="tone-window" x="-34" y="-26" width="13" height="7" stroke="#111111" stroke-width="1.7" />
-          <rect class="tone-window" x="21" y="-26" width="13" height="7" stroke="#111111" stroke-width="1.7" />
-          <rect class="dark-only" x="-38" y="-29" width="21" height="13" fill="#FFFBEB" fill-opacity="0.40" />
-          <rect class="dark-only" x="17" y="-29" width="21" height="13" fill="#FFFBEB" fill-opacity="0.40" />
-          <rect class="dark-only" x="-33" y="-25" width="11" height="5" fill="#FFFBEB" />
-          <rect class="dark-only" x="22" y="-25" width="11" height="5" fill="#FFFBEB" />
-        `;
-      case "rearTruck":
-        return `
-          <!-- 타이어 -->
-          <rect x="-41" y="-14" width="13" height="14" fill="#111111" />
-          <rect x="28" y="-14" width="13" height="14" fill="#111111" />
-          <!-- 사이드미러 실루엣 -->
-          <rect class="tone-deep" x="-51" y="-88" width="7" height="14" stroke="#111111" stroke-width="1.8" />
-          <rect class="tone-deep" x="44" y="-88" width="7" height="14" stroke="#111111" stroke-width="1.8" />
-          <!-- 컨테이너 후면 -->
-          <rect class="tone-surface" x="-44" y="-114" width="88" height="98" stroke="#111111" stroke-width="2.6" />
-          <rect class="tone-shade" x="-39" y="-109" width="38" height="88" stroke="#111111" stroke-width="1.6" />
-          <rect class="tone-shade" x="1" y="-109" width="38" height="88" stroke="#111111" stroke-width="1.6" />
-          <!-- 컨테이너 잠금봉 (4개) -->
-          <line x1="-22" y1="-109" x2="-22" y2="-21" stroke="#111111" stroke-width="2" />
-          <line x1="-9" y1="-109" x2="-9" y2="-21" stroke="#111111" stroke-width="2" />
-          <line x1="9" y1="-109" x2="9" y2="-21" stroke="#111111" stroke-width="2" />
-          <line x1="22" y1="-109" x2="22" y2="-21" stroke="#111111" stroke-width="2" />
-          <!-- 하단 범퍼 / 언더런 바 -->
-          <rect class="tone-deep" x="-42" y="-18" width="84" height="8" stroke="#111111" stroke-width="2.2" />
-          <!-- 후미등 + 다크 모드 평면 글로우 -->
-          <rect class="tone-deep" x="-39" y="-17" width="14" height="6" stroke="#111111" stroke-width="1.6" />
-          <rect class="tone-deep" x="25" y="-17" width="14" height="6" stroke="#111111" stroke-width="1.6" />
-          <rect class="dark-only" x="-43" y="-20" width="22" height="12" fill="#FB7185" fill-opacity="0.32" />
-          <rect class="dark-only" x="21" y="-20" width="22" height="12" fill="#FB7185" fill-opacity="0.32" />
-          <rect class="dark-only" x="-38" y="-16" width="12" height="4" fill="#FB7185" />
-          <rect class="dark-only" x="26" y="-16" width="12" height="4" fill="#FB7185" />
-        `;
-      case "rearVan":
-        return `
-          <!-- 타이어 -->
-          <rect x="-36" y="-13" width="12" height="13" fill="#111111" />
-          <rect x="24" y="-13" width="12" height="13" fill="#111111" />
-          <!-- 사이드미러 -->
-          <rect class="tone-deep" x="-44" y="-58" width="7" height="9" stroke="#111111" stroke-width="1.8" />
-          <rect class="tone-deep" x="37" y="-58" width="7" height="9" stroke="#111111" stroke-width="1.8" />
-          <!-- 밴 후면 본체 -->
-          <rect class="tone-surface" x="-38" y="-76" width="76" height="65" stroke="#111111" stroke-width="2.5" />
-          <!-- 루프 랙 -->
-          <line x1="-28" y1="-76" x2="-28" y2="-82" stroke="#111111" stroke-width="2.2" />
-          <line x1="28" y1="-76" x2="28" y2="-82" stroke="#111111" stroke-width="2.2" />
-          <line x1="-30" y1="-82" x2="30" y2="-82" stroke="#111111" stroke-width="2.2" />
-          <!-- 뒷유리 -->
-          <rect class="tone-window" x="-31" y="-69" width="62" height="23" stroke="#111111" stroke-width="2" />
-          <!-- 번호판 & 도어 라인 -->
-          <rect class="tone-shade" x="-14" y="-36" width="28" height="11" stroke="#111111" stroke-width="1.6" />
-          <rect class="tone-deep" x="-38" y="-18" width="76" height="7" stroke="#111111" stroke-width="2" />
-          <!-- 후미등 + 다크 모드 평면 글로우 -->
-          <rect class="tone-deep" x="-35" y="-41" width="9" height="18" stroke="#111111" stroke-width="1.6" />
-          <rect class="tone-deep" x="26" y="-41" width="9" height="18" stroke="#111111" stroke-width="1.6" />
-          <rect class="dark-only" x="-39" y="-44" width="17" height="24" fill="#FB7185" fill-opacity="0.32" />
-          <rect class="dark-only" x="22" y="-44" width="17" height="24" fill="#FB7185" fill-opacity="0.32" />
-          <rect class="dark-only" x="-34" y="-40" width="7" height="16" fill="#FB7185" />
-          <rect class="dark-only" x="27" y="-40" width="7" height="16" fill="#FB7185" />
-        `;
-      case "rearSedan":
-      default:
-        return `
-          <!-- 타이어 -->
-          <rect x="-34" y="-12" width="11" height="12" fill="#111111" />
-          <rect x="23" y="-12" width="11" height="12" fill="#111111" />
-          <!-- 사이드미러 -->
-          <rect class="tone-deep" x="-42" y="-36" width="8" height="6" stroke="#111111" stroke-width="1.8" />
-          <rect class="tone-deep" x="34" y="-36" width="8" height="6" stroke="#111111" stroke-width="1.8" />
-          <!-- 루프 & 뒷유리 -->
-          <polygon class="tone-shade" points="-26,-55 26,-55 34,-34 -34,-34" stroke="#111111" stroke-width="2.4" />
-          <polygon class="tone-window" points="-22,-51 22,-51 28,-36 -28,-36" stroke="#111111" stroke-width="1.8" />
-          <!-- 트렁크 본체 -->
-          <rect class="tone-surface" x="-37" y="-34" width="74" height="24" stroke="#111111" stroke-width="2.4" />
-          <rect class="tone-shade" x="-12" y="-24" width="24" height="8" stroke="#111111" stroke-width="1.5" />
-          <!-- 후미등 + 다크 모드 평면 글로우 -->
-          <rect class="tone-deep" x="-34" y="-28" width="14" height="7" stroke="#111111" stroke-width="1.6" />
-          <rect class="tone-deep" x="20" y="-28" width="14" height="7" stroke="#111111" stroke-width="1.6" />
-          <rect class="dark-only" x="-38" y="-31" width="22" height="13" fill="#FB7185" fill-opacity="0.32" />
-          <rect class="dark-only" x="16" y="-31" width="22" height="13" fill="#FB7185" fill-opacity="0.32" />
-          <rect class="dark-only" x="-33" y="-27" width="12" height="5" fill="#FB7185" />
-          <rect class="dark-only" x="21" y="-27" width="12" height="5" fill="#FB7185" />
-        `;
+  // 3D 1점 투시 박스 투영 헬퍼 (불투명 4톤 fill-opacity="1", 옆면·윗면·전/후면 항상 투영)
+  function polyStr(points, attrs) {
+    return `<polygon points="${pts(points)}" ${attrs} />`;
+  }
+
+  function quad3D(p1, p2, p3, p4, attrs) {
+    return polyStr([projectWorld(p1[0], p1[1], p1[2]), projectWorld(p2[0], p2[1], p2[2]), projectWorld(p3[0], p3[1], p3[2]), projectWorld(p4[0], p4[1], p4[2])], attrs);
+  }
+
+  function line3D(p1, p2, attrs) {
+    const a = projectWorld(p1[0], p1[1], p1[2]);
+    const b = projectWorld(p2[0], p2[1], p2[2]);
+    return `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" ${attrs} />`;
+  }
+
+  function boxStr(x0, x1, y0, y1, z0, z1, opts = {}) {
+    const sw = opts.strokeWidth || 1.6;
+    const frontCls = opts.frontClass || "tone-surface";
+    const sideCls = opts.sideClass || "tone-shade";
+    const topCls = opts.topClass || "tone-surface";
+    const xCenter = (x0 + x1) * 0.5;
+    let out = "";
+
+    // 1. 측면 (+X 또는 -X: 좌측 차선은 +X 내측면, 우측 차선은 -X 내측면 노출)
+    const sideX = xCenter < 0 ? x1 : x0;
+    out += quad3D(
+      [sideX, y0, z0],
+      [sideX, y0, z1],
+      [sideX, y1, z1],
+      [sideX, y1, z0],
+      `class="${sideCls}" fill-opacity="1" stroke="#111111" stroke-width="${sw}"`
+    );
+
+    // 2. 상단 루프면 (카메라 높이 camH 아래에 있을 때 항상 표시)
+    if (y1 < sceneState.camH - 0.05) {
+      out += quad3D(
+        [x0, y1, z0],
+        [x1, y1, z0],
+        [x1, y1, z1],
+        [x0, y1, z1],
+        `class="${topCls}" fill-opacity="1" stroke="#111111" stroke-width="${sw}"`
+      );
     }
+
+    // 3. 카메라를 향한 근접 단면 (z = z0: 다가오는 차는 정면, 멀어지는 차는 후면)
+    out += quad3D(
+      [x0, y0, z0],
+      [x1, y0, z0],
+      [x1, y1, z0],
+      [x0, y1, z0],
+      `class="${frontCls}" fill-opacity="1" stroke="#111111" stroke-width="${sw}"`
+    );
+
+    return out;
+  }
+
+  function sideWheelStr(sideX, zCenter, radiusZ, wheelH, sw) {
+    return quad3D(
+      [sideX, 0, zCenter - radiusZ],
+      [sideX, 0, zCenter + radiusZ],
+      [sideX, wheelH, zCenter + radiusZ],
+      [sideX, wheelH, zCenter - radiusZ],
+      `fill="#111111" fill-opacity="1" stroke="#111111" stroke-width="${sw}"`
+    );
+  }
+
+  // 5종 3D 입체 4톤 차량 렌더링 (정면/후면 + 측면 차체·창문·휠 + 루프 모두 투영)
+  function buildVehicle3DStr(v) {
+    const z0 = Math.max(0.45, v.z);
+    const scaleM = sceneState.isMobile ? 0.78 : 1.0;
+    const sw = Math.max(1.0, Math.min(2.0, (sceneState.focal / z0) * 0.016));
+    const swThin = Math.max(0.8, sw * 0.72);
+    const sideSign = v.laneX < 0 ? 1 : -1; // 좌측 차선: +X면, 우측 차선: -X면
+    let out = "";
+
+    if (v.type === "frontTruck") {
+      const hw = 0.44 * scaleM;
+      const x0 = v.laneX - hw;
+      const x1 = v.laneX + hw;
+      const sideX = sideSign > 0 ? x1 : x0;
+      const zCabEnd = z0 + 0.48 * scaleM;
+      const zRear = z0 + 1.68 * scaleM;
+
+      // 타이어 (전면 좌/우 + 측면 전/후 휠)
+      out += quad3D([x0 + 0.02, 0, z0], [x0 + hw * 0.34, 0, z0], [x0 + hw * 0.34, 0.24 * scaleM, z0], [x0 + 0.02, 0.24 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+      out += quad3D([x1 - hw * 0.34, 0, z0], [x1 - 0.02, 0, z0], [x1 - 0.02, 0.24 * scaleM, z0], [x1 - hw * 0.34, 0.24 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+
+      // 뒤쪽 화물 적재함 3D 박스 (더 높고 길며 측면 휠·리브 포함)
+      out += boxStr(x0 - 0.03 * scaleM, x1 + 0.03 * scaleM, 0.26 * scaleM, 1.38 * scaleM, zCabEnd, zRear, {
+        frontClass: "tone-surface",
+        sideClass: "tone-shade",
+        topClass: "tone-surface",
+        strokeWidth: sw,
+      });
+      // 적재함 측면 패널 세로 리브
+      const boxSideX = sideSign > 0 ? x1 + 0.03 * scaleM : x0 - 0.03 * scaleM;
+      for (let i = 1; i <= 3; i++) {
+        const zr = zCabEnd + ((zRear - zCabEnd) * i) / 4;
+        out += line3D([boxSideX, 0.30 * scaleM, zr], [boxSideX, 1.34 * scaleM, zr], `stroke="#111111" stroke-width="${swThin}"`);
+      }
+      // 적재함 상단 냉동기 3D 박스
+      out += boxStr(v.laneX - hw * 0.52, v.laneX + hw * 0.52, 1.38 * scaleM, 1.54 * scaleM, zCabEnd, zCabEnd + 0.26 * scaleM, {
+        frontClass: "tone-deep",
+        sideClass: "tone-deep",
+        topClass: "tone-shade",
+        strokeWidth: swThin,
+      });
+
+      // 앞쪽 운전석 캡 3D 박스
+      out += boxStr(x0, x1, 0.22 * scaleM, 0.96 * scaleM, z0, zCabEnd, {
+        frontClass: "tone-surface",
+        sideClass: "tone-shade",
+        topClass: "tone-surface",
+        strokeWidth: sw,
+      });
+
+      // 측면 휠 (앞/뒤) & 측면 운전석 창문
+      out += sideWheelStr(sideX, z0 + 0.22 * scaleM, 0.12 * scaleM, 0.24 * scaleM, swThin);
+      out += sideWheelStr(boxSideX, zRear - 0.34 * scaleM, 0.14 * scaleM, 0.26 * scaleM, swThin);
+      out += quad3D(
+        [sideX, 0.56 * scaleM, z0 + 0.07 * scaleM],
+        [sideX, 0.56 * scaleM, zCabEnd - 0.07 * scaleM],
+        [sideX, 0.88 * scaleM, zCabEnd - 0.07 * scaleM],
+        [sideX, 0.88 * scaleM, z0 + 0.07 * scaleM],
+        `class="tone-window" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`
+      );
+
+      // 정면 앞유리 + 와이퍼 + 그릴 + 범퍼 + 사이드미러
+      out += quad3D(
+        [x0 + hw * 0.16, 0.56 * scaleM, z0],
+        [x1 - hw * 0.16, 0.56 * scaleM, z0],
+        [x1 - hw * 0.16, 0.88 * scaleM, z0],
+        [x0 + hw * 0.16, 0.88 * scaleM, z0],
+        `class="tone-window" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`
+      );
+      out += line3D([v.laneX - hw * 0.45, 0.58 * scaleM, z0], [v.laneX - hw * 0.12, 0.70 * scaleM, z0], `stroke="#111111" stroke-width="${swThin}"`);
+      out += line3D([v.laneX + hw * 0.12, 0.58 * scaleM, z0], [v.laneX + hw * 0.45, 0.70 * scaleM, z0], `stroke="#111111" stroke-width="${swThin}"`);
+      // 그릴
+      out += quad3D(
+        [v.laneX - hw * 0.50, 0.34 * scaleM, z0],
+        [v.laneX + hw * 0.50, 0.34 * scaleM, z0],
+        [v.laneX + hw * 0.50, 0.50 * scaleM, z0],
+        [v.laneX - hw * 0.50, 0.50 * scaleM, z0],
+        `class="tone-shade" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`
+      );
+      // 범퍼
+      out += quad3D(
+        [x0 - 0.02 * scaleM, 0.20 * scaleM, z0],
+        [x1 + 0.02 * scaleM, 0.20 * scaleM, z0],
+        [x1 + 0.02 * scaleM, 0.30 * scaleM, z0],
+        [x0 - 0.02 * scaleM, 0.30 * scaleM, z0],
+        `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`
+      );
+      // 사이드미러
+      out += quad3D([x0 - 0.09 * scaleM, 0.62 * scaleM, z0], [x0, 0.62 * scaleM, z0], [x0, 0.80 * scaleM, z0], [x0 - 0.09 * scaleM, 0.80 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+      out += quad3D([x1, 0.62 * scaleM, z0], [x1 + 0.09 * scaleM, 0.62 * scaleM, z0], [x1 + 0.09 * scaleM, 0.80 * scaleM, z0], [x1, 0.80 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+
+      // 헤드라이트 + 다크 모드 평면 글로우 (0.40) + 렌즈 (1.0)
+      const hlSpecs = [
+        [x0 + hw * 0.08, x0 + hw * 0.34],
+        [x1 - hw * 0.34, x1 - hw * 0.08],
+      ];
+      for (const [hx0, hx1] of hlSpecs) {
+        out += quad3D([hx0, 0.33 * scaleM, z0], [hx1, 0.33 * scaleM, z0], [hx1, 0.45 * scaleM, z0], [hx0, 0.45 * scaleM, z0], `class="tone-window" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+        out += quad3D([hx0 - 0.04 * scaleM, 0.29 * scaleM, z0], [hx1 + 0.04 * scaleM, 0.29 * scaleM, z0], [hx1 + 0.04 * scaleM, 0.49 * scaleM, z0], [hx0 - 0.04 * scaleM, 0.49 * scaleM, z0], `class="dark-only" fill="#FFFBEB" fill-opacity="0.40"`);
+        out += quad3D([hx0 + 0.01, 0.34 * scaleM, z0], [hx1 - 0.01, 0.34 * scaleM, z0], [hx1 - 0.01, 0.44 * scaleM, z0], [hx0 + 0.01, 0.44 * scaleM, z0], `class="dark-only" fill="#FFFBEB" fill-opacity="1"`);
+      }
+      return out;
+    }
+
+    if (v.type === "frontSedan") {
+      const hw = 0.36 * scaleM;
+      const x0 = v.laneX - hw;
+      const x1 = v.laneX + hw;
+      const sideX = sideSign > 0 ? x1 : x0;
+      const zRear = z0 + 1.05 * scaleM;
+
+      // 타이어
+      out += quad3D([x0 + 0.02, 0, z0], [x0 + hw * 0.34, 0, z0], [x0 + hw * 0.34, 0.18 * scaleM, z0], [x0 + 0.02, 0.18 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+      out += quad3D([x1 - hw * 0.34, 0, z0], [x1 - 0.02, 0, z0], [x1 - 0.02, 0.18 * scaleM, z0], [x1 - hw * 0.34, 0.18 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+
+      // 하부 차체 3D 박스
+      out += boxStr(x0, x1, 0.16 * scaleM, 0.48 * scaleM, z0, zRear, {
+        frontClass: "tone-surface",
+        sideClass: "tone-shade",
+        topClass: "tone-surface",
+        strokeWidth: sw,
+      });
+      // 상부 캐빈 3D 박스
+      const cx0 = x0 + hw * 0.14;
+      const cx1 = x1 - hw * 0.14;
+      const cSideX = sideSign > 0 ? cx1 : cx0;
+      out += boxStr(cx0, cx1, 0.48 * scaleM, 0.78 * scaleM, z0 + 0.28 * scaleM, zRear - 0.18 * scaleM, {
+        frontClass: "tone-window",
+        sideClass: "tone-window",
+        topClass: "tone-shade",
+        strokeWidth: sw,
+      });
+
+      // 측면 휠 & 도어 라인
+      out += sideWheelStr(sideX, z0 + 0.22 * scaleM, 0.11 * scaleM, 0.20 * scaleM, swThin);
+      out += sideWheelStr(sideX, zRear - 0.22 * scaleM, 0.11 * scaleM, 0.20 * scaleM, swThin);
+      out += line3D([cSideX, 0.48 * scaleM, z0 + 0.56 * scaleM], [cSideX, 0.78 * scaleM, z0 + 0.56 * scaleM], `stroke="#111111" stroke-width="${swThin}"`);
+
+      // 그릴 & 헤드라이트 + 글로우
+      out += quad3D([v.laneX - hw * 0.40, 0.24 * scaleM, z0], [v.laneX + hw * 0.40, 0.24 * scaleM, z0], [v.laneX + hw * 0.40, 0.36 * scaleM, z0], [v.laneX - hw * 0.40, 0.36 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+      const hlSpecs = [
+        [x0 + hw * 0.08, x0 + hw * 0.38],
+        [x1 - hw * 0.38, x1 - hw * 0.08],
+      ];
+      for (const [hx0, hx1] of hlSpecs) {
+        out += quad3D([hx0, 0.28 * scaleM, z0], [hx1, 0.28 * scaleM, z0], [hx1, 0.38 * scaleM, z0], [hx0, 0.38 * scaleM, z0], `class="tone-window" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+        out += quad3D([hx0 - 0.04 * scaleM, 0.24 * scaleM, z0], [hx1 + 0.04 * scaleM, 0.24 * scaleM, z0], [hx1 + 0.04 * scaleM, 0.42 * scaleM, z0], [hx0 - 0.04 * scaleM, 0.42 * scaleM, z0], `class="dark-only" fill="#FFFBEB" fill-opacity="0.40"`);
+        out += quad3D([hx0 + 0.01, 0.29 * scaleM, z0], [hx1 - 0.01, 0.29 * scaleM, z0], [hx1 - 0.01, 0.37 * scaleM, z0], [hx0 + 0.01, 0.37 * scaleM, z0], `class="dark-only" fill="#FFFBEB" fill-opacity="1"`);
+      }
+      return out;
+    }
+
+    if (v.type === "rearTruck") {
+      const hw = 0.44 * scaleM;
+      const x0 = v.laneX - hw;
+      const x1 = v.laneX + hw;
+      const sideX = sideSign > 0 ? x1 : x0;
+      const zBoxEnd = z0 + 1.24 * scaleM;
+      const zFront = z0 + 1.70 * scaleM;
+
+      // 앞쪽 운전석 캡 (멀리 있으므로 먼저 그림)
+      out += boxStr(x0 + 0.03 * scaleM, x1 - 0.03 * scaleM, 0.22 * scaleM, 0.96 * scaleM, zBoxEnd, zFront, {
+        frontClass: "tone-shade",
+        sideClass: "tone-shade",
+        topClass: "tone-surface",
+        strokeWidth: sw,
+      });
+
+      // 후면 타이어
+      out += quad3D([x0 + 0.02, 0, z0], [x0 + hw * 0.34, 0, z0], [x0 + hw * 0.34, 0.24 * scaleM, z0], [x0 + 0.02, 0.24 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+      out += quad3D([x1 - hw * 0.34, 0, z0], [x1 - 0.02, 0, z0], [x1 - 0.02, 0.24 * scaleM, z0], [x1 - hw * 0.34, 0.24 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+
+      // 뒤쪽 컨테이너 화물칸 3D 박스 (측면 + 루프 + 후면 도어)
+      out += boxStr(x0, x1, 0.24 * scaleM, 1.38 * scaleM, z0, zBoxEnd, {
+        frontClass: "tone-surface",
+        sideClass: "tone-shade",
+        topClass: "tone-surface",
+        strokeWidth: sw,
+      });
+      // 측면 패널 리브 & 휠 (앞/뒤)
+      for (let i = 1; i <= 3; i++) {
+        const zr = z0 + ((zBoxEnd - z0) * i) / 4;
+        out += line3D([sideX, 0.28 * scaleM, zr], [sideX, 1.34 * scaleM, zr], `stroke="#111111" stroke-width="${swThin}"`);
+      }
+      out += sideWheelStr(sideX, z0 + 0.32 * scaleM, 0.14 * scaleM, 0.26 * scaleM, swThin);
+      out += sideWheelStr(sideSign > 0 ? x1 - 0.03 * scaleM : x0 + 0.03 * scaleM, zFront - 0.22 * scaleM, 0.12 * scaleM, 0.24 * scaleM, swThin);
+
+      // 후면 컨테이너 양문 + 잠금봉 4개 + 범퍼
+      out += quad3D([x0 + hw * 0.10, 0.34 * scaleM, z0], [v.laneX - 0.01, 0.34 * scaleM, z0], [v.laneX - 0.01, 1.30 * scaleM, z0], [x0 + hw * 0.10, 1.30 * scaleM, z0], `class="tone-shade" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+      out += quad3D([v.laneX + 0.01, 0.34 * scaleM, z0], [x1 - hw * 0.10, 0.34 * scaleM, z0], [x1 - hw * 0.10, 1.30 * scaleM, z0], [v.laneX + 0.01, 1.30 * scaleM, z0], `class="tone-shade" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+      for (const lx of [x0 + hw * 0.36, x0 + hw * 0.68, x1 - hw * 0.68, x1 - hw * 0.36]) {
+        out += line3D([lx, 0.34 * scaleM, z0], [lx, 1.30 * scaleM, z0], `stroke="#111111" stroke-width="${swThin}"`);
+      }
+      out += quad3D([x0, 0.22 * scaleM, z0], [x1, 0.22 * scaleM, z0], [x1, 0.32 * scaleM, z0], [x0, 0.32 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+
+      // 후미등 + 다크 모드 평면 글로우 (0.32) + 렌즈 (1.0)
+      const tlSpecs = [
+        [x0 + hw * 0.08, x0 + hw * 0.36],
+        [x1 - hw * 0.36, x1 - hw * 0.08],
+      ];
+      for (const [tx0, tx1] of tlSpecs) {
+        out += quad3D([tx0, 0.24 * scaleM, z0], [tx1, 0.24 * scaleM, z0], [tx1, 0.31 * scaleM, z0], [tx0, 0.31 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+        out += quad3D([tx0 - 0.04 * scaleM, 0.20 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.20 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.35 * scaleM, z0], [tx0 - 0.04 * scaleM, 0.35 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="0.32"`);
+        out += quad3D([tx0 + 0.01, 0.25 * scaleM, z0], [tx1 - 0.01, 0.25 * scaleM, z0], [tx1 - 0.01, 0.30 * scaleM, z0], [tx0 + 0.01, 0.30 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="1"`);
+      }
+      return out;
+    }
+
+    if (v.type === "rearVan") {
+      const hw = 0.38 * scaleM;
+      const x0 = v.laneX - hw;
+      const x1 = v.laneX + hw;
+      const sideX = sideSign > 0 ? x1 : x0;
+      const zFront = z0 + 1.15 * scaleM;
+
+      // 후면 타이어
+      out += quad3D([x0 + 0.02, 0, z0], [x0 + hw * 0.34, 0, z0], [x0 + hw * 0.34, 0.20 * scaleM, z0], [x0 + 0.02, 0.20 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+      out += quad3D([x1 - hw * 0.34, 0, z0], [x1 - 0.02, 0, z0], [x1 - 0.02, 0.20 * scaleM, z0], [x1 - hw * 0.34, 0.20 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+
+      // 밴 본체 3D 박스
+      out += boxStr(x0, x1, 0.18 * scaleM, 0.96 * scaleM, z0, zFront, {
+        frontClass: "tone-surface",
+        sideClass: "tone-shade",
+        topClass: "tone-surface",
+        strokeWidth: sw,
+      });
+      // 측면 창문 & 휠
+      out += quad3D([sideX, 0.54 * scaleM, z0 + 0.12 * scaleM], [sideX, 0.54 * scaleM, zFront - 0.16 * scaleM], [sideX, 0.86 * scaleM, zFront - 0.16 * scaleM], [sideX, 0.86 * scaleM, z0 + 0.12 * scaleM], `class="tone-window" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+      out += line3D([sideX, 0.54 * scaleM, z0 + 0.62 * scaleM], [sideX, 0.86 * scaleM, z0 + 0.62 * scaleM], `stroke="#111111" stroke-width="${swThin}"`);
+      out += sideWheelStr(sideX, z0 + 0.24 * scaleM, 0.12 * scaleM, 0.22 * scaleM, swThin);
+      out += sideWheelStr(sideX, zFront - 0.24 * scaleM, 0.12 * scaleM, 0.22 * scaleM, swThin);
+
+      // 뒷유리 + 번호판 + 범퍼 + 세로 후미등
+      out += quad3D([x0 + hw * 0.16, 0.56 * scaleM, z0], [x1 - hw * 0.16, 0.56 * scaleM, z0], [x1 - hw * 0.16, 0.86 * scaleM, z0], [x0 + hw * 0.16, 0.86 * scaleM, z0], `class="tone-window" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+      out += quad3D([v.laneX - hw * 0.30, 0.32 * scaleM, z0], [v.laneX + hw * 0.30, 0.32 * scaleM, z0], [v.laneX + hw * 0.30, 0.44 * scaleM, z0], [v.laneX - hw * 0.30, 0.44 * scaleM, z0], `class="tone-shade" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+      out += quad3D([x0, 0.18 * scaleM, z0], [x1, 0.18 * scaleM, z0], [x1, 0.27 * scaleM, z0], [x0, 0.27 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+
+      const tlSpecs = [
+        [x0 + hw * 0.08, x0 + hw * 0.26],
+        [x1 - hw * 0.26, x1 - hw * 0.08],
+      ];
+      for (const [tx0, tx1] of tlSpecs) {
+        out += quad3D([tx0, 0.30 * scaleM, z0], [tx1, 0.30 * scaleM, z0], [tx1, 0.52 * scaleM, z0], [tx0, 0.52 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+        out += quad3D([tx0 - 0.04 * scaleM, 0.26 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.26 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.56 * scaleM, z0], [tx0 - 0.04 * scaleM, 0.56 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="0.32"`);
+        out += quad3D([tx0 + 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.51 * scaleM, z0], [tx0 + 0.01, 0.51 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="1"`);
+      }
+      return out;
+    }
+
+    // rearSedan
+    const hw = 0.36 * scaleM;
+    const x0 = v.laneX - hw;
+    const x1 = v.laneX + hw;
+    const sideX = sideSign > 0 ? x1 : x0;
+    const zFront = z0 + 1.05 * scaleM;
+
+    out += quad3D([x0 + 0.02, 0, z0], [x0 + hw * 0.34, 0, z0], [x0 + hw * 0.34, 0.18 * scaleM, z0], [x0 + 0.02, 0.18 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+    out += quad3D([x1 - hw * 0.34, 0, z0], [x1 - 0.02, 0, z0], [x1 - 0.02, 0.18 * scaleM, z0], [x1 - hw * 0.34, 0.18 * scaleM, z0], `fill="#111111" fill-opacity="1"`);
+
+    // 하부 차체 3D 박스
+    out += boxStr(x0, x1, 0.16 * scaleM, 0.48 * scaleM, z0, zFront, {
+      frontClass: "tone-surface",
+      sideClass: "tone-shade",
+      topClass: "tone-surface",
+      strokeWidth: sw,
+    });
+    // 상부 캐빈 3D 박스
+    const cx0 = x0 + hw * 0.14;
+    const cx1 = x1 - hw * 0.14;
+    const cSideX = sideSign > 0 ? cx1 : cx0;
+    out += boxStr(cx0, cx1, 0.48 * scaleM, 0.78 * scaleM, z0 + 0.20 * scaleM, zFront - 0.24 * scaleM, {
+      frontClass: "tone-window",
+      sideClass: "tone-window",
+      topClass: "tone-shade",
+      strokeWidth: sw,
+    });
+
+    // 측면 휠 & 도어 라인
+    out += sideWheelStr(sideX, z0 + 0.22 * scaleM, 0.11 * scaleM, 0.20 * scaleM, swThin);
+    out += sideWheelStr(sideX, zFront - 0.22 * scaleM, 0.11 * scaleM, 0.20 * scaleM, swThin);
+    out += line3D([cSideX, 0.48 * scaleM, z0 + 0.50 * scaleM], [cSideX, 0.78 * scaleM, z0 + 0.50 * scaleM], `stroke="#111111" stroke-width="${swThin}"`);
+
+    // 후면 번호판 + 후미등 & 글로우
+    out += quad3D([v.laneX - hw * 0.26, 0.24 * scaleM, z0], [v.laneX + hw * 0.26, 0.24 * scaleM, z0], [v.laneX + hw * 0.26, 0.34 * scaleM, z0], [v.laneX - hw * 0.26, 0.34 * scaleM, z0], `class="tone-shade" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+    const tlSpecs = [
+      [x0 + hw * 0.08, x0 + hw * 0.38],
+      [x1 - hw * 0.38, x1 - hw * 0.08],
+    ];
+    for (const [tx0, tx1] of tlSpecs) {
+      out += quad3D([tx0, 0.30 * scaleM, z0], [tx1, 0.30 * scaleM, z0], [tx1, 0.40 * scaleM, z0], [tx0, 0.40 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+      out += quad3D([tx0 - 0.04 * scaleM, 0.26 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.26 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.44 * scaleM, z0], [tx0 - 0.04 * scaleM, 0.44 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="0.32"`);
+      out += quad3D([tx0 + 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.39 * scaleM, z0], [tx0 + 0.01, 0.39 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="1"`);
+    }
+    return out;
   }
 
   function syncCelestialLayer(immediate = false) {
@@ -1710,7 +1924,7 @@
     const gpRightEdge = projectWorld(gxR, 0, gantryZ);
     const gpRoadHalfW = roadHalfW * gp.s;
 
-    const truckMaxPx = 128 * (gp.s * 0.0145);
+    const truckMaxPx = 1.6 * gp.s;
     const gBeamH = Math.max(5.5, Math.min(11, 0.14 * gp.s));
     const gSignW = Math.max(24, Math.min(62, gpRoadHalfW * 0.64));
     const gSignH = Math.max(11, Math.min(20, 0.28 * gp.s));
@@ -1866,8 +2080,7 @@
     ];
 
     for (const spec of laneSpecs) {
-      const g = svgEl("g", { class: "scene-vehicle" });
-      g.innerHTML = buildVehicleInnerSvg(spec.type);
+      const g = svgEl("g", { class: "scene-vehicle", "data-vtype": spec.type });
 
       // CSS --shadow-opacity 전환과 충돌하지 않도록 래퍼 <g>에 fade 적용
       const shadowWrap = svgEl("g", { class: "vehicle-shadow-wrap" });
@@ -1925,36 +2138,34 @@
         v.currentLayer = desiredLayer;
       }
 
-      const p = projectWorld(v.laneX, 0, v.z);
-      const scale = p.s * (sceneState.isMobile ? 0.0108 : 0.0145);
       // 지평선 부근 차량 + 그림자 + 빔 동시 페이드아웃
       const fadeSpan = 2.6;
       const fade = Math.max(0, Math.min(1, (zFar - v.z) / fadeSpan));
 
-      v.el.setAttribute(
-        "transform",
-        `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) scale(${scale.toFixed(4)})`
-      );
+      v.el.innerHTML = buildVehicle3DStr(v);
       v.el.style.opacity = fade.toFixed(3);
 
-      // 바닥 그림자 투영
-      const halfW = v.type.includes("Truck") ? 0.68 : 0.56;
-      const zFront = Math.max(0.35, v.z - 0.22);
-      const zBack = v.z + 0.55;
+      // 바닥 그림자 투영 (차량 3D 길이에 맞춤)
+      const scaleM = sceneState.isMobile ? 0.78 : 1.0;
+      const isTruck = v.type.includes("Truck");
+      const halfW = (isTruck ? 0.50 : 0.42) * scaleM;
+      const vLen = (isTruck ? 1.70 : 1.12) * scaleM;
+      const zFront = Math.max(0.40, v.z - 0.08);
+      const zBack = v.z + vLen;
       const s1 = projectWorld(v.laneX - halfW, 0, zFront);
       const s2 = projectWorld(v.laneX + halfW, 0, zFront);
-      const s3 = projectWorld(v.laneX + halfW * 0.92, 0, zBack);
-      const s4 = projectWorld(v.laneX - halfW * 0.92, 0, zBack);
+      const s3 = projectWorld(v.laneX + halfW, 0, zBack);
+      const s4 = projectWorld(v.laneX - halfW, 0, zBack);
       v.shadowEl.setAttribute("points", pts([s1, s2, s3, s4]));
       v.shadowWrap.style.opacity = fade.toFixed(3);
 
       // 다가오는 차 전방 사다리꼴 헤드라이트 빔 (다크 모드)
       if (v.beamEl) {
         const bNearZ = Math.max(0.32, v.z - 1.35);
-        const b1 = projectWorld(v.laneX - halfW * 0.62, 0.05, v.z);
-        const b2 = projectWorld(v.laneX + halfW * 0.62, 0.05, v.z);
-        const b3 = projectWorld(v.laneX + halfW * 1.45, 0, bNearZ);
-        const b4 = projectWorld(v.laneX - halfW * 1.45, 0, bNearZ);
+        const b1 = projectWorld(v.laneX - halfW * 0.72, 0.06, Math.max(0.45, v.z));
+        const b2 = projectWorld(v.laneX + halfW * 0.72, 0.06, Math.max(0.45, v.z));
+        const b3 = projectWorld(v.laneX + halfW * 1.65, 0, bNearZ);
+        const b4 = projectWorld(v.laneX - halfW * 1.65, 0, bNearZ);
         v.beamEl.setAttribute("points", pts([b1, b2, b3, b4]));
         v.beamEl.style.opacity = fade.toFixed(3);
       }
