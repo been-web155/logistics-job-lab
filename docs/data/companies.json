@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02 07:18 KST",
+  "updated_at": "2027-01-02 23:55 KST",
   "schedule_note": "매일 06:50 자동 갱신",
   "categories": [
     "실적·재무",
@@ -3359,23 +3359,24 @@
     },
     {
       "name": "CJ대한통운",
-      "today_new_count": 0,
-      "latest_published_at": "2027-01-01",
+      "today_new_count": 1,
+      "latest_published_at": "2027-01-02",
       "counts": {
-        "1m": 82,
-        "3m": 152,
-        "6m": 254,
-        "1y": 463
+        "1m": 83,
+        "3m": 153,
+        "6m": 255,
+        "1y": 464
       },
       "periods": {
         "1m": {
           "label": "1개월",
           "days": 30,
-          "count": 82,
+          "count": 83,
           "summary_lines": [
-            "CJ대한통운은 평택 사업장 야적장에서 발생한 근로자 사망 사고와 관련하여 중대재해 관련 조사를 받았다.",
-            "내년 10월에 종로 사옥을 떠나 중구 CJ제일제당센터로 본사를 이전하며 계열사 협력을 강화할 예정이다.",
-            "물류기술 경쟁력과 해외시장 공략을 바탕으로 향후 두 자릿수의 이익 성장을 거둘 것으로 기대를 모으고 있다."
+            "CJ대한통운은 평택 포승야적장에서 발생한 근로자 사망 사고와 관련하여 경찰 수사와 고용노동부 보고 등 안전관리 문제가 도마 위에 올랐다.",
+            "증권가에서는 물류기술 경쟁력과 브랜드 확장을 바탕으로 내년 두 자릿수 이익 성장과 실적 개선에 대한 기대감을 나타냈다.",
+            "내년 10월 종로 사옥을 떠나 중구 CJ제일제당센터로 본사를 이전하며 계열사 협력 강화와 경영 효율화 추진에 나섰다.",
+            "장애인체육 발전 및 일자리 창출 공로를 인정받아 서울시장 표창을 2년 연속 수상하는 등 ESG 경영 성과도 함께 거두었다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -3383,9 +3384,17 @@
             "인프라·센터": 5,
             "기술·AI·자동화": 14,
             "서비스·영업": 9,
-            "ESG·채용·기타": 45
+            "ESG·채용·기타": 46
           },
           "articles": [
+            {
+              "title": "평택 물류 야적장서 CJ대한통운 직원 심정지 발견…경찰 수사 착수",
+              "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1WEJLOWg2M1FNbnV2R28zazNhS0pRZVFHNGs0eFJmUEpQQTBOaG9JZGo0Nmw2MzdXRU5nNk5RTXk3ZkQ1R2dKOTgyMS1VVVZHN1VzT2RJYzZsdkFs?oc=5",
+              "source": "한국안전뉴스",
+              "published_at": "2027-01-02",
+              "category": "ESG·채용·기타",
+              "is_new": true
+            },
             {
               "title": "평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZW1mQk55bFdKUFJhVnotRnhoYklibXYyTzFXMUNOeXU4cG9vaDBhQ2NVMGIxbXN0QjRUQWNpaUdNOHJlNTZ2OXprVW5ScmpJRHphR1ROM1MxM2ZYeHp0RUNIU19iMVUzbEN1cF9B?oc=5",
@@ -4047,12 +4056,12 @@
         "3m": {
           "label": "분기",
           "days": 90,
-          "count": 152,
+          "count": 153,
           "summary_lines": [
-            "CJ대한통운 평택 포승야적장 사업장에서 40대 근로자가 사망하는 사고가 발생하여 안전관리가 도마 위에 올랐다.",
-            "증권가에서는 물류기술 경쟁력과 브랜드 확장을 바탕으로 내년 두 자릿수 이익 성장을 거둘 것이라는 전망을 내놓았다.",
-            "CJ대한통운은 경영 효율화와 계열사 협력 강화를 위해 내년 10월 종로 사옥을 떠나 CJ제일제당센터로 본사를 이전한다.",
-            "장애인체육 발전과 일자리 창출에 기여한 공로를 인정받아 서울시장 표창을 2년 연속으로 수상하는 성과도 있었다."
+            "CJ대한통운은 내년 10월 종로 본사를 떠나 중구 CJ제일제당센터로 사옥을 이전하며 경영 효율화와 계열사 협력을 강화할 예정이다.",
+            "평택 포승야적장 사업장에서 40대 근로자 사망 사고가 발생하여 경찰 수사와 함께 안전관리 체계 및 산재 여부가 도마 위에 올랐다.",
+            "증권가는 CJ대한통운이 물류기술 초격차와 브랜드 확장을 바탕으로 내년 두 자릿수 이익 성장을 거둘 것이라는 전망을 내놓았다.",
+            "장애인체육 발전 및 일자리 창출 공로를 인정받아 서울시장 표창을 2년 연속 수상하며 ESG 경영 성과를 대외적으로 알렸다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -4060,9 +4069,17 @@
             "인프라·센터": 18,
             "기술·AI·자동화": 22,
             "서비스·영업": 26,
-            "ESG·채용·기타": 64
+            "ESG·채용·기타": 65
           },
           "articles": [
+            {
+              "title": "평택 물류 야적장서 CJ대한통운 직원 심정지 발견…경찰 수사 착수",
+              "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1WEJLOWg2M1FNbnV2R28zazNhS0pRZVFHNGs0eFJmUEpQQTBOaG9JZGo0Nmw2MzdXRU5nNk5RTXk3ZkQ1R2dKOTgyMS1VVVZHN1VzT2RJYzZsdkFs?oc=5",
+              "source": "한국안전뉴스",
+              "published_at": "2027-01-02",
+              "category": "ESG·채용·기타",
+              "is_new": true
+            },
             {
               "title": "평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZW1mQk55bFdKUFJhVnotRnhoYklibXYyTzFXMUNOeXU4cG9vaDBhQ2NVMGIxbXN0QjRUQWNpaUdNOHJlNTZ2OXprVW5ScmpJRHphR1ROM1MxM2ZYeHp0RUNIU19iMVUzbEN1cF9B?oc=5",
@@ -5284,12 +5301,12 @@
         "6m": {
           "label": "반기",
           "days": 180,
-          "count": 254,
+          "count": 255,
           "summary_lines": [
-            "CJ대한통운은 평택 포승야적장에서 발생한 40대 근로자 사망 사고와 관련하여 중대재해처벌법 적용 여부 및 산재 조사를 받았다.",
-            "증권가는 CJ대한통운이 물류기술 경쟁력과 브랜드 확장을 바탕으로 내년 두 자릿수 이익 성장을 거둘 것이라는 전망을 내놓았다.",
-            "CJ대한통운은 내년 10월 종로 사옥을 떠나 중구 CJ제일제당센터로 본사를 이전하며 경영 효율화와 계열사 협력을 강화할 계획이다.",
-            "장애인체육 발전과 일자리 창출 공로를 인정받아 서울시장 표창을 2년 연속 수상하는 등 ESG 경영 성과도 함께 주목받았다."
+            "CJ대한통운의 평택 포승야적장 사업장에서 발생한 근로자 사망 사고와 관련하여 경찰 수사와 중대재해처벌법 적용 여부에 대한 조사가 착수되었다.",
+            "증권가는 CJ대한통운이 물류기술 경쟁력과 브랜드 확장을 바탕으로 내년 두 자릿수의 이익 성장과 실적 개선을 이룰 것으로 기대하고 있다.",
+            "CJ대한통운은 내년 10월에 종로 사옥을 떠나 중구에 위치한 CJ제일제당센터로 본사를 이전하며 계열사 간 협력 강화와 경영 효율화를 추진한다.",
+            "장애인체육 발전과 일자리 창출에 기여한 공로를 인정받아 CJ대한통운은 서울시장 표창을 2년 연속 수상하는 성과를 거두었다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -5297,9 +5314,17 @@
             "인프라·센터": 28,
             "기술·AI·자동화": 39,
             "서비스·영업": 70,
-            "ESG·채용·기타": 82
+            "ESG·채용·기타": 83
           },
           "articles": [
+            {
+              "title": "평택 물류 야적장서 CJ대한통운 직원 심정지 발견…경찰 수사 착수",
+              "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1WEJLOWg2M1FNbnV2R28zazNhS0pRZVFHNGs0eFJmUEpQQTBOaG9JZGo0Nmw2MzdXRU5nNk5RTXk3ZkQ1R2dKOTgyMS1VVVZHN1VzT2RJYzZsdkFs?oc=5",
+              "source": "한국안전뉴스",
+              "published_at": "2027-01-02",
+              "category": "ESG·채용·기타",
+              "is_new": true
+            },
             {
               "title": "평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZW1mQk55bFdKUFJhVnotRnhoYklibXYyTzFXMUNOeXU4cG9vaDBhQ2NVMGIxbXN0QjRUQWNpaUdNOHJlNTZ2OXprVW5ScmpJRHphR1ROM1MxM2ZYeHp0RUNIU19iMVUzbEN1cF9B?oc=5",
@@ -7337,11 +7362,11 @@
         "1y": {
           "label": "1년",
           "days": 365,
-          "count": 463,
+          "count": 464,
           "summary_lines": [
-            "CJ대한통운은 내년 10월 중구 종로 사옥을 떠나 CJ제일제당센터로 본사를 이전하며 계열사 간 협력과 경영 효율화를 도모할 예정이다.",
-            "평택 포승야적장 사업장에서 40대 근로자가 사망하는 사고가 발생하여 산재 여부 및 중대재해처벌법 적용과 관련한 조사가 진행되었다.",
-            "증권가에서는 물류기술 경쟁력과 브랜드 확장을 바탕으로 내년에 두 자릿수의 이익 성장과 주가 회복을 거둘 것이라는 전망을 내놓았다."
+            "CJ대한통운은 평택 포승야적장 사망 사고와 관련하여 경찰과 고용노동부의 조사를 받게 되었다.",
+            "증권가에서는 물류기술 초격차와 브랜드 확장을 바탕으로 내년 두 자릿수 이익 성장을 기대하고 있다.",
+            "CJ대한통운은 내년 10월 종로 사옥을 떠나 중구 CJ제일제당센터로 본사를 이전할 예정이다."
           ],
           "summary_source": "gemini",
           "category_counts": {
@@ -7349,9 +7374,17 @@
             "인프라·센터": 49,
             "기술·AI·자동화": 65,
             "서비스·영업": 156,
-            "ESG·채용·기타": 136
+            "ESG·채용·기타": 137
           },
           "articles": [
+            {
+              "title": "평택 물류 야적장서 CJ대한통운 직원 심정지 발견…경찰 수사 착수",
+              "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1WEJLOWg2M1FNbnV2R28zazNhS0pRZVFHNGs0eFJmUEpQQTBOaG9JZGo0Nmw2MzdXRU5nNk5RTXk3ZkQ1R2dKOTgyMS1VVVZHN1VzT2RJYzZsdkFs?oc=5",
+              "source": "한국안전뉴스",
+              "published_at": "2027-01-02",
+              "category": "ESG·채용·기타",
+              "is_new": true
+            },
             {
               "title": "평택 CJ대한통운 야적장서 40대 직원 숨져…경찰 수사",
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZW1mQk55bFdKUFJhVnotRnhoYklibXYyTzFXMUNOeXU4cG9vaDBhQ2NVMGIxbXN0QjRUQWNpaUdNOHJlNTZ2OXprVW5ScmpJRHphR1ROM1MxM2ZYeHp0RUNIU19iMVUzbEN1cF9B?oc=5",

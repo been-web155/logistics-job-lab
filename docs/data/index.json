@@ -1,10 +1,10 @@
 {
   "app_name": "LogiScope",
-  "last_checked_at": "2027-01-02T07:18:30+09:00",
-  "last_updated_at": "2027-01-02T07:18:30+09:00",
-  "total_count": 88,
+  "last_checked_at": "2027-01-02T23:55:53+09:00",
+  "last_updated_at": "2027-01-02T23:55:53+09:00",
+  "total_count": 90,
   "source_counts": {
-    "news": 73,
+    "news": 75,
     "kiet": 12,
     "naver_research": 3,
     "thesis": 0
@@ -44,7 +44,7 @@
       "code": "C",
       "name": "최근 이슈",
       "short_desc": "배송 체계·규제·운임·인력 등 현업 핵심 현안",
-      "count": 59,
+      "count": 61,
       "has_new": true,
       "last_updated_at": "2027-01-02",
       "latest_summary": "국내 최초 자율주행 트럭이 택배 유상운송 첫 허가를 받으며 물류 산업 변화 신호탄을 쏘아 올렸다. 이번 국내 최초 자율주행 트럭의 택배 유상운송 허가는 택배 및 운송 부문의 새로운 운영 환경 변화를 보여준다.",
@@ -125,6 +125,42 @@
       ],
       "job_impact": "제조업 생산 거점과 항만·공항 인프라 연계를 통한 SCM 최적화 및 복합 물류 거점 운영 전략 수립에 시사점을 제공한다.",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBLOXVzYXVTeUxwTHNLcmFuT0hGTVNjV3B6cWhEOG5kT3hfSmpfdjFvVXliZ3E2QkhmcEExVEFMSzFjRl9RbzJzSGtGNW5za3U3VmE1Q3djdTc5MkFqdkI4ZWF4SXVmV0NJMmc0Q0VmWHdzSzJxZlctbg?oc=5"
+    },
+    {
+      "id": "news-354e77d54641",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "스마트경제",
+      "date": "2026-12-30",
+      "added_at": "2027-01-02",
+      "title": "쿠팡풀필먼트서비스, 예비 신입 130여 명 합숙 교육",
+      "summary": "쿠팡풀필먼트서비스는 예비 신입 130여 명을 대상으로 합숙 교육을 진행하여 물류 인재 육성에 나선다고 밝혔다. 이번 교육은 현장 실무 역량을 갖춘 인력을 양성하기 위한 목적으로 실시된다.",
+      "tags": [
+        "쿠팡풀필먼트서비스",
+        "물류인재",
+        "신입교육"
+      ],
+      "job_impact": "대규모 신입 인력의 합숙 교육과 현장 투입은 센터 운영의 초기 안정성과 생산성 유지에 직접적인 영향을 미치므로 체계적인 온보딩 프로세스와 현장 교육 설계가 필수적이다.",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9IdXc5eVBubU95Q05pbjhSUElNRFZYaWUwbDVWdldvQk13VVRZN3F2STNCd2JoazNJY0xsTk80N0Rzd2hRTVY1VTFYa0tfQ0ExR0FIeGpoZkxSV0JROHY4SUtIMjZ0X1pOV0VlblVsVQ?oc=5"
+    },
+    {
+      "id": "news-0bdc6b9ef171",
+      "category": "C",
+      "sector": "유통·풀필먼트",
+      "source_type": "news",
+      "source_name": "테크수다",
+      "date": "2026-12-30",
+      "added_at": "2027-01-02",
+      "title": "쿠팡풀필먼트서비스, 예비 신입 130여 명 합숙 캠프 현장 적응 훈련",
+      "summary": "쿠팡풀필먼트서비스가 입사 전 예비 신입 130여 명을 대상으로 합숙 캠프를 진행하여 현장 적응 훈련을 실시했다고 밝혔다. 쿠팡풀필먼트서비스의 예비 신입 130여 명은 입사 전부터 현장 적응을 위한 훈련에 참여하였다.",
+      "tags": [
+        "쿠팡풀필먼트서비스",
+        "신입사원",
+        "현장적응"
+      ],
+      "job_impact": "신규 현장 운영 인력의 사전 교육과 적응 훈련은 센터 가동률 안정화 및 현장 투입 초기 생산성 확보에 직접적인 영향을 미칩니다.",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZkl6bEVVUjd3eUNnNURrdzNQWWM5R1dOT0hpV1NWejJVMDhrN1Bpcnpob3BUc09yRFJzYURIWHhjMHBUUTY1TkEyY0FjMF8yMDhHWEhpOEczcHdFOFhSZk5DY0N5ZE1jbTlZQXpkTnFnR3h5NXRITkFfREhYa3hud2pZN0pkVmdqekM3WTY5MjRyZzFzTWfSAZsBQVVfeXFMT3BsaVZVc1M5TnUxVkdQZjdmVDh6U2RNVW9jbFF6R01panhwOGNncjVLMzNjZmFLSk9SRUtvS29oNVlMY3V1MmJtMng4dnp5WHQtcHNHWnIzaWRyS3BuVlVfODBiNmZMUnBJcFk4bEtGWERYTEQtbGZyWnF0dm5laVc0eGxldTNUVUFoVWJnZk0tX0FDZGtLc3VFRXc?oc=5"
     },
     {
       "id": "news-c7337305ea7c",
