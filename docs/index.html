@@ -25,7 +25,7 @@
       } catch (e) {}
       var hour = new Date().getHours();
       var isEvening = mode === "dark" || (mode === "auto" && (hour >= 18 || hour < 6));
-      var bg = isEvening ? "#AD8A26" : "#FACC15";
+      var bg = isEvening ? "#2C230C" : "#FACC15";
       root.classList.toggle("is-evening", isEvening);
       root.setAttribute("data-theme", isEvening ? "dark" : "light");
       root.style.backgroundColor = bg;
@@ -52,7 +52,7 @@
     crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
   />
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
 </head>
 <body data-stage="1">
   <script>
@@ -329,7 +329,7 @@
           <div class="settings-card">
             <h3 class="settings-card-title">화면 채도 · 라이트 모드</h3>
             <p class="settings-card-desc">
-              자동 모드는 18:00 ~ 다음날 05:59 동안 다크 모드(채도 낮은 노란색 #AD8A26 + 차량 라이트·가로등·물류센터 조명 점등)를 유지하며, 난시 눈부심 방지를 위해 검은 글씨를 유지합니다. 모든 다음 화면에도 같은 채도가 적용됩니다.
+              자동 모드는 18:00 ~ 다음날 05:59 동안 다크 모드(짙은 다크 앰버 #2C230C + 웜 아이보리 텍스트 #F8F4E6 + 야간 불빛·빨간 LED 점등)를 유지하며, 모든 다음 화면에도 같은 다크 테마가 적용됩니다.
             </p>
             <div class="settings-btn-group settings-btn-group-3" id="settingsThemeGroup" role="group" aria-label="화면 채도 및 라이트 모드 선택">
               <button type="button" class="settings-opt-btn" data-theme-mode="auto">자동</button>
@@ -401,6 +401,6 @@
     </div>
   </aside>
 
-  <script src="./app.js?v=11" defer></script>
+  <script src="./app.js?v=12" defer></script>
 </body>
 </html>

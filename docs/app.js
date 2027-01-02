@@ -53,7 +53,7 @@
 
   const THEME_COLORS = {
     day: "#FACC15",
-    dark: "#AD8A26",
+    dark: "#2C230C",
   };
 
   const VALID_SPEEDS = [0.5, 1, 1.75];
@@ -571,7 +571,7 @@
       [sideX, y0, z1],
       [sideX, y1, z1],
       [sideX, y1, z0],
-      `class="${sideCls}" fill-opacity="1" stroke="#111111" stroke-width="${sw}"`
+      `class="${sideCls}" fill-opacity="1" stroke="var(--stroke-color)" stroke-width="${sw}"`
     );
 
     // 2. 상단 루프면 (카메라 높이 camH 아래에 있을 때 항상 표시)
@@ -581,7 +581,7 @@
         [x1, y1, z0],
         [x1, y1, z1],
         [x0, y1, z1],
-        `class="${topCls}" fill-opacity="1" stroke="#111111" stroke-width="${sw}"`
+        `class="${topCls}" fill-opacity="1" stroke="var(--stroke-color)" stroke-width="${sw}"`
       );
     }
 
@@ -591,7 +591,7 @@
       [x1, y0, z0],
       [x1, y1, z0],
       [x0, y1, z0],
-      `class="${frontCls}" fill-opacity="1" stroke="#111111" stroke-width="${sw}"`
+      `class="${frontCls}" fill-opacity="1" stroke="var(--stroke-color)" stroke-width="${sw}"`
     );
 
     return out;
@@ -603,7 +603,7 @@
       [sideX, 0, zCenter + radiusZ],
       [sideX, wheelH, zCenter + radiusZ],
       [sideX, wheelH, zCenter - radiusZ],
-      `fill="#111111" fill-opacity="1" stroke="#111111" stroke-width="${sw}"`
+      `fill="var(--stroke-color)" fill-opacity="1" stroke="var(--stroke-color)" stroke-width="${sw}"`
     );
   }
 
@@ -802,15 +802,15 @@
       }
       out += quad3D([x0, 0.22 * scaleM, z0], [x1, 0.22 * scaleM, z0], [x1, 0.32 * scaleM, z0], [x0, 0.32 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
 
-      // 후미등 + 다크 모드 평면 글로우 (0.32) + 렌즈 (1.0)
+      // 후미등 + 다크 모드 빨간 LED 코어(#FF2E2E) + 평면 할로(0.65)
       const tlSpecs = [
         [x0 + hw * 0.08, x0 + hw * 0.36],
         [x1 - hw * 0.36, x1 - hw * 0.08],
       ];
       for (const [tx0, tx1] of tlSpecs) {
-        out += quad3D([tx0, 0.24 * scaleM, z0], [tx1, 0.24 * scaleM, z0], [tx1, 0.31 * scaleM, z0], [tx0, 0.31 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
-        out += quad3D([tx0 - 0.04 * scaleM, 0.20 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.20 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.35 * scaleM, z0], [tx0 - 0.04 * scaleM, 0.35 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="0.32"`);
-        out += quad3D([tx0 + 0.01, 0.25 * scaleM, z0], [tx1 - 0.01, 0.25 * scaleM, z0], [tx1 - 0.01, 0.30 * scaleM, z0], [tx0 + 0.01, 0.30 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="1"`);
+        out += quad3D([tx0, 0.24 * scaleM, z0], [tx1, 0.24 * scaleM, z0], [tx1, 0.31 * scaleM, z0], [tx0, 0.31 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="var(--stroke-color)" stroke-width="${swThin}"`);
+        out += quad3D([tx0 - 0.05 * scaleM, 0.19 * scaleM, z0], [tx1 + 0.05 * scaleM, 0.19 * scaleM, z0], [tx1 + 0.05 * scaleM, 0.36 * scaleM, z0], [tx0 - 0.05 * scaleM, 0.36 * scaleM, z0], `class="dark-only" fill="#FF2E2E" fill-opacity="0.65"`);
+        out += quad3D([tx0 + 0.01, 0.25 * scaleM, z0], [tx1 - 0.01, 0.25 * scaleM, z0], [tx1 - 0.01, 0.30 * scaleM, z0], [tx0 + 0.01, 0.30 * scaleM, z0], `class="dark-only" fill="#FF2E2E" fill-opacity="1"`);
       }
       return out;
     }
@@ -849,9 +849,9 @@
         [x1 - hw * 0.26, x1 - hw * 0.08],
       ];
       for (const [tx0, tx1] of tlSpecs) {
-        out += quad3D([tx0, 0.30 * scaleM, z0], [tx1, 0.30 * scaleM, z0], [tx1, 0.52 * scaleM, z0], [tx0, 0.52 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
-        out += quad3D([tx0 - 0.04 * scaleM, 0.26 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.26 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.56 * scaleM, z0], [tx0 - 0.04 * scaleM, 0.56 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="0.32"`);
-        out += quad3D([tx0 + 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.51 * scaleM, z0], [tx0 + 0.01, 0.51 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="1"`);
+        out += quad3D([tx0, 0.30 * scaleM, z0], [tx1, 0.30 * scaleM, z0], [tx1, 0.52 * scaleM, z0], [tx0, 0.52 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="var(--stroke-color)" stroke-width="${swThin}"`);
+        out += quad3D([tx0 - 0.05 * scaleM, 0.25 * scaleM, z0], [tx1 + 0.05 * scaleM, 0.25 * scaleM, z0], [tx1 + 0.05 * scaleM, 0.57 * scaleM, z0], [tx0 - 0.05 * scaleM, 0.57 * scaleM, z0], `class="dark-only" fill="#FF2E2E" fill-opacity="0.65"`);
+        out += quad3D([tx0 + 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.51 * scaleM, z0], [tx0 + 0.01, 0.51 * scaleM, z0], `class="dark-only" fill="#FF2E2E" fill-opacity="1"`);
       }
       return out;
     }
@@ -889,16 +889,16 @@
     out += sideWheelStr(sideX, zFront - 0.22 * scaleM, 0.11 * scaleM, 0.20 * scaleM, swThin);
     out += line3D([cSideX, 0.48 * scaleM, z0 + 0.50 * scaleM], [cSideX, 0.78 * scaleM, z0 + 0.50 * scaleM], `stroke="#111111" stroke-width="${swThin}"`);
 
-    // 후면 번호판 + 후미등 & 글로우
-    out += quad3D([v.laneX - hw * 0.26, 0.24 * scaleM, z0], [v.laneX + hw * 0.26, 0.24 * scaleM, z0], [v.laneX + hw * 0.26, 0.34 * scaleM, z0], [v.laneX - hw * 0.26, 0.34 * scaleM, z0], `class="tone-shade" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
+    // 후면 번호판 + 빨간 LED 후미등(#FF2E2E) & 할로(0.65)
+    out += quad3D([v.laneX - hw * 0.26, 0.24 * scaleM, z0], [v.laneX + hw * 0.26, 0.24 * scaleM, z0], [v.laneX + hw * 0.26, 0.34 * scaleM, z0], [v.laneX - hw * 0.26, 0.34 * scaleM, z0], `class="tone-shade" fill-opacity="1" stroke="var(--stroke-color)" stroke-width="${swThin}"`);
     const tlSpecs = [
       [x0 + hw * 0.08, x0 + hw * 0.38],
       [x1 - hw * 0.38, x1 - hw * 0.08],
     ];
     for (const [tx0, tx1] of tlSpecs) {
-      out += quad3D([tx0, 0.30 * scaleM, z0], [tx1, 0.30 * scaleM, z0], [tx1, 0.40 * scaleM, z0], [tx0, 0.40 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="#111111" stroke-width="${swThin}"`);
-      out += quad3D([tx0 - 0.04 * scaleM, 0.26 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.26 * scaleM, z0], [tx1 + 0.04 * scaleM, 0.44 * scaleM, z0], [tx0 - 0.04 * scaleM, 0.44 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="0.32"`);
-      out += quad3D([tx0 + 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.39 * scaleM, z0], [tx0 + 0.01, 0.39 * scaleM, z0], `class="dark-only" fill="#FB7185" fill-opacity="1"`);
+      out += quad3D([tx0, 0.30 * scaleM, z0], [tx1, 0.30 * scaleM, z0], [tx1, 0.40 * scaleM, z0], [tx0, 0.40 * scaleM, z0], `class="tone-deep" fill-opacity="1" stroke="var(--stroke-color)" stroke-width="${swThin}"`);
+      out += quad3D([tx0 - 0.05 * scaleM, 0.25 * scaleM, z0], [tx1 + 0.05 * scaleM, 0.25 * scaleM, z0], [tx1 + 0.05 * scaleM, 0.45 * scaleM, z0], [tx0 - 0.05 * scaleM, 0.45 * scaleM, z0], `class="dark-only" fill="#FF2E2E" fill-opacity="0.65"`);
+      out += quad3D([tx0 + 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.31 * scaleM, z0], [tx1 - 0.01, 0.39 * scaleM, z0], [tx0 + 0.01, 0.39 * scaleM, z0], `class="dark-only" fill="#FF2E2E" fill-opacity="1"`);
     }
     return out;
   }
@@ -991,7 +991,7 @@
             y1: (Math.sin(ang) * r1).toFixed(1),
             x2: (Math.cos(ang) * r2).toFixed(1),
             y2: (Math.sin(ang) * r2).toFixed(1),
-            stroke: "#111111",
+            stroke: "var(--stroke-color)",
             "stroke-width": i % 2 === 0 ? "2.4" : "1.7",
           })
         );
@@ -1004,7 +1004,7 @@
           cy: "0",
           r: sunR.toFixed(1),
           class: "tone-surface",
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "2.4",
         })
       );
@@ -1014,7 +1014,7 @@
           cy: "0",
           r: (sunR * 0.68).toFixed(1),
           class: "tone-shade",
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.3",
         })
       );
@@ -1045,7 +1045,7 @@
             svgEl("path", {
               d,
               fill: "#FFFBEB",
-              stroke: "#111111",
+              stroke: "var(--stroke-color)",
               "stroke-width": "1.1",
               class: cls,
             })
@@ -1063,7 +1063,7 @@
               cy: "0",
               r: moonR.toFixed(1),
               fill: "none",
-              stroke: "#111111",
+              stroke: "var(--stroke-color)",
               "stroke-width": "1.5",
               "stroke-opacity": "0.28",
             })
@@ -1097,7 +1097,7 @@
               cy: "0",
               r: moonR.toFixed(1),
               fill: "none",
-              stroke: "#111111",
+              stroke: "var(--stroke-color)",
               "stroke-width": "1.2",
               "stroke-opacity": "0.22",
             })
@@ -1142,7 +1142,7 @@
             svgEl("path", {
               d: litPathD,
               fill: "none",
-              stroke: "#111111",
+              stroke: "var(--stroke-color)",
               "stroke-width": "2.2",
             })
           );
@@ -1215,7 +1215,7 @@
         svgEl("path", {
           d,
           class: cond === "thunder" || cond === "rain" ? "tone-shade" : "tone-surface",
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "2",
         })
       );
@@ -1311,7 +1311,7 @@
           y1: y.toFixed(1),
           x2: (x - len * 0.22).toFixed(1),
           y2: (y + len).toFixed(1),
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.3",
           "stroke-opacity": "0.58",
         });
@@ -1331,7 +1331,7 @@
           cy: y.toFixed(1),
           r: r.toFixed(1),
           class: "tone-surface",
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.2",
         });
         batchGroup.appendChild(c);
@@ -1379,7 +1379,7 @@
       svgEl("polygon", {
         points: pts([ap1, ap2, ap3, ap4]),
         class: "tone-shade",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2",
       })
     );
@@ -1396,7 +1396,7 @@
           y1: b1.y.toFixed(1),
           x2: b2.x.toFixed(1),
           y2: b2.y.toFixed(1),
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.5",
           "stroke-dasharray": "7 6",
           "stroke-opacity": "0.65",
@@ -1415,7 +1415,7 @@
       svgEl("polygon", {
         points: pts([rBL, rBR, rTR, rTL]),
         class: "tone-bg",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2.4",
       })
     );
@@ -1431,7 +1431,7 @@
           y1: p1.y.toFixed(1),
           x2: p2.x.toFixed(1),
           y2: p2.y.toFixed(1),
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.8",
         })
       );
@@ -1446,7 +1446,7 @@
         y1: barL.y.toFixed(1),
         x2: barR.x.toFixed(1),
         y2: barR.y.toFixed(1),
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "3",
       })
     );
@@ -1466,7 +1466,7 @@
         svgEl("polygon", {
           points: pts([d1, d2, d3, d4]),
           class: "tone-surface",
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.5",
         })
       );
@@ -1505,12 +1505,12 @@
       svgEl("polygon", {
         points: pts([rf1, rf2, rf3, rf4]),
         class: "tone-shade",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2.4",
       })
     );
 
-    // 우측 3개 로딩 도크 셔터 + 다크 모드 에이프런 바닥 조명 누출 (#layer-beams, fill-opacity: 0.38)
+    // 우측 3개 로딩 도크 셔터 + 다크 모드 에이프런 바닥 조명 누출 (#layer-beams, fill-opacity: 0.50) + 도크 경계 빨간 LED 마커
     const dockSpan = (zFarH - zNearH) / 3;
     const spillReach = isMobile ? 0.65 : 1.45;
     for (let i = 0; i < 3; i++) {
@@ -1531,18 +1531,30 @@
           svgEl("polygon", {
             points: pts([sp1, sp2, sp3, sp4]),
             fill: "#FFFBEB",
-            "fill-opacity": "0.38",
+            "fill-opacity": "0.50",
             class: "static-beam",
           })
         );
       }
+
+      // 도크/진입로 경계 포인트 빨간 LED 마커 (1점 투시선 위 은은한 0.60)
+      const ledPos = projectWorld(xRight + 0.18, 0.04, (dz1 + dz2) * 0.5);
+      els.layerHub.appendChild(
+        svgEl("rect", {
+          x: (ledPos.x - 2.2).toFixed(1),
+          y: (ledPos.y - 2.2).toFixed(1),
+          width: "4.4",
+          height: "4.4",
+          class: "dark-only dock-red-led",
+        })
+      );
 
       // 셔터 본체
       els.layerHub.appendChild(
         svgEl("polygon", {
           points: pts([dp1, dp2, dp3, dp4]),
           class: "tone-deep",
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.8",
         })
       );
@@ -1557,7 +1569,7 @@
             y1: sl1.y.toFixed(1),
             x2: sl2.x.toFixed(1),
             y2: sl2.y.toFixed(1),
-            stroke: "#111111",
+            stroke: "var(--stroke-color)",
             "stroke-width": "1.1",
           })
         );
@@ -1587,7 +1599,7 @@
       svgEl("polygon", {
         points: pts([cn1, cn2, cn3, cn4]),
         class: "tone-surface",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2",
       })
     );
@@ -1601,7 +1613,7 @@
       svgEl("polygon", {
         points: pts([roof1, roof2, roof3, roof4]),
         class: "tone-surface",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2.2",
       })
     );
@@ -1618,7 +1630,7 @@
         svgEl("polygon", {
           points: pts([sk1, sk2, sk3, sk4]),
           class: "tone-window",
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.5",
         })
       );
@@ -1633,7 +1645,7 @@
       svgEl("polygon", {
         points: pts([sol1, sol2, sol3, sol4]),
         class: "tone-deep",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "1.5",
       })
     );
@@ -1647,7 +1659,7 @@
       svgEl("polygon", {
         points: pts([fw1, fw2, fw3, fw4]),
         class: "tone-surface",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2.6",
       })
     );
@@ -1661,7 +1673,7 @@
         y1: pp1.y.toFixed(1),
         x2: pp2.x.toFixed(1),
         y2: pp2.y.toFixed(1),
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "1.8",
       })
     );
@@ -1677,7 +1689,7 @@
       svgEl("polygon", {
         points: pts([win1, win2, win3, win4]),
         class: "tone-window",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "1.8",
       })
     );
@@ -1692,7 +1704,7 @@
           y1: m1.y.toFixed(1),
           x2: m2.x.toFixed(1),
           y2: m2.y.toFixed(1),
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.4",
         })
       );
@@ -1707,12 +1719,12 @@
       svgEl("polygon", {
         points: pts([dr1, dr2, dr3, dr4]),
         class: "tone-deep",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "1.8",
       })
     );
 
-    // HUB 01 스텐실 텍스트 (정면 벽 중앙에 온전히 표시)
+    // HUB 01 스텐실 텍스트 (정면 벽 중앙에 온전히 표시, 낮 #111111 / 다크 #F8F4E6)
     const hubTextPos = projectWorld((xLeft + xRight) / 2, wallH * 0.86, zNearH);
     const hubFontSize = Math.max(10, Math.min(18, Math.round((fw2.x - fw1.x) * 0.11)));
     els.layerHub.appendChild(
@@ -1721,7 +1733,7 @@
         {
           x: hubTextPos.x.toFixed(1),
           y: hubTextPos.y.toFixed(1),
-          fill: "#111111",
+          fill: "var(--ink-color)",
           "font-family": "ui-monospace, Consolas, monospace",
           "font-size": hubFontSize,
           "font-weight": "900",
@@ -1748,7 +1760,7 @@
       svgEl("polygon", {
         points: pts([cs1, cs2, cs3, cs4]),
         class: "tone-shade",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2",
       })
     );
@@ -1762,7 +1774,7 @@
       svgEl("polygon", {
         points: pts([cf1, cf2, cf3, cf4]),
         class: "tone-surface",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2.2",
       })
     );
@@ -1777,12 +1789,12 @@
       svgEl("polygon", {
         points: pts([cw1, cw2, cw3, cw4]),
         class: "tone-window",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "1.6",
       })
     );
 
-    // 안테나 마스트 & 항공장애등 + 평면 할로(.beacon-halo)
+    // 안테나 마스트 & 옥상 빨간 항공장애등(.tower-beacon, #FF2E2E 코어 1.0 + 할로 0.45~0.72, 2.4s 점멸)
     const antBase = projectWorld(cxR - ctrlSpan * 0.24, ctrlH, czN + 0.15);
     const antTop = projectWorld(cxR - ctrlSpan * 0.24, ctrlH + camH * 0.12, czN + 0.15);
     els.layerHub.appendChild(
@@ -1791,7 +1803,7 @@
         y1: antBase.y.toFixed(1),
         x2: antTop.x.toFixed(1),
         y2: antTop.y.toFixed(1),
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2",
       })
     );
@@ -1800,28 +1812,29 @@
         cx: antTop.x.toFixed(1),
         cy: antTop.y.toFixed(1),
         r: "3.2",
-        fill: "#111111",
+        fill: "var(--stroke-color)",
       })
     );
-    els.layerHub.appendChild(
+    const beaconG = svgEl("g", { class: "tower-beacon dark-only" });
+    beaconG.appendChild(
       svgEl("circle", {
         cx: antTop.x.toFixed(1),
         cy: antTop.y.toFixed(1),
-        r: "9.5",
-        class: "dark-only beacon-blink beacon-halo",
+        r: "10.5",
+        class: "tower-beacon-halo",
       })
     );
-    els.layerHub.appendChild(
+    beaconG.appendChild(
       svgEl("circle", {
         cx: antTop.x.toFixed(1),
         cy: antTop.y.toFixed(1),
         r: "4.6",
-        fill: "#FB7185",
-        stroke: "#111111",
-        "stroke-width": "1.2",
-        class: "dark-only beacon-blink",
+        stroke: "var(--stroke-color)",
+        "stroke-width": "1.1",
+        class: "tower-beacon-core",
       })
     );
+    els.layerHub.appendChild(beaconG);
   }
 
   function renderStreetlightsAndGantry() {
@@ -1864,7 +1877,7 @@
             y1: pBase.y.toFixed(1),
             x2: pTop.x.toFixed(1),
             y2: pTop.y.toFixed(1),
-            stroke: "#111111",
+            stroke: "var(--stroke-color)",
             "stroke-width": sw.toFixed(1),
           })
         );
@@ -1874,11 +1887,11 @@
             y1: pTop.y.toFixed(1),
             x2: pArm.x.toFixed(1),
             y2: pArm.y.toFixed(1),
-            stroke: "#111111",
+            stroke: "var(--stroke-color)",
             "stroke-width": Math.max(1.1, sw * 0.85).toFixed(1),
           })
         );
-        // 가로등 헤드 + 다크 모드 점등
+        // 가로등 헤드 + 다크 모드 완전 불투명 램프(#FFFBEB) + 평면 할로(0.50)
         const lampR = Math.max(2.2, Math.min(4.8, pBase.s * 0.032));
         g.appendChild(
           svgEl("rect", {
@@ -1886,25 +1899,36 @@
             y: (pArm.y - lampR * 0.6).toFixed(1),
             width: (lampR * 2.8).toFixed(1),
             height: (lampR * 1.2).toFixed(1),
-            fill: "#111111",
+            fill: "var(--stroke-color)",
           })
         );
         g.appendChild(
           svgEl("circle", {
             cx: pArm.x.toFixed(1),
             cy: (pArm.y + lampR * 0.5).toFixed(1),
-            r: (lampR * 0.95).toFixed(1),
+            r: (lampR * 2.3).toFixed(1),
             fill: "#FFFBEB",
+            "fill-opacity": "0.50",
+            class: "dark-only",
+          })
+        );
+        g.appendChild(
+          svgEl("circle", {
+            cx: pArm.x.toFixed(1),
+            cy: (pArm.y + lampR * 0.5).toFixed(1),
+            r: (lampR * 1.05).toFixed(1),
+            fill: "#FFFBEB",
+            "fill-opacity": "1",
             class: "dark-only",
           })
         );
         targetLayer.appendChild(g);
 
-        // 다크 모드 가로등 바닥 불빛 빔 (#FFFBEB, 거리에 따라 0.36 -> 0.24 감쇠)
+        // 다크 모드 가로등 바닥 불빛 빔 (#FFFBEB, 근경 0.48 -> 원경 0.34 감쇠)
         const distNorm = Math.max(0, Math.min(1, (lz - zNear) / (zFar - zNear)));
-        const beamOpacity = (0.36 - distNorm * 0.12).toFixed(2);
-        const beamL = projectWorld(armTipX - 0.78, 0, lz);
-        const beamR = projectWorld(armTipX + 0.78, 0, lz);
+        const beamOpacity = (0.48 - distNorm * 0.14).toFixed(2);
+        const beamL = projectWorld(armTipX - 0.82, 0, lz);
+        const beamR = projectWorld(armTipX + 0.82, 0, lz);
         els.layerBeams.appendChild(
           svgEl("polygon", {
             points: pts([pArm, beamL, beamR]),
@@ -1945,7 +1969,7 @@
         width: colW.toFixed(1),
         height: gHeight.toFixed(1),
         class: "tone-shade",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2.2",
       })
     );
@@ -1956,7 +1980,7 @@
         width: colW.toFixed(1),
         height: gHeight.toFixed(1),
         class: "tone-shade",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2.2",
       })
     );
@@ -1971,7 +1995,7 @@
         width: beamW.toFixed(1),
         height: gBeamH.toFixed(1),
         class: "tone-surface",
-        stroke: "#111111",
+        stroke: "var(--stroke-color)",
         "stroke-width": "2.2",
       })
     );
@@ -1987,7 +2011,7 @@
           y1: (i % 2 === 0 ? gBotY : gTopY).toFixed(1),
           x2: tx1.toFixed(1),
           y2: (i % 2 === 0 ? gTopY : gBotY).toFixed(1),
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.3",
         })
       );
@@ -2012,7 +2036,7 @@
           width: gSignW.toFixed(1),
           height: gSignH.toFixed(1),
           class: "svg-ink-fill",
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "1.6",
         })
       );
@@ -2023,8 +2047,8 @@
           width: Math.max(4, gSignW - 4).toFixed(1),
           height: Math.max(4, gSignH - 4).toFixed(1),
           fill: "none",
-          stroke: "var(--surface-fill)",
-          "stroke-width": "1.2",
+          stroke: "var(--window-fill)",
+          "stroke-width": "1.3",
         })
       );
       // 낮 모드 기본 소등 원형 윤곽
@@ -2037,12 +2061,12 @@
           "fill-opacity": "0.4",
         })
       );
-      // 다크 모드 LED 평면 할로 (opacity: 0.38)
+      // 다크 모드 LED 평면 할로 (opacity: 0.52)
       els.layerGantry.appendChild(
         svgEl("circle", {
           cx: s.cx.toFixed(1),
           cy: cy.toFixed(1),
-          r: (sigR * 1.9).toFixed(2),
+          r: (sigR * 2.0).toFixed(2),
           class: s.haloClass,
         })
       );
@@ -2053,6 +2077,30 @@
           cy: cy.toFixed(1),
           r: sigR.toFixed(2),
           class: s.sigClass,
+        })
+      );
+    }
+
+    // 오버헤드 갠트리 양끝 빨간 경고 LED 마커 (#FF2E2E + 0.55 할로, 2.8s 점멸)
+    const gantryEndXs = [beamX + colW * 0.5, beamX + beamW - colW * 0.5];
+    for (const gx of gantryEndXs) {
+      const gy = gTopY - 3.2;
+      els.layerGantry.appendChild(
+        svgEl("rect", {
+          x: (gx - 5).toFixed(1),
+          y: (gy - 4.5).toFixed(1),
+          width: "10",
+          height: "9",
+          class: "dark-only gantry-red-halo",
+        })
+      );
+      els.layerGantry.appendChild(
+        svgEl("rect", {
+          x: (gx - 2.4).toFixed(1),
+          y: (gy - 2.2).toFixed(1),
+          width: "4.8",
+          height: "4.4",
+          class: "dark-only gantry-red-core",
         })
       );
     }
@@ -2095,7 +2143,7 @@
       if (spec.dir === -1) {
         beamEl = svgEl("polygon", {
           fill: "#FFFBEB",
-          "fill-opacity": "0.46",
+          "fill-opacity": "0.58",
         });
         els.layerBeams.appendChild(beamEl);
       }
@@ -2333,7 +2381,7 @@
         const boltOutline = svgEl("polyline", {
           points: `${bx},${by} ${bx - 16},${by + 58} ${bx + 6},${by + 62} ${bx - 14},${by + 135}`,
           fill: "none",
-          stroke: "#111111",
+          stroke: "var(--stroke-color)",
           "stroke-width": "6",
         });
         els.layerLightning.innerHTML = "";

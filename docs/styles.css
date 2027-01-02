@@ -3,6 +3,7 @@
 :root {
   --bg-color: #FACC15;
   --ink-color: #111111;
+  --stroke-color: #111111;
   --surface-fill: #FEF9E7;
   --surface-shade: #EAD480;
   --surface-deep: #D9B63A;
@@ -22,17 +23,22 @@
 
 :root.is-evening,
 body.is-evening {
-  --bg-color: #AD8A26;
-  --ink-color: #111111;
-  --surface-fill: #D9CCA0;
-  --surface-shade: #B8A35E;
-  --surface-deep: #8F721D;
-  --window-fill: #FFFBEB;
+  --bg-color: #2C230C;
+  --ink-color: #F8F4E6;
+  --stroke-color: #141005;
+  --surface-fill: #4D3E16;
+  --surface-shade: #3A2E10;
+  --surface-deep: #241C09;
+  --window-fill: #FEF3C7;
   --light-color: #FFFBEB;
-  --shadow-opacity: 0.28;
+  --shadow-opacity: 0.34;
   --beam-opacity: 1;
   --yellow: var(--bg-color);
   --black: var(--ink-color);
+  --white: #1E1808;
+  --surface: #3A2E10;
+  --muted: #D4CBB3;
+  --border-light: #5C4B1D;
 }
 
 html.is-preload,
@@ -157,7 +163,7 @@ a {
 }
 
 .scene-svg .svg-ink-fill {
-  fill: var(--ink-color);
+  fill: var(--stroke-color);
 }
 
 .scene-svg .signal-green {
@@ -166,7 +172,7 @@ a {
 
 .scene-svg .signal-green-halo {
   fill: #22C55E;
-  fill-opacity: 0.38;
+  fill-opacity: 0.52;
 }
 
 .scene-svg .signal-amber {
@@ -175,12 +181,36 @@ a {
 
 .scene-svg .signal-amber-halo {
   fill: #F59E0B;
-  fill-opacity: 0.38;
+  fill-opacity: 0.52;
 }
 
-.scene-svg .beacon-halo {
-  fill: #FB7185;
-  fill-opacity: 0.62;
+.scene-svg .tower-beacon-core {
+  fill: #FF2E2E;
+  fill-opacity: 1;
+  animation: tower-beacon-core-pulse 2.4s ease-in-out infinite;
+}
+
+.scene-svg .tower-beacon-halo {
+  fill: #FF2E2E;
+  fill-opacity: 0.72;
+  animation: tower-beacon-halo-pulse 2.4s ease-in-out infinite;
+}
+
+.scene-svg .gantry-red-core {
+  fill: #FF2E2E;
+  fill-opacity: 1;
+  animation: gantry-beacon-pulse 2.8s ease-in-out -0.7s infinite;
+}
+
+.scene-svg .gantry-red-halo {
+  fill: #FF2E2E;
+  fill-opacity: 0.55;
+  animation: gantry-beacon-pulse 2.8s ease-in-out -0.7s infinite;
+}
+
+.scene-svg .dock-red-led {
+  fill: #FF2E2E;
+  fill-opacity: 0.60;
 }
 
 .scene-svg .day-only {
@@ -217,9 +247,19 @@ body.is-evening .scene-svg .dark-only {
   animation: star-fade 3.8s ease-in-out -2.2s infinite;
 }
 
-@keyframes beacon-pulse {
+@keyframes tower-beacon-core-pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
+  50% { opacity: 0.65; }
+}
+
+@keyframes tower-beacon-halo-pulse {
+  0%, 100% { fill-opacity: 0.72; }
+  50% { fill-opacity: 0.45; }
+}
+
+@keyframes gantry-beacon-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.38; }
 }
 
 @keyframes star-fade {
@@ -634,7 +674,7 @@ body.is-evening .scene-svg .dark-only {
 }
 
 .search-input::placeholder {
-  color: #666666;
+  color: var(--muted);
 }
 
 .search-input:focus {
